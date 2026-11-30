@@ -418,6 +418,52 @@ html.land .tutbox{left:10px;right:auto;margin:0;width:min(560px,calc(var(--appW,
 html.rot body{position:fixed;top:0;left:0;width:var(--appW,100vh);height:var(--appH,100vw);transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 html.rot #app{height:var(--appH,100vw)}
 
+/* ===== compact landscape (Dec 2026): three columns of controls, nothing overlaps, small phones included ===== */
+.lcol,.rcol,.bbar{display:contents}
+html.land .lcol,html.land .rcol,html.land .bbar{display:flex;position:absolute;z-index:3;pointer-events:none}
+html.land .lcol > *,html.land .rcol > *,html.land .bbar > *{pointer-events:auto}
+html.land .lcol{left:6px;top:62px;bottom:52px;flex-direction:column;gap:6px;max-width:42%;overflow:hidden}
+html.land .rcol{right:6px;top:62px;bottom:52px;flex-direction:column;align-items:flex-end;gap:6px}
+html.land .bbar{left:6px;right:6px;bottom:6px;align-items:flex-end;justify-content:space-between;gap:8px}
+html.land .chips,html.land .x3chips,html.land .questbtn,html.land .photobtn,html.land .bldchip,html.land .vzoom,html.land .worldbtn,html.land .tapbtn,html.land .timechip{position:static;transform:none;left:auto;right:auto;top:auto;bottom:auto;margin:0}
+html.land .chips{flex-direction:column;gap:4px}
+html.land .chips button{font-size:12px;padding:3px 9px}
+html.land .chips .ic{width:1.25em;height:1.25em}
+html.land .x3chips{flex-direction:column;align-items:flex-start;max-width:100%}
+html.land .questbtn,html.land .photobtn,html.land .bldchip{font-size:12px;padding:4px 10px}
+html.land .vzoom{flex-direction:column;gap:5px;margin-top:auto}
+html.land .vzoom button{width:32px;height:32px;font-size:18px}
+html.land .worldbtn{padding:7px 14px;font-size:14px;flex:none}
+html.land .tapbtn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:4px 12px}
+html.land .tapbtn strong{font-size:17px}
+html.land .timechip{flex:none;font-size:11px;padding:3px 8px}
+html.land .newsticker{left:50%;right:auto;transform:translateX(-50%);max-width:52%;bottom:46px;font-size:12px;padding:4px 10px}
+/* HUD: one row of era + gems + resources, one thin row with threat and by-products */
+html.land #hud{padding:5px 6px 10px;gap:3px 6px}
+html.land .erabtn span{font-size:18px}
+html.land .gemchip{font-size:13px;padding:0 8px}
+html.land .res{gap:4px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+html.land .res div{padding:2px 7px}
+html.land .res b{font-size:13px}
+html.land .res small{font-size:10px}
+html.land .res .ic{width:1.2em;height:1.2em}
+html.land .side{gap:4px}
+html.land .side span{font-size:11px;padding:1px 7px}
+html.land .threat{font-size:11px;padding:2px 8px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.land .threat .bar{height:3px}
+/* the menu rail a bit narrower on small screens */
+@media (max-height:430px){
+  html.land #field{right:64px} html.land #hud{right:64px}
+  html.land .tabs{width:64px} html.land .tabs button{font-size:11px} html.land .tabs button::before{width:22px;height:22px}
+  html.land #sheet{right:64px}
+}
+html.rot .tabs{width:64px} html.rot #field,html.rot #hud,html.rot #sheet{right:64px}
+
+html.land .res{max-width:100%}
+html.land.narrow .res small{display:none}
+html.land.narrow .side span{font-size:10px}
+html.land.narrow .erabtn span{font-size:16px}
+
 </style>
 </head>
 <body>
@@ -436,24 +482,18 @@ html.rot #app{height:var(--appH,100vw)}
 
   <main id="field">
     <canvas id="map" role="img" aria-label="Je dorp. Tik op het land om te verzamelen, tik op het hoofdgebouw voor het volgende tijdperk."></canvas>
-    <div class="chips" id="chips" role="group" aria-label="Kies wat je verzamelt"></div>
     <div class="viewbar" id="viewBar" hidden><span id="viewText"></span><span class="zoom"><button class="buy" data-act="zoom" data-arg="0.8" aria-label="Uitzoomen">−</button><button class="buy" data-act="zoom" data-arg="1.25" aria-label="Inzoomen">+</button></span><button class="buy" data-act="unview" data-arg="">Terug naar mijn dorp</button></div>
     <div class="rschip num" id="rsChip" hidden></div>
-    <div class="timechip" id="timeChip"></div>
-    <button class="questbtn" id="questBtn" data-act="tab" data-arg="q">Opdrachten</button>
-    <button class="photobtn" id="photoBtn" data-act="photo" data-arg="" aria-label="Maak een foto van je dorp">Foto</button>
     <div class="fxchip" id="fxChip" hidden></div>
-    <div class="x3chips" id="x3chips"></div>
-    <button class="bldchip" id="bldChip" data-act="bpanel" data-arg="" aria-label="Bouwers"></button>
     <div class="newsticker" id="newsTicker" hidden></div>
     <div class="bubble" id="bubble" hidden></div>
     <button class="buy movebtn" id="moveBtn" data-act="move" data-arg="" hidden>Klaar met verplaatsen</button>
-    <button class="worldbtn" id="worldBtn" data-act="world" data-arg="">Wereld</button>
     <div class="incbar" id="incBar" hidden></div>
     <div class="replaybar" id="replayBar" hidden></div>
-    <div class="vzoom" id="vZoom"><button id="vZoomIn" data-act="vzoom" data-arg="1.3" aria-label="Inzoomen">+</button><button id="vZoomOut" data-act="vzoom" data-arg="0.77" aria-label="Uitzoomen">−</button><button id="tutBtn" class="tutq" data-act="tut" data-arg="" aria-label="Uitleg van het spel">?</button></div>
     <button class="advbtn" id="advBtn" data-act="adv" data-arg="" hidden></button>
-    <button class="tapbtn" id="tapBtn"><strong id="tapN"></strong><span id="tapL"></span></button>
+    <div class="lcol"><div class="chips" id="chips" role="group" aria-label="Kies wat je verzamelt"></div><div class="x3chips" id="x3chips"></div></div>
+    <div class="rcol"><button class="questbtn" id="questBtn" data-act="tab" data-arg="q">Opdrachten</button><button class="photobtn" id="photoBtn" data-act="photo" data-arg="" aria-label="Maak een foto van je dorp">Foto</button><button class="bldchip" id="bldChip" data-act="bpanel" data-arg="" aria-label="Bouwers"></button><div class="vzoom" id="vZoom"><button id="vZoomIn" data-act="vzoom" data-arg="1.3" aria-label="Inzoomen">+</button><button id="vZoomOut" data-act="vzoom" data-arg="0.77" aria-label="Uitzoomen">−</button><button id="tutBtn" class="tutq" data-act="tut" data-arg="" aria-label="Uitleg van het spel">?</button></div></div>
+    <div class="bbar"><button class="worldbtn" id="worldBtn" data-act="world" data-arg="">Wereld</button><button class="tapbtn" id="tapBtn"><strong id="tapN"></strong><span id="tapL"></span></button><div class="timechip" id="timeChip"></div></div>
     <div id="toast" role="status" hidden></div>
   </main>
 
@@ -1715,7 +1755,7 @@ function VH(){ return ROT ? window.innerWidth : window.innerHeight; }
 function rectL(el){ const r=el.getBoundingClientRect(); if(!ROT) return r; const W=window.innerWidth, o={left:r.top,top:W-r.right,width:r.height,height:r.width}; o.right=o.left+o.width; o.bottom=o.top+o.height; return o; }
 (function(){ let last=''; const fit=() => { const vv=window.visualViewport, w=window.innerWidth, h=Math.round(Math.min(window.innerHeight, vv?vv.height+vv.offsetTop:1e9, document.documentElement.clientHeight||1e9));
     const rot = h>w && w<=900, key=w+'x'+h+rot;
-    if(key!==last){ last=key; ROT=rot; const de=document.documentElement; de.classList.toggle('rot',rot); de.classList.toggle('land', rot || w>=h);
+    if(key!==last){ last=key; ROT=rot; const de=document.documentElement; de.classList.toggle('rot',rot); de.classList.toggle('land', rot || w>=h); de.classList.toggle('narrow', (rot?h:w) < 820);
       de.style.setProperty('--appH',(rot?w:h)+'px'); de.style.setProperty('--appW',(rot?h:w)+'px'); window.scrollTo(0,0); } };
   fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',() => setTimeout(fit,300)); if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
   document.addEventListener('visibilitychange',() => setTimeout(fit,200)); setInterval(fit,1500); })();
@@ -2236,8 +2276,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01c';
-const NEWS=['Het spel is liggend, op elke telefoon: houd je je telefoon rechtop of staat draaien uit, dan staat het spel gewoon op zijn kant. Draai je telefoon en alles staat recht.','Bouwers: bouwen en upgraden kost tijd, met 2 bouwers en tot 5 met edelstenen.','Gevechten zie je echt: pijlen, kogels, kanonskogels en lasers per tijdperk.'];
+const GAME_VERSION='2026-12-01d';
+const NEWS=['Nieuwe indeling voor liggend spelen: knoppen staan netjes in kolommen links en rechts en een balk onderaan, en de bovenbalk is compacter. Zo heb je meer ruimte voor je dorp.','Bouwers, zichtbare gevechten en liggend spelen op elke telefoon.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
