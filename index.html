@@ -284,7 +284,7 @@ b.gold{color:#e3b84c}
 .vs{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:800;font-size:14px}.vsbar{height:10px;border-radius:6px;background:#d9553f;overflow:hidden}.vsbar b{display:block;height:100%;background:#4caf6a}
 .card.found h2{color:#8a5a12}
 
-.x3chips{position:absolute;left:8px;bottom:58px;z-index:3;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;max-width:46%}
+.x3chips{position:absolute;left:8px;bottom:58px;z-index:3;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;max-width:62%}
 .x3chips button{background:rgba(24,33,27,.88);color:var(--bone);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .x3chips button.hot{background:#c4502a;color:#fff;animation:advp 1s ease-in-out infinite}
 .x3chips button.gold{background:var(--gold);color:#1b140c}
@@ -317,6 +317,12 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 .tutbtns{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .tutbtns .buy{background:#6b4a22;color:#f6eedb}
 .tutskip{background:none;border:0;color:#7a5a2e;text-decoration:underline;font-size:13px;padding:6px 0}
+
+.armybox .armynums{display:flex;gap:8px;margin:6px 0}
+.armybox .armynums span{flex:1;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--muted,#bbb)}
+.armybox .armynums b{display:block;font-size:24px;color:var(--gold);line-height:1.1}
+.marches p{margin:4px 0}
+.marches p.bad b{color:#ff8a6a}
 
 </style>
 </head>
@@ -1164,7 +1170,9 @@ function defHtml(){
   if(S.era<2) return `<p class="hint">Verdediging komt vrij in de IJzertijd. Vanaf dan vallen rovers je dorp aan en heb je een muur, torens, een poort en wachters nodig.</p>`;
   const now=Date.now(), def=defence(S,now), exp=raidStr(S), dm=defMult(S), lr=S.lastRaid, u=v => Math.round(v*dm);
   const st = def>=exp*1.1 ? ['on','Sterk genoeg'] : def>=exp*.92 ? ['warn','Op het randje'] : ['bad','Te zwak'];
-  let h=`<div class="row"><h3>Jouw verdediging<i class="num">${def}</i></h3><p>De volgende overval heeft een sterkte van ongeveer <b class="num">${exp}</b>. <span class="pill ${st[0]}">${st[1]}</span></p>
+  const atk=attackPower(S,now), am=army(S,now), ul=UNITS.filter(x => ucount(S,x.id)).map(x => `${ucount(S,x.id)} ${unitName(x,S.era).toLowerCase()} (aanval ${am[x.id][0]})`).join(', ');
+  let h=`<div class="row armybox"><h3>Jouw leger</h3><div class="armynums"><span><b class="num">${atk}</b>aanval</span><span><b class="num">${def}</b>verdediging</span><span><b class="num">${armySize(S)}/${guardCap(S)}</b>soldaten</span></div>${ul?`<p class="hint">${ul}${heroLv(S)?' · held niveau '+heroLv(S):''}</p>`:'<p class="hint">Train soldaten om aan te vallen.</p>'}${typeof marchHtml==='function'?marchHtml():''}</div>
+  <div class="row"><h3>Jouw verdediging<i class="num">${def}</i></h3><p>De volgende overval heeft een sterkte van ongeveer <b class="num">${exp}</b>. <span class="pill ${st[0]}">${st[1]}</span></p>
     <p>Rovers worden na elke overval 10% sterker, en in elk nieuw tijdperk nog veel meer. Je kunt ook tijdens een overval nog bijbouwen.</p><p class="num" id="raidLeft"></p>`;
   if(lr) h+= lr.won ? `<p>Laatste overval afgeslagen (sterkte ${lr.str} tegen jouw ${lr.def}). Buit: ${fmt(lr.gold||0)} goud${lr.gem?' en 1 edelsteen':''}.</p>`
                     : `<p>Laatste overval verloren: sterkte ${lr.str} tegen jouw ${lr.def}. Je verloor 15% van je voedsel, hout, steen en goud${lr.guards?' en '+lr.guards+' wachters':''}.</p>`;
@@ -1288,8 +1296,8 @@ function refresh(){ const now=Date.now(), r=rates(S,now);
   if(S.era>=2){ const def=defence(S,now), rd=S.raid, str=rd?rd.str:raidStr(S), cls = rd ? 'raid' : now<S.peaceUntil ? 'ok' : def>=str*1.1 ? 'ok' : def>=str*.92 ? 'warn' : 'bad';
     if(cls!==thState){ thState=cls; th.className='threat '+cls; }
     $('thText').textContent = rd ? `OVERVAL  rovers ${str} tegen jouw ${def}  ·  ${fmtLeft(rd.end-now)}`
-      : now<S.peaceUntil ? `Verdediging ${def}  ·  vrede, nog ${fmtLeft(S.peaceUntil-now)}`
-      : `Verdediging ${def}  ·  rovers ±${str} over ${fmtLeft(Math.max(0,(S.raidAt||now)-now))}`;
+      : now<S.peaceUntil ? `Aanval ${attackPower(S,now)}  ·  verdediging ${def}  ·  vrede, nog ${fmtLeft(S.peaceUntil-now)}`
+      : `Aanval ${attackPower(S,now)}  ·  verdediging ${def}  ·  rovers ±${str} over ${fmtLeft(Math.max(0,(S.raidAt||now)-now))}`;
     $('thBar').style.width = Math.round(Math.min(1,def/Math.max(1,str))*100)+'%'; }
   document.querySelectorAll('.need').forEach(n => n.classList.toggle('ok', S.res[n.dataset.k] >= +n.dataset.v));
   document.querySelectorAll('[data-have]').forEach(n => { n.textContent = fmt(S.res[n.dataset.have]); });
@@ -1930,6 +1938,7 @@ function xbCalc(now){ const b={}, add=e => { for(const k in e) b[k]=(b[k]||0)+e[
   XB=b; XB_S=S; }
 function x3chips(){ const box=$('x3chips'); if(!box || typeof S==='undefined' || !S) return; const now=Date.now(), view=(typeof VIEW_S!=='undefined'&&VIEW_S)||(typeof WORLD_ON!=='undefined'&&WORLD_ON); let h='';
   if(!view){ if(S.fire) h+=`<button class="hot" data-act="x3" data-arg="fire">Blussen! (${S.fire.hp})</button>`;
+    if(typeof myMarches==='function') for(const m of myMarches()) h+=`<button class="${m.vsme&&!m.mine?'hot':'gold'}" data-act="world" data-arg="">${marchShort(m)}</button>`;
     if(VQ) h+=`<button class="gold" data-act="x3" data-arg="vil">${esc2(VQ.name)} vraagt hulp</button>`;
     if(isNight(now)) h+=`<button data-act="x3" data-arg="nm">Nachthandelaar</button>`;
     if(S.cap && now>=S.cap.t+CAP_DAYS*DAYMS) h+=`<button class="gold" data-act="x3" data-arg="capGo">Capsule klaar!</button>`;
@@ -2004,8 +2013,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-30b';
-const NEWS=['Een tik levert nu ongeveer anderhalve seconde productie op, in plaats van honderdduizenden. Gereedschap en Meestertikker geven een vaste bonus per niveau.','Nieuwe balans: alles binnen de miljoenen, maximaal 2 van elk gebouw en upgraden tot niveau 10.'];
+const GAME_VERSION='2026-11-30c';
+const NEWS=['Je aanval staat nu altijd bovenin naast je verdediging, en in Verdedig zie je je hele leger in grote cijfers.','Loopt er een aanval van of op jou, dan zie je links op de kaart een knop met de aftelklok.','Een tik levert nu ongeveer anderhalve seconde productie op.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2328,6 +2337,14 @@ async function ruinAct(arg){ const [kind,id]=arg.split('|'), now=Date.now(), P=p
     else { const g={}, rt=rates(S,now), f=1+(+r.era||0)*.15; for(const k of MAINH()){ g[k]=Math.ceil(Math.max(1,rt[k])*300*f); S.res[k]+=g[k]; }
       toast('In de ruïnes vind je '+MAINH().map(k => fmt(g[k])+' '+RES_NAME[k].toLowerCase()).join(', ')+'.',5000); if(Math.random()<.08 && typeof findArtifact==='function') findArtifact('Een verkenner in de ruïnes'); }
     dirty=true; loadWorld(); }catch(e){ toast(e.message,5000); } }
+
+// marches in progress, visible everywhere (chips on the village map and in the Verdedig tab), refreshed every 20 s
+function myMarches(){ if(!WORLD || !WORLD.marches) return []; const now=Date.now(); return WORLD.marches.filter(m => (m.mine || m.vsme) && m.arr>now-5000); }
+function marchLabel(m){ const left=Math.max(0,m.arr-Date.now()), tgt = m.kind==='camp' ? 'een barbarenkamp' : m.kind==='scout' ? 'verkenning' : 'een dorp';
+  return m.vsme && !m.mine ? `Aanval van ${esc(m.by)}! ${fmtLeft(left)}` : (m.kind==='scout'?'Verkenner onderweg':'Leger onderweg naar '+tgt)+' · '+fmtLeft(left); }
+function marchShort(m){ const left=fmtLeft(Math.max(0,m.arr-Date.now())); return m.vsme && !m.mine ? `Aanval van ${esc(m.by)}! ${left}` : (m.kind==='scout'?'Verkenner':m.kind==='camp'?'Leger → kamp':'Leger → dorp')+' · '+left; }
+function marchHtml(){ const L=myMarches(); if(!L.length) return ''; return '<div class="marches">'+L.map(m => `<p class="${m.vsme&&!m.mine?'bad':''}"><b>${marchLabel(m)}</b></p>`).join('')+'<div class="act"><button class="buy alt" data-act="world" data-arg="">Bekijk op de wereldkaart</button></div></div>'; }
+setInterval(() => { if(typeof S==='undefined' || !S || S.era<2 || typeof STATUS==='undefined' || STATUS!=='approved' || WORLD_ON) return; if(Date.now()-wLoad>20000) loadWorld(); }, 5000);
 
 // ---- social (online build): weekend tournament, gifts between players, coat of arms and title
 let TOUR=null, tourT=0, tourSent=-1, giftTo=null;
