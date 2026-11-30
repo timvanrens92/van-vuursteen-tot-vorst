@@ -556,9 +556,11 @@ function disc(s){ return (1-.08*s.gb)*(1-tb(s,'build'))*(1-bonusB(s,'build')); }
 function buildCost(s,d){ return scaled(d.cost, Math.pow(d.g||GROWTH, s.b[d.id]||0)*disc(s)); }
 function bulkCost(s,d,k){ const g=d.g||GROWTH, n=s.b[d.id]||0; let f=0; for(let q=0;q<k;q++) f+=Math.pow(g,n+q); return scaled(d.cost,f*disc(s)); }
 function buyBulk(s,d,k){ if(d.era>s.era || (s.b[d.id]||0)+k>MAXN || !pay(s,bulkCost(s,d,k))) return false; s.b[d.id]=(s.b[d.id]||0)+k; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
-function lvlCap(s,d){ return Math.max(1,Math.min(MAXLVL, 3+s.era-d.era)); }
+// each era unlocks one level more; in the last era every building can go all the way to level 10
+function lvlCap(s,d){ return s.era>=ERAS.length-1 ? MAXLVL : Math.max(1,Math.min(MAXLVL, 3+s.era-d.era)); }
 const UPG = 1.75;
-function upCost(s,d){ return scaled(d.up, Math.pow(UPG,(s.lv[d.id]||1)-1)*disc(s)); }
+function capCost(c){ for(const k in c) c[k]=Math.min(c[k],9e6); return c; }
+function upCost(s,d){ return capCost(scaled(d.up, Math.pow(UPG,(s.lv[d.id]||1)-1)*disc(s))); }
 function toolCost(s){ const v=30*Math.pow(3.5,s.tool); return {food:v,wood:v}; }
 // a tap is worth a few seconds of what your village makes of that resource (at least a little), boosted by tools and gem upgrades
 const TOOLMAX = 10;
@@ -573,7 +575,7 @@ function maxBuild(s,d){ if(d.era>s.era) return 0; const g=d.g||GROWTH, n=s.b[d.i
   while(n+k<MAXN){ const f2=f+Math.pow(g,n+k); if(!can(s,scaled(d.cost,f2*ds))) break; f=f2; k++; } return k; }
 function buyMax(s,d){ const k=maxBuild(s,d); if(!k) return 0; return buyBulk(s,d,k) ? k : 0; }
 function maxUp(s,d){ if(!s.b[d.id]) return 0; const res=Object.assign({},s.res), cap=lvlCap(s,d); let L=s.lv[d.id]||1, k=0;
-  while(L<cap){ const c=scaled(d.up, Math.pow(UPG,L-1)*disc(s)); let ok=true; for(const r in c) if(res[r]<c[r]){ ok=false; break; } if(!ok) break; for(const r in c) res[r]-=c[r]; L++; k++; } return k; }
+  while(L<cap){ const c=capCost(scaled(d.up, Math.pow(UPG,L-1)*disc(s))); let ok=true; for(const r in c) if(res[r]<c[r]){ ok=false; break; } if(!ok) break; for(const r in c) res[r]-=c[r]; L++; k++; } return k; }
 function upMax(s,d){ let k=0; while(upgrade(s,d)) k++; return k; }
 function canUpgrade(s,d){ return !!s.b[d.id] && (s.lv[d.id]||1) < lvlCap(s,d); }
 function upgrade(s,d){ if(!canUpgrade(s,d) || !pay(s,upCost(s,d))) return false; s.lv[d.id]=(s.lv[d.id]||1)+1; return true; }
@@ -1159,7 +1161,7 @@ function buildingRow(d, needed){ const n=count(S,d.id), L=S.lv[d.id]||1, cap=lvl
   const sides=d.side.map(sd => { const late=sd.e && S.era<sd.e, on=n&&L>=sd.l&&!late; return `<span class="pill ${on?'on':''}">${RES_NAME[sd.r]}: ${late?'vanaf '+de(ERAS[sd.e]):on?'actief':'vanaf niveau '+sd.l}</span>`; }).join('');
   let up='', ms='', bulk='';
   if(n){ if(L>=MAXLVL) up='<p class="hint">Hoogste niveau bereikt.</p>';
-    else if(L>=cap) up=`<p class="hint">Niveau ${L+1} komt vrij in ${ERAS[S.era+1]?de(ERAS[S.era+1]):'een later tijdperk'}.</p>`;
+    else if(L>=cap) up=`<p class="hint">Niveau ${L+1} komt vrij in ${ERAS[S.era+1]?de(ERAS[S.era+1]):'de Ruimtetijd'}.</p>`;
     else { const br=d.side.filter(sd=>sd.l===L+1).map(sd=>RES_NAME[sd.r].toLowerCase()), pct=Math.round((LVL[L]/LVL[L-1]-1)*100);
       up=actLine('Upgrade','up',d.id,upCost(S,d),`Naar niveau ${L+1}: ${prod?'+'+pct+'% productie':'wachters 25% sterker'}${br.length?', brengt '+br.join(' en '):''}. `); } }
   return `<div class="row"><h3>${d.name}<i class="num">${n} / ${MAXN}${n?' · niveau '+L+' / '+MAXLVL:''}</i></h3>${needed?`<p><span class="pill warn">Nodig voor ${de(ERAS[S.era+1])}</span></p>`:''}
@@ -2013,8 +2015,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-30c';
-const NEWS=['Je aanval staat nu altijd bovenin naast je verdediging, en in Verdedig zie je je hele leger in grote cijfers.','Loopt er een aanval van of op jou, dan zie je links op de kaart een knop met de aftelklok.','Een tik levert nu ongeveer anderhalve seconde productie op.'];
+const GAME_VERSION='2026-11-30d';
+const NEWS=['In de Ruimtetijd kun je nu alle gebouwen upgraden tot niveau 10.','Je aanval staat bovenin naast je verdediging, en lopende aanvallen zie je links op de kaart.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
