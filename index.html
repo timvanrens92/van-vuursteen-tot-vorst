@@ -356,7 +356,9 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 #rotate{display:none}
 @media (orientation:portrait) and (max-width:900px){
   #rotate{display:flex;position:fixed;inset:0;z-index:999;background:var(--ground);align-items:center;justify-content:center;text-align:center;padding:30px}
-  #rotate p{color:var(--muted);max-width:280px;margin:10px auto 0}
+  #rotate p{color:var(--muted);max-width:300px;margin:10px auto 0}
+  #rotate .rotgo{margin-top:18px;padding:12px 26px;font-size:18px}
+  #rotate .rothint{font-size:13px;margin-top:16px}
   .rotph{width:56px;height:92px;border:4px solid var(--bone);border-radius:12px;margin:0 auto 18px;animation:rotph 2.2s ease-in-out infinite}
   @keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
   #app{visibility:hidden}
@@ -426,7 +428,7 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 </style>
 </head>
 <body>
-<div id="rotate"><div><div class="rotph"></div><h2>Draai je telefoon</h2><p>Van Vuursteen tot Vorst speel je liggend: zo heb je ruimte voor je hele dorp.</p></div></div>
+<div id="rotate"><div><div class="rotph"></div><h2>Draai je telefoon</h2><p>Van Vuursteen tot Vorst speel je liggend: zo heb je ruimte voor je hele dorp.</p><button class="buy rotgo" id="rotGo" type="button">Speel liggend</button><p class="rothint" id="rotHint">Gebeurt er niets als je draait? Dan staat automatisch draaien uit. Tik op de knop hierboven, of zet draaien aan in het snelmenu van je telefoon (veeg van boven naar beneden).</p></div></div>
 <div id="app">
   <header id="hud">
     <div class="hudtop">
@@ -1742,6 +1744,14 @@ function builderHtml(){ const now=Date.now(), nb=builders(S,now), J=S.jobs||[];
   const xs=(S.xb||[]).filter(u => u>now); if(xs.length) h+=`<p class="hint">Extra bouwers: ${xs.map(u => 'nog '+fmtLeft(u-now)).join(', ')}.</p>`;
   return h+'</div>'+(S.ob?'':'<p class="hint">Wil je het niet zelf doen? De Opzichter (Winkel) zet vrije bouwers vanzelf aan het werk.</p>'); }
 
+// landscape: lock the screen sideways (works on Android, also with auto-rotate off, and in the installed app)
+async function goLandscape(){ try{ if(!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && !document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({navigationUI:'hide'}); }catch(e){}
+  try{ if(screen.orientation && screen.orientation.lock){ await screen.orientation.lock('landscape'); return true; } }catch(e){}
+  const h=$('rotHint'); if(h) h.textContent='Je telefoon laat het spel niet zelf draaien. Zet automatisch draaien aan (op iPhone: Bedieningspaneel, het slotje met de pijl) en houd je telefoon liggend.'; return false; }
+(function(){ const b=$('rotGo'); if(b) b.addEventListener('click', goLandscape);
+  // the installed app: try once on the first tap
+  if(window.matchMedia && matchMedia('(display-mode: standalone)').matches){ const once=() => { document.removeEventListener('pointerdown',once,true); goLandscape(); }; document.addEventListener('pointerdown',once,true); } })();
+
 // ---- extras: daily missions with a streak, events with choices, famous visitors, world wonders panel, village chronicle
 const DAYMS=86400000;
 function dayKey(t){ const d=new Date(t); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
@@ -2223,7 +2233,7 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01a';
+const GAME_VERSION='2026-12-01b';
 const NEWS=['Het spel is nu liggend: je dorp vult het hele scherm en het menu staat rechts.','Bouwers! Bouwen en upgraden kost tijd, en je hebt 2 bouwers. Met edelstenen maak je het meteen af of huur je tijdelijk extra bouwers, tot 5.','Gevechten zie je echt: pijlen, kogels, kanonskogels en lasers per tijdperk, met inslagen en ontploffingen.','Ida, de dorpsoudste, legt nieuwe spelers uit hoe alles werkt.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
