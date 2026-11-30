@@ -341,9 +341,92 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 #rankList .rk{margin:0 0 4px;padding:6px 10px;min-height:0}
 #rankList .rk .rkname{font-size:15px}
 
+.bldchip{position:absolute;right:8px;top:48px;z-index:3;background:rgba(24,33,27,.9);color:var(--bone);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px 4px 8px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.bldchip.idle{background:var(--gold);color:#1b140c;animation:advp 1.6s ease-in-out infinite}
+.bldchip .hammer{width:18px;height:18px;display:inline-block;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l9-9' stroke='%235a3a1a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M10 4l6-2 6 6-2 6-4-4-3 3-3-3 3-3z' fill='%23888'/%3E%3C/svg%3E")}
+.dur{white-space:nowrap;opacity:.85;font-weight:700}
+.jobbox{background:rgba(240,197,78,.12);border-radius:10px;padding:8px;margin:6px 0}
+.jobbox p{margin:0 0 6px}
+.bldbox p{margin:4px 0}
+.bldbox .sub2{font-weight:800;margin-top:8px;opacity:.85;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.buy.mini{padding:3px 8px;font-size:12px;margin-left:6px}
+.gemi::after{content:'';display:inline-block;width:11px;height:13px;margin-left:5px;vertical-align:-1px;background:#3fc6a8;clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%)}
+
+/* ===== Landscape layout (Nov 2026): the village fills the screen, menu rail on the right, panels slide in over the map ===== */
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  #rotate{display:flex;position:fixed;inset:0;z-index:999;background:var(--ground);align-items:center;justify-content:center;text-align:center;padding:30px}
+  #rotate p{color:var(--muted);max-width:280px;margin:10px auto 0}
+  .rotph{width:56px;height:92px;border:4px solid var(--bone);border-radius:12px;margin:0 auto 18px;animation:rotph 2.2s ease-in-out infinite}
+  @keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+  #app{visibility:hidden}
+}
+@media (orientation:landscape){
+  #app{max-width:none;display:block}
+  #field{position:absolute;left:0;top:0;bottom:0;right:76px;min-height:0}
+  #hud{position:absolute;left:0;right:76px;top:0;z-index:4;background:linear-gradient(rgba(16,22,18,.85),rgba(16,22,18,0));padding:6px 8px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 8px;pointer-events:none}
+  #hud > *{pointer-events:auto}
+  .hudtop{grid-column:1;grid-row:1;gap:6px}
+  .erabtn{padding:3px 10px 4px;flex:none;max-width:42vw}
+  .erabtn span{font-size:21px}.erabtn small{font-size:12px}
+  .gemchip{padding:0 10px;font-size:15px}
+  .res{grid-column:2;grid-row:1;justify-self:end;display:flex;gap:5px}
+  .res div{display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(24,33,27,.9)}
+  .res b{font-size:15px}.res small{font-size:11px;margin-left:2px}
+  .side{grid-column:2;grid-row:2;justify-self:end;max-width:100%}
+  .side span{background:rgba(24,33,27,.85);font-size:12px}
+  .threat{grid-column:1;grid-row:2;font-size:12px;padding:3px 9px 4px;max-width:46vw}
+  #notice{position:absolute;left:50%;transform:translateX(-50%);top:70px;z-index:5;max-width:60vw}
+  .chips{top:86px}
+  .timechip{top:auto;bottom:52px;right:8px}
+  .questbtn{top:86px}
+  .photobtn{top:122px}
+  .bldchip{top:76px;left:50%;right:auto;transform:translateX(-50%)}
+  .erabtn small{display:none}
+  .rschip{top:auto;bottom:84px;right:8px}
+  .vzoom{right:8px;bottom:92px;top:auto;transform:none}
+  .vzoom button{width:36px;height:36px}
+  .x3chips{left:8px;bottom:58px}
+  .worldbtn{left:8px;right:auto;bottom:8px;padding:9px 18px;font-size:16px;background:#8a3324;border-color:#e8836c}
+  .tapbtn{bottom:8px}
+  .newsticker{left:140px;right:150px;bottom:56px}
+  .fxchip{top:112px}
+  .viewbar{top:76px}
+  /* menu rail */
+  .tabs{position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;flex-direction:column;border-top:0;border-left:1px solid var(--line);z-index:7;padding:4px 0}
+  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;font-size:12px;border-top:0;border-left:3px solid transparent}
+  .tabs button::before{content:'';width:26px;height:26px;background:center/contain no-repeat;opacity:.85}
+  .tabs button[aria-selected="true"]{border-left-color:var(--banner);border-top-color:transparent}
+  .tabs button[aria-selected="true"]::before{opacity:1}
+  /* panel */
+  #sheet{position:absolute;top:0;bottom:0;right:76px;width:min(440px,52vw);z-index:6;border-top:0;border-left:2px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.45);animation:sheetin .18s ease-out}
+  #sheet.tall{width:min(520px,60vw)}
+  @keyframes sheetin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+  .sheethead button{font-size:0;width:34px;height:34px;padding:0;border-radius:8px;background:#b3261e;border:2px solid #ffb4a6;position:relative}
+  .sheethead button::before{content:'×';font-size:26px;line-height:28px;color:#fff;font-weight:800}
+  #toast{top:auto;bottom:62px;z-index:8;max-width:56vw}
+}
+@media (orientation:landscape){ .tabs button[data-arg="b"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l9-9'/%3E%3Cpath d='M12 4l5-1 4 4-1 5-3-3-3 3-3-3 3-3z'/%3E%3C/svg%3E")} }
+@media (orientation:landscape){ .tabs button[data-arg="d"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'/%3E%3C/svg%3E")} }
+@media (orientation:landscape){ .tabs button[data-arg="u"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E")} }
+@media (orientation:landscape){ .tabs button[data-arg="s"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")} }
+@media (orientation:landscape){ .tabs button[data-arg="a"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M3 20c0-4 3-6 6-6s6 2 6 6'/%3E%3Cpath d='M15 15c3 0 6 1 6 5'/%3E%3C/svg%3E")} }
+
+.tutbox{display:flex;align-items:flex-end;gap:0;background:none;border:0;box-shadow:none;padding:0;max-width:560px;pointer-events:none}
+.tutbox > *{pointer-events:auto}
+.tutface{width:110px;height:143px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));margin-right:-8px;z-index:1}
+.tutbub{flex:1;background:#fffaf0;color:#2a1d10;border:3px solid #6b4a22;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
+.tutbub::before{content:'';position:absolute;left:-14px;bottom:26px;border:9px solid transparent;border-right:14px solid #6b4a22}
+@media (orientation:landscape){ .tutbox{left:10px;right:auto;margin:0;width:min(560px,62vw)} .tutface{width:130px;height:169px} }
+.tutarrow{position:fixed;z-index:72;width:48px;height:44px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M2 14h24V2l20 20-20 20V30H2z' fill='%23ffb020' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.tutarrow.pl{animation:tarr 0.8s ease-in-out infinite alternate}
+.tutarrow.pr{transform:scaleX(-1);animation:tarr2 0.8s ease-in-out infinite alternate}
+@keyframes tarr{to{margin-left:-10px}} @keyframes tarr2{to{margin-left:10px}}
+
 </style>
 </head>
 <body>
+<div id="rotate"><div><div class="rotph"></div><h2>Draai je telefoon</h2><p>Van Vuursteen tot Vorst speel je liggend: zo heb je ruimte voor je hele dorp.</p></div></div>
 <div id="app">
   <header id="hud">
     <div class="hudtop">
@@ -366,6 +449,7 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
     <button class="photobtn" id="photoBtn" data-act="photo" data-arg="" aria-label="Maak een foto van je dorp">Foto</button>
     <div class="fxchip" id="fxChip" hidden></div>
     <div class="x3chips" id="x3chips"></div>
+    <button class="bldchip" id="bldChip" data-act="bpanel" data-arg="" aria-label="Bouwers"></button>
     <div class="newsticker" id="newsTicker" hidden></div>
     <div class="bubble" id="bubble" hidden></div>
     <button class="buy movebtn" id="moveBtn" data-act="move" data-arg="" hidden>Klaar met verplaatsen</button>
@@ -538,10 +622,10 @@ const SLOTKEY = {}; SLOTS.forEach(t => SLOTKEY['t'+t.idx]=1);
 
 function newState(now){ const res={}; for(const k of RES) res[k]=0;
   return {v:V,res,b:{},lv:{},map:{},era:0,tool:0,gems:0,gp:0,gc:0,auto:0,go:0,gb:0,gs:0,gk:0,wall:0,gate:0,guards:0,u:{arc:0,cav:0,sie:0},hero:null,towers:0,deco:{},rn:0,raid:null,
-    boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:3,last:now}; }
+    boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:3,jobs:[],xb:[],last:now}; }
 function hydrate(saved,now){ const s=Object.assign(newState(now),saved); s.res=Object.assign(newState(now).res,saved.res||{});
   for(const k of ['b','lv','map','tech']) s[k]=Object.assign({},saved[k]||{}); s.u=Object.assign({arc:0,cav:0,sie:0},saved.u||{}); s.deco=Object.assign({},saved.deco||{}); s.hero=saved.hero?Object.assign({},saved.hero):null; s.rs=saved.rs?Object.assign({},saved.rs):null; s.flags=(saved.flags||[0]).slice(); s.claimed=(saved.claimed||[]).slice(-300);
-  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); s.tool=Math.min(s.tool||0,TOOLMAX); return s; }
+  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); s.tool=Math.min(s.tool||0,TOOLMAX); s.jobs=(saved.jobs||[]).map(j => Object.assign({},j)); s.xb=(saved.xb||[]).slice(); return s; }
 // Balance 2 (Nov 2026): fewer, pricier buildings and smaller numbers. Old saves keep their era, levels, research and gems;
 // building counts shrink (n^0.8) and stockpiles become at most half an hour of the new production.
 // Balance 3 (30 Nov 2026): at most 2 of each building (what you see on the map), growth comes from levels (up to 10),
@@ -597,16 +681,39 @@ function can(s,c){ for(const k in c) if(s.res[k] < c[k]) return false; return tr
 function pay(s,c){ if(!can(s,c)) return false; for(const k in c) s.res[k]-=c[k]; return true; }
 function produce(s,sec,now){ const r=rates(s,now); for(const k of RES) s.res[k]=Math.min(RESCAP,s.res[k]+r[k]*sec); return r; }
 function capRes(s){ for(const k of RES) if(s.res[k]>RESCAP) s.res[k]=RESCAP; }
-function buy(s,d){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN || !pay(s,buildCost(s,d))) return false; s.b[d.id]=(s.b[d.id]||0)+1; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
+function buyNow(s,d){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN || !pay(s,buildCost(s,d))) return false; s.b[d.id]=(s.b[d.id]||0)+1; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
 // how many you can afford in one go (buildings: count, levels: steps up to the cap)
 function maxBuild(s,d){ if(d.era>s.era) return 0; const g=d.g||GROWTH, n=s.b[d.id]||0, ds=disc(s); let f=0, k=0;
   while(n+k<MAXN){ const f2=f+Math.pow(g,n+k); if(!can(s,scaled(d.cost,f2*ds))) break; f=f2; k++; } return k; }
-function buyMax(s,d){ const k=maxBuild(s,d); if(!k) return 0; return buyBulk(s,d,k) ? k : 0; }
+function buyMax(s,d){ return buy(s,d) ? 1 : 0; }
 function maxUp(s,d){ if(!s.b[d.id]) return 0; const res=Object.assign({},s.res), cap=lvlCap(s,d); let L=s.lv[d.id]||1, k=0;
   while(L<cap){ const c=capCost(scaled(d.up, Math.pow(UPG,L-1)*disc(s))); let ok=true; for(const r in c) if(res[r]<c[r]){ ok=false; break; } if(!ok) break; for(const r in c) res[r]-=c[r]; L++; k++; } return k; }
-function upMax(s,d){ let k=0; while(upgrade(s,d)) k++; return k; }
+function upMax(s,d){ return upgrade(s,d) ? 1 : 0; }
+// ---- builders: building and upgrading takes time. 2 builders, up to 5 with gems (each extra one for 24 hours).
+const BUILDERS=2, BUILDERS_MAX=5, XB_HOURS=24, XB_COST=25;
+function builders(s,now){ now=now||Date.now(); return Math.min(BUILDERS_MAX, BUILDERS+(s.xb||[]).filter(u => u>now).length); }
+function freeBuilders(s,now){ return builders(s,now)-(s.jobs||[]).length; }
+function jobOf(s,id){ return (s.jobs||[]).find(j => j.id===id); }
+// seconds: longer per level, per era of the building, and a bit longer every era you are further
+function buildTime(s,d,kind){ const L = kind==='b' ? 1 : (s.lv[d.id]||1)+1;
+  return Math.max(3,Math.round(8*Math.pow(1.75,d.era)*Math.pow(1.45,L-1)*Math.pow(1.12,Math.max(0,s.era-d.era))*(kind==='b'&&(s.b[d.id]||0)?1.3:1)*(1-.08*(s.gb||0)))); }
+function gemsFor(sec){ return Math.max(1,Math.ceil(sec/360)); }
+function canStart(s,d,kind,now){ if(d.era>s.era || freeBuilders(s,now)<1 || jobOf(s,d.id)) return false; return kind==='b' ? (s.b[d.id]||0)<MAXN : canUpgrade(s,d); }
+function startJob(s,d,kind,now){ now=now||Date.now(); if(!canStart(s,d,kind,now) || !pay(s,kind==='b'?buildCost(s,d):upCost(s,d))) return false;
+  s.jobs=(s.jobs||[]).concat([{id:d.id,k:kind,start:now,end:now+buildTime(s,d,kind)*1000}]); if(kind==='b') syncMap(s); return true; }
+function finishJobs(s,now){ const done=[]; s.jobs=(s.jobs||[]).filter(j => { if(j.end>now) return true; const d=BY[j.id]; if(!d) return false;
+    if(j.k==='b'){ s.b[d.id]=Math.min(MAXN,(s.b[d.id]||0)+1); if(!s.lv[d.id]) s.lv[d.id]=1; } else s.lv[d.id]=Math.min(MAXLVL,(s.lv[d.id]||1)+1);
+    done.push(j); return false; }); if(done.length) syncMap(s); return done; }
+function jobRushCost(s,j,now){ return gemsFor(Math.max(0,(j.end-(now||Date.now()))/1000)); }
+function rushJob(s,id,now){ const j=jobOf(s,id); if(!j) return false; const c=jobRushCost(s,j,now); if(s.gems<c) return false; s.gems-=c; j.end=now; return finishJobs(s,now); }
+// start and finish right away: resources plus gems for the whole build time
+function instantCost(s,d,kind){ return gemsFor(buildTime(s,d,kind)); }
+function instant(s,d,kind,now){ const g=instantCost(s,d,kind); if(s.gems<g || !startJob(s,d,kind,now)) return false; s.gems-=g; jobOf(s,d.id).end=now; return finishJobs(s,now); }
+function buyBuilder(s,now){ if(builders(s,now)>=BUILDERS_MAX || s.gems<XB_COST) return false; s.gems-=XB_COST; s.xb=(s.xb||[]).filter(u => u>now).concat([now+XB_HOURS*3600000]); return true; }
+function buy(s,d){ return startJob(s,d,'b'); }
+function upgrade(s,d){ return startJob(s,d,'u'); }
 function canUpgrade(s,d){ return !!s.b[d.id] && (s.lv[d.id]||1) < lvlCap(s,d); }
-function upgrade(s,d){ if(!canUpgrade(s,d) || !pay(s,upCost(s,d))) return false; s.lv[d.id]=(s.lv[d.id]||1)+1; return true; }
+function upgradeNow(s,d){ if(!canUpgrade(s,d) || !pay(s,upCost(s,d))) return false; s.lv[d.id]=(s.lv[d.id]||1)+1; return true; }
 function buyTool(s){ if(s.tool>=TOOLMAX || !pay(s,toolCost(s))) return false; s.tool++; return true; }
 function click(s){ const p=clickPower(s); s.res[s.sel]=Math.min(RESCAP,s.res[s.sel]+p); s.taps=(s.taps||0)+1; return p; }
 function autoClick(s,sec){ if(s.auto) s.res[s.sel]=Math.min(RESCAP,s.res[s.sel]+clickPower(s)*2*s.auto*sec); }
@@ -688,7 +795,7 @@ function eraReqs(s){ const e=ERAS[s.era+1], out=[]; if(!e) return out;
 function canAdvance(s){ const r=eraReqs(s); return r.length>0 && r.every(x=>x.ok); }
 function advance(s,now){ if(!canAdvance(s)) return false; pay(s,ERAS[s.era+1].cost); s.era++; s.gems+=5; s.rn=0; if(s.era===2) s.raidAt=now+RAID_MS; syncMap(s); return true; }
 
-function shown(s,d){ return Math.min(MAXN, s.b[d.id]||0); }
+function shown(s,d){ const j=(s.jobs||[]).find(x => x.id===d.id && x.k==='b'); return Math.min(MAXN, (s.b[d.id]||0)+(j?1:0)); }
 function syncMap(s){ for(const k in s.map) if(!SLOTKEY[k]) delete s.map[k];
   const R=RAD[s.era], free=SLOTS.filter(t => t.ring<=R && !s.map['t'+t.idx] && !s.deco['t'+t.idx]), cnt={};
   for(const k of Object.keys(s.map).sort((a,b)=>SLOTS.findIndex(x=>"t"+x.idx===a)-SLOTS.findIndex(x=>"t"+x.idx===b))){ const id=s.map[k], d=BY[id]; if(!d) continue; if((cnt[id]||0) >= shown(s,d)){ delete s.map[k]; const tl=SLOTS.find(x => 't'+x.idx===k); if(tl && tl.ring<=R) free.push(tl); } else cnt[id]=(cnt[id]||0)+1; }
@@ -760,13 +867,13 @@ const PR_ERA = 6;
 function prMult(s){ return 1+.5*(s.pr||0); }
 function prGain(s){ return s.era>=PR_ERA ? s.era-PR_ERA+1 : 0; }
 function prestige(s,now){ const g=prGain(s); if(!g) return false; const keep={};
-  for(const k of ['gems','gp','gc','auto','go','gb','gs','gk','ob','obOff','flag','flags','claimed','resetAt','pr','dq','streak','chron','taps','bal','evAt','dyn','sec','art','sp','seed','cap','vil','graves','proph','tt','kid','posts','nm','story','tut']) keep[k]=s[k];
+  for(const k of ['gems','gp','gc','auto','go','gb','gs','gk','ob','obOff','flag','flags','claimed','resetAt','pr','dq','streak','chron','taps','bal','evAt','dyn','sec','art','sp','seed','cap','vil','graves','proph','tt','kid','posts','nm','story','tut','xb']) keep[k]=s[k];
   const fresh=newState(now); for(const k in fresh) s[k]=fresh[k]; Object.assign(s,keep); s.pr=(keep.pr||0)+g; s.gems+=5*g; return g; }
 
 // ---- the overseer (gem upgrade): builds the cheapest affordable building, keeps a 25% reserve
 const OB_EVERY=[0,15,6,2];
 function overseerPick(s,fl){ let best=null, bc=Infinity;
-  for(const d of BUILD){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN) continue; const c=buildCost(s,d); let ok=true, sum=0;
+  for(const d of BUILD){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN || jobOf(s,d.id)) continue; const c=buildCost(s,d); let ok=true, sum=0;
     for(const k in c){ if(s.res[k]-c[k] < (fl?fl[k]:s.res[k]*.25)){ ok=false; break; } sum+=c[k]; }
     if(ok && sum<bc){ bc=sum; best=d; } }
   return best; }
@@ -777,7 +884,7 @@ function overseer(s,now){ if(!s.ob || s.obOff) return null; if(now-(s.obT||0) < 
   return first; }
 function keeps(s,c,fl){ for(const k in c) if(s.res[k]-c[k] < (fl?fl[k]:s.res[k]*.25)) return false; return true; }
 function overseerUpPick(s,fl){ let best=null, bc=Infinity;
-  for(const d of BUILD){ if(d.era>s.era || !s.b[d.id] || !canUpgrade(s,d)) continue; const c=upCost(s,d); if(!keeps(s,c,fl)) continue; let sum=0; for(const k in c) sum+=c[k]; if(sum<bc){ bc=sum; best=d; } }
+  for(const d of BUILD){ if(d.era>s.era || !s.b[d.id] || !canUpgrade(s,d) || jobOf(s,d.id)) continue; const c=upCost(s,d); if(!keeps(s,c,fl)) continue; let sum=0; for(const k in c) sum+=c[k]; if(sum<bc){ bc=sum; best=d; } }
   return best; }
 
 // ---- day and night (the player's own clock) and the seasons (the calendar)
@@ -1055,7 +1162,7 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
   const gateI=MID, lineJ = s.wall ? hi+.75 : MID+1.5, shown=Math.min(armySize(s),8), el=raid?raid.el:0, AP=9, dur=raid?raid.dur:1;
   const f = raid ? Math.max(0,Math.min(1,(el-AP)/(dur-AP))) : 0, ratio = (raid||after) ? Math.min(1,(raid||after).def/Math.max(1,(raid||after).str)) : 1;
   const idle=[[MID-.62,hi+.5],[MID+.62,hi+.5],[lo+.8,hi+.5],[hi+.5,MID],[hi+.5,lo+.8],[hi-.8,hi+.5],[hi+.5,hi-.8],[lo+2,hi+.5]];
-  const alive=[]; let shots=[];
+  const alive=[], defs=[]; let shots=[];
   if(raid || after){ const n=(raid||after).n, gone = raid ? Math.floor(n*Math.min(1,f*1.12)*ratio+1e-6) : (after.won ? n : Math.min(n-2,Math.floor(n*ratio)));
     for(let k=0;k<n;k++){ const lane=((k*7)%n)/(n-1||1)-.5, depth=(k%3)*.5, si=gateI+lane*5, sj=GN+2.5+depth, ti=gateI+lane*1.9, tj=lineJ+.55+depth*.55; let i,j,o={flip:false,walk:0};
       if(raid){ const p=Math.min(1,el/AP), q=p*p*(3-2*p); i=si+(ti-si)*q; j=sj+(tj-sj)*q; if(p<1) o.walk=el*11+k; else { const lunge=Math.max(0,Math.sin(el*6+k*1.7))*.16; j-=lunge; }
@@ -1074,16 +1181,18 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
       i+= (bi-i)*q; j+=(bj-j)*q; if(p>0&&p<1) o.walk=el*12+k; else if(p>=1){ j+=Math.max(0,Math.sin(el*6+k*2.3))*.12; }
       if(k<down){ o.down=true; o.walk=0; } }
     const ut=unitOf(s,k,shown); o.unit=ut; if(ut==='arc') o.tool='bow'; if(ut==='cav' || ut==='sie') o.tool=null;
-    const [x,y]=P(i,j), look=guardLook(s,o); if(ut==='arc') look.tool='bow'; if(ut==='cav'||ut==='sie') look.tool=ut==='cav'&&s.era<6?'spear':null; put(i,j,()=>person(c,x,y,look)); }
+    const [x,y]=P(i,j), look=guardLook(s,o); if(ut==='arc') look.tool='bow'; if(ut==='cav'||ut==='sie') look.tool=ut==='cav'&&s.era<6?'spear':null; put(i,j,()=>person(c,x,y,look)); if(raid && !o.down) defs.push([x,y-14,ut,k]); }
   if(s.hero){ let hi2=MID+.05, hj=s.wall?hi+.35:MID+1.2, o={unit:'inf',walk:0}; if(raid){ const p=Math.max(0,Math.min(1,(el-2)/4)); hj+=(lineJ+.1-hj)*p; if(p>0&&p<1) o.walk=el*12; }
     const [x,y]=P(hi2,hj), look=guardLook(s,Object.assign(o,{sc:1.8,cape:'#b3261e',crown:true,tool:weapon(s.era,false)})); look.shield=null; put(hi2,hj,()=>person(c,x,y,look)); }
-  const marks=[], tops={}, lit=[]; let ctop=CPT[1]-40;
+  const marks=[], tops={}, lit=[], ccount={}, jobMarks=[]; let ctop=CPT[1]-40;
   const pass=z=>{ for(let sum=-2*EXT;sum<=2*(GN+EXT-1);sum++){ for(let i=-EXT;i<GN+EXT;i++){ const j=sum-i; if(j<-EXT||j>=GN+EXT||zone(i,j)!==z) continue;
         const [x,y]=P(i,j), ring=Math.max(Math.abs(i-MID),Math.abs(j-MID)), inG=i>=0&&j>=0&&i<GN&&j<GN, Tl=inG?TILES[i*GN+j]:null, id=Tl?s.map['t'+Tl.idx]:null;
         if(ring===0){ const L=CENTER[Math.min(e,CENTER.length-1)]; if(e<2) stand(c,'fire',x-24,y+8,1.1+Math.sin(t*9)*.06); ctop=stand(c,L[0],x,y,L[1]);
           if(e===9) stand(c,'rocket',x+30,y+8,.9); if(e>=1) smoke(c,x-8,ctop+10,t,3);
           c.strokeStyle='#4a3520'; c.lineWidth=1.6; c.beginPath(); c.moveTo(x+14,ctop+16); c.lineTo(x+14,ctop-4); c.stroke(); const fl=Math.sin(t*3)*1.5; poly(c,'#2b2118',[x+13,ctop-5, x+28,ctop-1+fl, x+13,ctop+5]); poly(c,(FLAGS[s.flag]||FLAGS[0]).col,[x+14,ctop-3.6, x+25.5,ctop-.8+fl, x+14,ctop+3.4]); }
-        else if(id && ring<=R){ const L=s.lv[id]||1, tp=drawBuilding(c,s,id,x,y,L,t); lit.push([x,(y+tp)/2]); if(opt.marks && opt.marks[id] && !tops[id]){ tops[id]=1; marks.push([x,tp-(L>1?16:8)]); }
+        else if(id && ring<=R){ const L=s.lv[id]||1; ccount[id]=(ccount[id]||0)+1; const jb=jobOf(s,id), nw=jb&&jb.k==='b'&&ccount[id]>(s.b[id]||0), ug=jb&&jb.k==='u'&&ccount[id]===1;
+          let tp; if(nw){ c.save(); c.globalAlpha=.4; tp=drawBuilding(c,s,id,x,y,L,t); c.restore(); scaffold(c,x,y,tp); } else tp=drawBuilding(c,s,id,x,y,L,t);
+          if(nw||ug) jobMarks.push([x,y,tp,jb]); lit.push([x,(y+tp)/2]); if(opt.marks && opt.marks[id] && !tops[id]){ tops[id]=1; marks.push([x,tp-(L>1?16:8)]); }
           if(opt.fx) for(const fx of opt.fx) if(fx.id===id && fx.age<1.4){ for(let q=0;q<5;q++){ const u=(fx.age/1.4+q*.2)%1; dot(c,'rgba(255,236,150,'+(1-u).toFixed(2)+')',x+Math.sin(q*2.4)*14,tp+20-u*42,2.6-u*1.2); } } }
         else if(WSP && i===WSP.i && j===WSP.j){ c.save(); if(WSP.st<W_STAGES) c.globalAlpha=.35+.13*WSP.st; stand(c,'wd_'+WSP.id,x,y+6,(WSP.st<W_STAGES?1.5:1.75)*({eiffel:1.6,liberty:1.5,empire:1.2}[WSP.id]||1)); c.restore(); }
         else if(WSP && Math.abs(i-WSP.i)+Math.abs(j-WSP.j)<=1 && ring>R){ }
@@ -1105,13 +1214,8 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
       c.strokeStyle='#4a3018'; c.lineWidth=1.2; for(let k=1;k<4;k++){ const x=x0+(x1-x0)*k/4, y=y0+(y1-y0)*k/4; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-gh); c.stroke(); } srcs.push([gx,gy-gh]); } }
   towers(2);
   pass(2);
-  if(raid && el>AP-3 && alive.length){ for(let k=0;k<srcs.length;k++){ const cyc=(el*1.5+k*.37), u=cyc%1, tg=alive[Math.floor(h2(Math.floor(cyc),k)*alive.length)], [tx,ty]=P(tg[0],tg[1]), sx=srcs[k][0], sy=srcs[k][1];
-      const x=sx+(tx-sx)*u, y=sy+(ty-10-sy)*u-Math.sin(u*3.14)*(e>=6?0:14);
-      if(e>=9){ c.strokeStyle='rgba(53,200,232,'+(1-u).toFixed(2)+')'; c.lineWidth=2; c.beginPath(); c.moveTo(sx,sy); c.lineTo(tx,ty-10); c.stroke(); }
-      else if(e>=6){ dot(c,'#fff2a8',x,y,1.8); } else { const dx=tx-sx, dy=ty-10-sy, m=Math.hypot(dx,dy)||1; c.strokeStyle='#3a2713'; c.lineWidth=1.5; c.beginPath(); c.moveTo(x,y); c.lineTo(x-dx/m*8,y-dy/m*8+Math.cos(u*3.14)*4); c.stroke(); }
-      if(u>.86) dot(c,'rgba(255,255,255,.9)',tx,ty-10,3.5); } }
-  if(raid && el>=AP && alive.length && shown>down){ for(let k=0;k<3;k++){ const q=(el*3+k*.4)%1, [x,y]=P(gateI+(h2(Math.floor(el*3+k),k)-.5)*3,lineJ+.35); c.strokeStyle='rgba(255,240,160,'+(1-q).toFixed(2)+')'; c.lineWidth=1.6;
-      c.beginPath(); c.moveTo(x-4,y-14); c.lineTo(x+4,y-6); c.moveTo(x+4,y-14); c.lineTo(x-4,y-6); c.stroke(); } }
+  for(const [x,y,tp,jb] of jobMarks) jobOverlay(c,x,y,tp,jb,t);
+  if(raid && el>AP-3 && alive.length) battleFx(c,e,el,AP,srcs,defs,alive,raid);
   if(raid && el>=AP && ratio<1 && s.wall){ smoke(c,gx,gy-10,t*2,3); }
   if(after && !after.won){ smoke(c,gx,gy-8,t*2,4); smoke(c,CPT[0]+10,ctop+20,t*2+.3,4); }
   const badge=(x,y)=>{ const bb=Math.sin(t*4)*2; dot(c,'#3a2713',x,y-bb,8.5); dot(c,'#f0c54e',x,y-bb,7); c.fillStyle='#3a2713'; c.fillRect(x-1.2,y-bb-4.4,2.4,5.4); c.fillRect(x-1.2,y-bb+2.1,2.4,2.4); };
@@ -1131,6 +1235,44 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
   if(opt.markDef && e>=2 && !raid) badge(gx,gy-WALLH[s.wall||1]-22);
 }
 //SCENE-END
+
+// construction: wooden scaffold around a new building, a builder hammering, and a progress bar with time left
+function scaffold(c,x,y,tp){ const h=Math.max(18,y-tp-4); c.strokeStyle='#8a5a2e'; c.lineWidth=2;
+  for(const dx of [-18,18]){ c.beginPath(); c.moveTo(x+dx,y-2); c.lineTo(x+dx,y-h); c.stroke(); }
+  c.lineWidth=1.4; for(let k=1;k<=3;k++){ const yy=y-2-h*k/3.3; c.beginPath(); c.moveTo(x-20,yy); c.lineTo(x+20,yy); c.stroke(); }
+  c.beginPath(); c.moveTo(x-18,y-2); c.lineTo(x+18,y-h); c.stroke(); }
+function jobOverlay(c,x,y,tp,jb,t){ const now=Date.now(), p=Math.min(1,(now-jb.start)/Math.max(1,jb.end-jb.start)), bx=x-22, by=tp-14;
+  person(c,x+20,y+4,{era:0,body:'#e0a030',legs:'#5a4630',tool:'hammer',sc:1.1,flip:true,walk:Math.sin(t*10)>0?.5:0});
+  const hy=y-6+Math.abs(Math.sin(t*10))*-5; c.strokeStyle='#5a3a1a'; c.lineWidth=2; c.beginPath(); c.moveTo(x+14,hy); c.lineTo(x+9,hy-5); c.stroke(); dot(c,'#9aa',x+9,hy-5,2.2);
+  if(Math.sin(t*10)>.9) dot(c,'rgba(255,230,140,.9)',x+8,y-4,2.5);
+  c.fillStyle='rgba(20,16,10,.75)'; c.fillRect(bx-1,by-1,46,8); c.fillStyle='#ffd34a'; c.fillRect(bx,by,44*p,6);
+  c.font='700 9px "Alegreya Sans",sans-serif'; c.textAlign='center'; c.lineWidth=3; c.strokeStyle='rgba(0,0,0,.7)'; const tx=fmtLeft(Math.max(0,jb.end-now));
+  c.strokeText(tx,x,by-3); c.fillStyle='#fff'; c.fillText(tx,x,by-3); }
+
+// ---- battle effects: every shooter fires what fits its era and kind; you see arrows, bullets, cannonballs and lasers fly
+function shotKind(e,who){ if(who==='tower') return e>=9?'laser':e>=8?'mg':e>=5?'ball':'arrow';
+  if(who==='arc') return e>=9?'laser':e>=6?'bullet':'arrow'; if(who==='inf') return e>=6?'bullet':null; if(who==='sie') return e>=5?'ball':'rock'; if(who==='raid') return e>=6?'bullet':'arrow'; return null; }
+function boom(c,x,y,u){ const r=6+u*26; c.fillStyle=`rgba(255,${Math.round(200-u*120)},60,${(1-u)*.9})`; c.beginPath(); c.arc(x,y,r,0,6.283); c.fill(); dot(c,`rgba(80,70,60,${(1-u)*.5})`,x+3,y-r*.6,r*.7); }
+function shot(c,kind,sx,sy,tx,ty,u){ const dx=tx-sx, dy=ty-sy, m=Math.hypot(dx,dy)||1;
+  if(kind==='laser'){ if(u<.5){ c.strokeStyle=`rgba(80,230,255,${(1-u*2).toFixed(2)})`; c.lineWidth=5; c.beginPath(); c.moveTo(sx,sy); c.lineTo(tx,ty); c.stroke(); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=1; c.stroke(); dot(c,'rgba(160,240,255,.8)',tx,ty,4*(1-u)); } return; }
+  if(kind==='bullet' || kind==='mg'){ const n=kind==='mg'?3:1; for(let q=0;q<n;q++){ const v=Math.min(1,u*2.2+q*.12); if(v>=1) continue; const x=sx+dx*v, y=sy+dy*v; c.strokeStyle='rgba(255,200,80,.5)'; c.lineWidth=5; c.beginPath(); c.moveTo(x,y); c.lineTo(x-dx/m*16,y-dy/m*16); c.stroke(); c.strokeStyle='rgba(255,250,200,1)'; c.lineWidth=2.2; c.stroke(); }
+    if(u<.14){ dot(c,'rgba(255,200,90,.9)',sx,sy,7); dot(c,'rgba(255,255,255,.95)',sx,sy,3); } if(u>.42 && u<.6) dot(c,'rgba(255,240,200,.9)',tx,ty,5); return; }
+  if(kind==='ball' || kind==='rock'){ const v=Math.min(1,u*1.15), x=sx+dx*v, y=sy+dy*v-Math.sin(v*3.14)*Math.min(60,m*.45);
+    if(u<.2){ dot(c,`rgba(230,230,220,${(.2-u)*3})`,sx,sy-4,6+u*30); dot(c,'rgba(255,190,90,.9)',sx,sy,u<.06?6:0); }
+    if(v<1){ for(let q=1;q<5;q++){ const w=Math.max(0,v-q*.03), qx=sx+dx*w, qy=sy+dy*w-Math.sin(w*3.14)*Math.min(60,m*.45); dot(c,`rgba(200,200,190,${.35-q*.07})`,qx,qy,4+q); } dot(c,kind==='ball'?'#111':'#8a7a66',x,y,kind==='ball'?5.5:4.5); if(kind==='ball') dot(c,'rgba(255,255,255,.5)',x-1.5,y-1.5,1.5); } else boom(c,tx,ty,Math.min(1,(u-.87)/.13)); return; }
+  // arrow
+  const H=Math.min(26,m*.25), v=Math.min(1,u*1.2), x=sx+dx*v, y=sy+dy*v-Math.sin(v*3.14)*H, ang=Math.atan2(dy-H*3.14*Math.cos(v*3.14),dx);
+  if(v<1){ c.save(); c.translate(x,y); c.rotate(ang); c.scale(1.5,1.5); c.strokeStyle='#3a2713'; c.lineWidth=1.8; c.beginPath(); c.moveTo(-9,0); c.lineTo(3,0); c.stroke(); poly(c,'#eee',[3,-2.4,8,0,3,2.4]); c.strokeStyle='#e04a3a'; c.lineWidth=1.4; c.beginPath(); c.moveTo(-9,0); c.lineTo(-12,-3); c.moveTo(-9,0); c.lineTo(-12,3); c.stroke(); c.restore(); }
+  else dot(c,'rgba(230,220,200,.8)',tx,ty+2,3); }
+function battleFx(c,e,el,AP,srcs,defs,alive,raid){ const tgt=(k,cyc) => { const g=alive[Math.floor(h2(Math.floor(cyc),k)*alive.length)]; const [x,y]=P(g[0],g[1]); return [x,y-12]; };
+  for(let k=0;k<srcs.length;k++){ const cyc=el*1.3+k*.37, u=cyc%1, [tx,ty]=tgt(k,cyc); shot(c,shotKind(e,'tower'),srcs[k][0],srcs[k][1],tx,ty,u); }
+  if(el>=AP-1) for(const [x,y,ut,k] of defs){ const kind=shotKind(e,ut); if(!kind) continue; const cyc=el*(kind==='ball'||kind==='rock'?.7:1.1)+k*.29, u=cyc%1, [tx,ty]=tgt(k+11,cyc); shot(c,kind,x,y,tx,ty,u); }
+  // the attackers shoot back at the defenders or the wall
+  const rk=shotKind(e,'raid'), aims=defs.length?defs.map(d => [d[0],d[1]]):srcs;
+  if(aims.length) for(let k=0;k<alive.length;k+=3){ const cyc=el*.9+k*.41, u=cyc%1; if(Math.floor(cyc)%2) continue; const [i,j]=alive[k], [x,y]=P(i,j), a=aims[Math.floor(h2(Math.floor(cyc),k+5)*aims.length)]; shot(c,rk,x,y-14,a[0],a[1],u); }
+  // hits: small numbers rising above the attackers
+  c.font='800 13px "Alegreya Sans",sans-serif'; c.lineWidth=3; c.strokeStyle='rgba(0,0,0,.6)'; c.textAlign='center';
+  for(let k=0;k<Math.min(4,alive.length);k++){ const cyc=el*1.3+k*.53, u=cyc%1; if(u<.6) continue; const [x,y]=tgt(k*7,cyc), w=(u-.6)/.4; c.fillStyle=`rgba(255,90,70,${1-w})`; c.strokeText('-'+(3+Math.floor(h2(Math.floor(cyc),k)*12)),x,y-8-w*14); c.fillText('-'+(3+Math.floor(h2(Math.floor(cyc),k)*12)),x,y-8-w*14); } }
 
 const $ = id => document.getElementById(id);
 const KEY = 'vuursteen-vorst-v2';
@@ -1170,8 +1312,8 @@ function applyAway(now){
     const lines=[]; if(got.length) lines.push('Je dorp verzamelde '+got.slice(0,6).join(', ')+'.');
     if(gone > away+60) lines.push(`Je dorp werkte ${fmtLeft(away*1000)} door. Met de Nachtwacht (Winkel) werkt het langer door.`);
     const done=researchTick(S,now); if(done) lines.push('Onderzoek klaar: '+done.name+'.');
-    if(S.ob && !S.obOff){ const built={}; for(let i=0;i<Math.min(40,Math.floor(away/(OB_EVERY[Math.min(3,S.ob)]||40)));i++){ const d=overseerPick(S); if(!d || !buy(S,d)) break; built[d.name]=(built[d.name]||0)+1; }
-      const b=Object.keys(built).map(n => built[n]+'× '+n.toLowerCase()); if(b.length) lines.push('Je opzichter bouwde '+b.join(', ')+'.'); }
+    const fin=finishJobs(S,now); if(fin.length) lines.push('Je bouwers maakten af: '+fin.map(j => BY[j.id].name.toLowerCase()+(j.k==='b'?'':' (niveau '+S.lv[j.id]+')')).join(', ')+'.');
+    if(S.ob && !S.obOff){ const f=overseer(S,now); if(f) lines.push('Je opzichter zette je bouwers weer aan het werk.'); }
     if(gone > 300) REPORT={gone, lines, t:now}; else if(got.length) toast('Terwijl je weg was: '+got.slice(0,4).join(', '), 5000); }
   S.last = now; if(S.raid){ S.raid = null; S.raidAt = now+180000; } if(S.raidAt && S.raidAt < now+120000) S.raidAt = now+180000; syncMap(S);
 }
@@ -1185,17 +1327,27 @@ function outText(d,L,n){ if(d.id==='barracks') return `Plek voor ${6*L} soldaten
   for(const k in d.out) parts.push('+'+fmtRate(d.out[k]*LVL[L-1]*m)+' '+RES_NAME[k].toLowerCase()+'/s');
   for(const sd of d.side) if(L>=sd.l && (!sd.e || S.era>=sd.e)) parts.push('+'+fmtRate(sd.q*LVL[L-sd.l]*sm)+' '+RES_NAME[sd.r].toLowerCase()+'/s');
   return parts.join(', ')+' per gebouw'; }
-function buildingRow(d, needed){ const n=count(S,d.id), L=S.lv[d.id]||1, cap=lvlCap(S,d), prod=d.id!=='barracks';
+function jobDoneText(j){ const d=BY[j.id]; return j.k==='b' ? `${d.name} is klaar gebouwd!` : `${d.name} is nu niveau ${S.lv[j.id]}`+(j.id==='barracks'?': plek voor meer soldaten.':': productie +'+Math.round((LVL[S.lv[j.id]-1]/LVL[S.lv[j.id]-2]-1)*100)+'%.'); }
+const tdur = s => s<60 ? s+' s' : s<3600 ? Math.floor(s/60)+'m'+(s%60?' '+(s%60)+'s':'') : Math.floor(s/3600)+'u'+(Math.floor(s%3600/60)?' '+Math.floor(s%3600/60)+'m':'');
+// one action line for building or upgrading: cost, build time, and an instant option with gems
+function jobLine(d,kind,label){ const now=Date.now(), c=kind==='b'?buildCost(S,d):upCost(S,d), dur=buildTime(S,d,kind), g=instantCost(S,d,kind), fb=freeBuilders(S,now)>0;
+  return `<div class="act"><button class="buy" data-act="${kind==='b'?'build':'up'}" data-arg="${d.id}" data-cost='${JSON.stringify(c)}' ${fb?'':'data-nob="1"'}>${fb?label:'Alle bouwers bezig'}</button><span class="cost">${chips(c)} <span class="dur">⏱ ${tdur(dur)}</span></span></div>
+    <div class="act"><button class="buy alt gemi" data-act="instant" data-arg="${kind}|${d.id}" data-cost='${JSON.stringify(c)}' data-gems="${g}" ${fb?'':'data-nob="1"'}>Meteen klaar · ${g} edelsteen${g>1?'en':''}</button></div>`; }
+function jobBox(d){ const j=jobOf(S,d.id); if(!j) return ''; const now=Date.now(), left=Math.max(0,j.end-now), p=Math.min(1,(now-j.start)/Math.max(1,j.end-j.start)), g=jobRushCost(S,j,now);
+  return `<div class="jobbox"><p><b>${j.k==='b'?'Wordt gebouwd':'Upgrade naar niveau '+((S.lv[d.id]||1)+1)}</b> · nog <span class="num" data-jobleft="${d.id}">${fmtLeft(left)}</span></p><div class="qbar"><b data-jobbar="${d.id}" style="width:${Math.round(p*100)}%"></b></div>
+    <div class="act"><button class="buy gemi" data-act="rushJob" data-arg="${d.id}" data-gems="${g}">Nu klaar · ${g} edelsteen${g>1?'en':''}</button></div></div>`; }
+function buildingRow(d, needed){ const n=count(S,d.id), L=S.lv[d.id]||1, cap=lvlCap(S,d), prod=d.id!=='barracks', j=jobOf(S,d.id);
   const sides=d.side.map(sd => { const late=sd.e && S.era<sd.e, on=n&&L>=sd.l&&!late; return `<span class="pill ${on?'on':''}">${RES_NAME[sd.r]}: ${late?'vanaf '+de(ERAS[sd.e]):on?'actief':'vanaf niveau '+sd.l}</span>`; }).join('');
-  let up='', ms='', bulk='';
-  if(n){ if(L>=MAXLVL) up='<p class="hint">Hoogste niveau bereikt.</p>';
-    else if(L>=cap) up=`<p class="hint">Niveau ${L+1} komt vrij in ${ERAS[S.era+1]?de(ERAS[S.era+1]):'de Ruimtetijd'}.</p>`;
-    else { const br=d.side.filter(sd=>sd.l===L+1).map(sd=>RES_NAME[sd.r].toLowerCase()), pct=Math.round((LVL[L]/LVL[L-1]-1)*100);
-      up=actLine('Upgrade','up',d.id,upCost(S,d),`Naar niveau ${L+1}: ${prod?'+'+pct+'% productie':'wachters 25% sterker'}${br.length?', brengt '+br.join(' en '):''}. `); } }
+  let up='', bl='';
+  if(j) bl=jobBox(d);
+  else { if(n<MAXN) bl=jobLine(d,'b',n?'Bouw de tweede':'Bouw');
+    if(n){ if(L>=MAXLVL) up='<p class="hint">Hoogste niveau bereikt.</p>';
+      else if(L>=cap) up=`<p class="hint">Niveau ${L+1} komt vrij in ${ERAS[S.era+1]?de(ERAS[S.era+1]):'de Ruimtetijd'}.</p>`;
+      else { const br=d.side.filter(sd=>sd.l===L+1).map(sd=>RES_NAME[sd.r].toLowerCase()), pct=Math.round((LVL[L]/LVL[L-1]-1)*100);
+        up=`<p class="hint">Naar niveau ${L+1}: ${prod?'+'+pct+'% productie':'meer en sterkere soldaten'}${br.length?', brengt '+br.join(' en '):''}.</p>`+jobLine(d,'u','Upgrade'); } }
+    if(n>=MAXN && !up) up+='<p class="hint">Je hebt er het maximum van 2.</p>'; }
   return `<div class="row"><h3>${d.name}<i class="num">${n} / ${MAXN}${n?' · niveau '+L+' / '+MAXLVL:''}</i></h3>${needed?`<p><span class="pill warn">Nodig voor ${de(ERAS[S.era+1])}</span></p>`:''}
-    <p>${outText(d,L,n)}</p>${sides?`<p class="pills">${sides}</p>`:''}${n<MAXN?actLine(n?'Bouw de tweede':'Bouw','build',d.id,buildCost(S,d)):'<p class="hint">Je hebt er het maximum van 2. Upgrade ze om meer op te leveren.</p>'}${up}
-    ${n&&L<cap?`<div class="act maxrow"><button class="buy alt" data-act="umax" data-arg="${d.id}" data-max="u">Upgrade max</button></div>`:''}</div>`; }
-
+    <p>${outText(d,L,n)}</p>${sides?`<p class="pills">${sides}</p>`:''}${bl}${up}</div>`; }
 function defHtml(){
   if(S.era<2) return `<p class="hint">Verdediging komt vrij in de IJzertijd. Vanaf dan vallen rovers je dorp aan en heb je een muur, torens, een poort en wachters nodig.</p>`;
   const now=Date.now(), def=defence(S,now), exp=raidStr(S), dm=defMult(S), lr=S.lastRaid, u=v => Math.round(v*dm);
@@ -1269,7 +1421,7 @@ function shopHtml(){
   return h; }
 function buildHtml(){ const reqs=eraReqs(S), need={}; for(const r of reqs) if(r.kind==='b' && !r.ok) need[r.id]=1;
   const list=BUILD.filter(d => d.era<=S.era).sort((x,y) => (need[y.id]||0)-(need[x.id]||0) || y.era-x.era);
-  let h=`<div class="act maxrow"><button class="buy alt" id="allBuild" data-act="allbuild" data-arg="">Alles max bouwen</button><button class="buy alt" id="allMax" data-act="allmax" data-arg="">Alles max upgraden</button></div><p class="hint">Max gebruikt al je grondstoffen. Wil je het helemaal niet meer zelf doen? De Opzichter (Winkel) bouwt en upgradet automatisch.</p>`+(typeof wonderCard==='function'?wonderCard():'')+list.map(d => buildingRow(d,!!need[d.id])).join('');
+  let h=builderHtml()+(typeof wonderCard==='function'?wonderCard():'')+list.map(d => buildingRow(d,!!need[d.id])).join('');
   const nx=ERAS[S.era+1], fresh=BUILD.filter(d => d.era===S.era+1).map(d => d.name);
   if(nx && fresh.length) h+=`<p class="hint">Nieuw in ${de(nx)}: ${fresh.join(', ')}.</p>`;
   return h+`<p class="hint">Elk gebouw geeft ook wat onderhoud. Het overzicht staat bij Verbeter.</p>`; }
@@ -1332,12 +1484,11 @@ function refresh(){ const now=Date.now(), r=rates(S,now);
   document.querySelectorAll('.need').forEach(n => n.classList.toggle('ok', S.res[n.dataset.k] >= +n.dataset.v));
   document.querySelectorAll('[data-have]').forEach(n => { n.textContent = fmt(S.res[n.dataset.have]); });
   document.querySelectorAll('[data-req]').forEach(n => n.classList.toggle('ok', S.res[n.dataset.req] >= +n.dataset.v));
-  document.querySelectorAll('button[data-cost]').forEach(b => { if(!b._c) b._c=JSON.parse(b.dataset.cost); b.disabled = !can(S,b._c); });
-  document.querySelectorAll('button[data-max]').forEach(b => { const d=BY[b.dataset.arg], u=b.dataset.max==='u', k=u?maxUp(S,d):maxBuild(S,d), L=S.lv[d.id]||1;
-    const t = !k ? (u?'Upgrade max':'Bouw max') : u ? `Upgrade max · naar niveau ${L+k}` : `Bouw max · ×${fmt(k)}`; if(b.textContent!==t) b.textContent=t; b.disabled=!k; });
-  const ab2=$('allBuild'); if(ab2){ ab2.disabled=!BUILD.some(d=>d.era<=S.era && can(S,buildCost(S,d))); }
-  const am=$('allMax'); if(am){ let k=0; for(const d of BUILD) if(d.era<=S.era) k+=maxUp(S,d)?1:0; am.disabled=!k; }
-  document.querySelectorAll('button[data-gems]').forEach(b => { b.disabled = S.gems < +b.dataset.gems; });
+  document.querySelectorAll('button[data-cost]').forEach(b => { if(!b._c) b._c=JSON.parse(b.dataset.cost); b.disabled = !can(S,b._c) || !!b.dataset.nob || (b.dataset.gems && S.gems < +b.dataset.gems); });
+  document.querySelectorAll('[data-jobleft]').forEach(n => { const j=jobOf(S,n.dataset.jobleft); if(j) n.textContent=fmtLeft(Math.max(0,j.end-now)); });
+  document.querySelectorAll('[data-jobbar]').forEach(n => { const j=jobOf(S,n.dataset.jobbar); if(j) n.style.width=Math.round(Math.min(1,(now-j.start)/Math.max(1,j.end-j.start))*100)+'%'; });
+  const bc=$('bldChip'); if(bc){ const fb=freeBuilders(S,now), nb=builders(S,now); bc.innerHTML=`<i class="hammer"></i>${fb}/${nb}`; bc.classList.toggle('idle',fb>0); bc.hidden=!!VIEW_S || (typeof WORLD_ON!=='undefined' && WORLD_ON); }
+  document.querySelectorAll('button[data-gems]').forEach(b => { if(b.dataset.cost && !b._c) b._c=JSON.parse(b.dataset.cost); b.disabled = S.gems < +b.dataset.gems || !!b.dataset.nob || (b._c ? !can(S,b._c) : false); });
   const rl=$('raidLeft'); if(rl) rl.textContent = now<S.peaceUntil ? 'Vredesverdrag: nog '+fmtLeft(S.peaceUntil-now)+' geen overvallen.' : S.raidAt ? 'Volgende overval over '+fmtLeft(S.raidAt-now)+'.' : '';
   const tc=$('timeChip'); if(tc){ tc.textContent=SEASONS[season(now)].name+' · '+dayPart(now)+(typeof weather==='function'&&weather(now)!=='zon'?' · '+WX[weather(now)].name.toLowerCase():''); tc.dataset.act='x3'; tc.dataset.arg='wx'; tc.hidden=!!VIEW_S || (typeof WORLD_ON!=='undefined' && WORLD_ON); }
   const rc=$('rsChip'); if(rc){ rc.hidden=!S.rs || !!VIEW_S || !!REPLAY; if(S.rs){ const t=TECHBY[S.rs.id]; rc.textContent='Onderzoek: '+t.name+' · '+fmtLeft(S.rs.end-now); } }
@@ -1350,7 +1501,11 @@ function showAd(){ let n=5; $('adN').textContent=n; $('ad').hidden=false;
     S.boostUntil=Math.max(Date.now(),S.boostUntil)+BOOST_MS; dirty=true; toast('Dubbele productie voor 2 minuten'); refresh(); } },1000); }
 function act(a,arg){ const now=Date.now(); let ok=true;
   switch(a){
-    case 'build': ok=buy(S,BY[arg]); break;
+    case 'build': ok=buy(S,BY[arg]); if(ok) toast(`Een bouwer begint aan: ${BY[arg].name.toLowerCase()} (${tdur(Math.round((jobOf(S,arg).end-now)/1000))}).`); break;
+    case 'instant': { const [k,id]=arg.split('|'); const r=instant(S,BY[id],k,now); ok=!!r; if(ok) for(const j of r){ FX.push({id:j.id,t0:performance.now()}); toast(jobDoneText(j),4000); } } break;
+    case 'rushJob': { const r=rushJob(S,arg,now); ok=!!r; if(ok) for(const j of r){ FX.push({id:j.id,t0:performance.now()}); toast(jobDoneText(j),4000); } } break;
+    case 'xbuilder': ok=buyBuilder(S,now); if(ok) toast(`Extra bouwer ingehuurd voor ${XB_HOURS} uur. Je hebt er nu ${builders(S,now)}.`); break;
+    case 'bpanel': open=true; tab='b'; render(); try{ $('list').scrollTop=0; }catch(e){} return;
     case 'bulk': { const k=toMile(count(S,arg)); ok=k>0 && buyBulk(S,BY[arg],k); if(ok) toast('Mijlpaal gehaald: '+BY[arg].name+' produceert nu 50% meer.'); } break;
     case 'tower': ok=buyTower(S); break;
     case 'call': ok=callRaid(S,now); if(ok) toast('De rovers komen eraan!'); break;
@@ -1360,9 +1515,7 @@ function act(a,arg){ const now=Date.now(); let ok=true;
       ok=n>0; if(ok) toast(`${fmt(n)} gebouwen gebouwd.`); } break;
     case 'allmax': { let n=0; for(let round=0; round<12; round++){ let any=false; for(const d of BUILD.filter(d=>d.era<=S.era && S.b[d.id]).sort((a,b)=>b.era-a.era)) if(upgrade(S,d)){ any=true; n++; } if(!any) break; }
       ok=n>0; if(ok) toast(`${n} upgrades gedaan.`); } break;
-    case 'up': ok=upgrade(S,BY[arg]); if(ok){ const L=S.lv[arg], br=BY[arg].side.filter(x => x.l===L).map(x => RES_NAME[x.r].toLowerCase());
-      FX.push({id:arg,t0:performance.now()});
-      toast(BY[arg].name+' niveau '+L+(arg==='barracks'?': wachters 25% sterker':': productie +'+Math.round((LVL[L-1]/LVL[L-2]-1)*100)+'%')+(br.length?'. Nieuw: '+br.join(' en ')+'.':'.')); } break;
+    case 'up': ok=upgrade(S,BY[arg]); if(ok) toast(`Een bouwer upgradet ${BY[arg].name.toLowerCase()} naar niveau ${(S.lv[arg]||1)+1} (${tdur(Math.round((jobOf(S,arg).end-now)/1000))}).`); break;
     case 'tool': ok=buyTool(S); break;
     case 'study': ok=study(S,TECHBY[arg],now); if(ok) toast('Onderzoek gestart: '+TECHBY[arg].name); break;
     case 'rush': ok=rush(S,now); if(ok){ const t=researchTick(S,now); if(t) toast('Onderzoek klaar: '+t.name+'. '+t.desc+'.',5000); } break;
@@ -1540,6 +1693,7 @@ function start(){
     const ob=overseer(S,now); if(ob){ dirty=true; if(open && tab==='b') render(); }
     if(REPORT && now-REPORT.t>2500 && !REPLAY && !ATTACK) showReport();
     const done=researchTick(S,now); if(done){ dirty=true; toast('Onderzoek klaar: '+done.name+'. '+done.desc+'.',5000); render(); }
+    const fin=finishJobs(S,now); if(fin.length){ dirty=true; for(const j of fin){ FX.push({id:j.id,t0:performance.now()}); toast(jobDoneText(j),4000); } render(); }
     const rn=S.raid?S.raid.n:0, ev=raidTick(S,now,Math.random);
     if(ev){ dirty=true;
       if(ev.type==='start'){ AFTER=null; toast(ev.def>=ev.str ? `Overval! Rovers met sterkte ${ev.str}. Je verdediging van ${ev.def} houdt stand als dat zo blijft.` : `Overval! Rovers met sterkte ${ev.str} tegen jouw ${ev.def}. Bouw snel bij bij Verdedig!`, 6000); }
@@ -1572,6 +1726,21 @@ function binfoShow(id){ BINFO=id; let el=$('binfo'); if(!el){ el=mk('div','repor
     el.addEventListener('click',e => { if(e.target===el) binfoClose(); }); }
   const d=BY[id]; if(!d){ binfoClose(); return; } el.innerHTML=`<div class="card binfo">${buildingRow(d,false)}<div class="act"><button class="buy alt wide" data-act="binfoClose">Sluiten</button></div></div>`; el.hidden=false; }
 function binfoClose(){ BINFO=null; const el=$('binfo'); if(el) el.hidden=true; }
+
+// builders panel at the top of Bouw: who is working, suggested next jobs, hire an extra builder
+function suggestJobs(){ const now=Date.now(), out=[];
+  for(const d of BUILD){ if(d.era>S.era || jobOf(S,d.id)) continue; const n=count(S,d.id);
+    if(n<MAXN) out.push({d,k:'b',c:buildCost(S,d)}); else if(canUpgrade(S,d)) out.push({d,k:'u',c:upCost(S,d)}); }
+  const sum=c => { let v=0; for(const k in c) v+=c[k]/Math.max(1,(rates(S,now)[k]||1)); return v; };
+  return out.sort((a,b) => (can(S,b.c)-can(S,a.c)) || sum(a.c)-sum(b.c)).slice(0,3); }
+function builderHtml(){ const now=Date.now(), nb=builders(S,now), J=S.jobs||[];
+  let h=`<div class="row bldbox"><h3>Bouwers<i class="num">${nb-J.length} van ${nb} vrij</i></h3>`;
+  h+= J.length ? J.map(j => `<p><b>${BY[j.id].name}</b> · ${j.k==='b'?'bouwen':'naar niveau '+((S.lv[j.id]||1)+1)} · nog <span class="num" data-jobleft="${j.id}">${fmtLeft(Math.max(0,j.end-now))}</span> <button class="buy gemi mini" data-act="rushJob" data-arg="${j.id}" data-gems="${jobRushCost(S,j,now)}">Nu klaar · ${jobRushCost(S,j,now)}</button></p>`).join('') : '<p class="hint">Je bouwers wachten op werk.</p>';
+  const sg=nb>J.length ? suggestJobs() : [];
+  if(sg.length) h+=`<p class="sub2">Voorgestelde ${sg.some(x=>x.k==='u')?'upgrades':'gebouwen'}</p>`+sg.map(x => `<div class="act sugg"><button class="buy" data-act="${x.k==='b'?'build':'up'}" data-arg="${x.d.id}" data-cost='${JSON.stringify(x.c)}'>${x.k==='b'?'Bouw':'Upgrade'} ${x.d.name.toLowerCase()}</button><span class="cost">${chips(x.c)} <span class="dur">⏱ ${tdur(buildTime(S,x.d,x.k))}</span></span></div>`).join('');
+  if(nb<BUILDERS_MAX) h+=`<div class="act"><button class="buy alt gemi" data-act="xbuilder" data-arg="" data-gems="${XB_COST}">Extra bouwer, ${XB_HOURS} uur · ${XB_COST} edelstenen</button><span class="cost hint">maximaal ${BUILDERS_MAX}</span></div>`;
+  const xs=(S.xb||[]).filter(u => u>now); if(xs.length) h+=`<p class="hint">Extra bouwers: ${xs.map(u => 'nog '+fmtLeft(u-now)).join(', ')}.</p>`;
+  return h+'</div>'+(S.ob?'':'<p class="hint">Wil je het niet zelf doen? De Opzichter (Winkel) zet vrije bouwers vanzelf aan het werk.</p>'); }
 
 // ---- extras: daily missions with a streak, events with choices, famous visitors, world wonders panel, village chronicle
 const DAYMS=86400000;
@@ -2015,8 +2184,8 @@ const TSTEPS=[
     el:'#tapBtn', done:() => { const d=firstB(); return !d || can(S,buildCost(S,d)); }, prog:() => { const d=firstB(); if(!d) return ''; const c=buildCost(S,d); return Object.keys(c).map(k => `${fmt(Math.min(S.res[k]||0,c[k]))}/${fmt(c[k])} ${RES_NAME[k].toLowerCase()}`).join(' · '); }},
   {t:'Kies wat je verzamelt', p:'Met deze knoppen kies je wat een tik oplevert. Kies nu eens Hout.', el:'#chips [data-arg="wood"]', done:() => S.sel==='wood'},
   {t:'Open het bouwmenu', p:'Tik op Bouw. Hier vind je alle gebouwen die grondstoffen voor je maken, ook als je niet speelt.', el:'#tabs [data-arg="b"]', done:() => open && tab==='b'},
-  {t:'Bouw je eerste gebouw', p:'Tik op Bouw bij een gebouw. Vanaf nu werkt het gebouw elke seconde voor je.', el:'#list [data-act="build"]:not([disabled])', done:t => buildings(S)>t.base, base:() => buildings(S)},
-  {t:'Upgraden maakt je sterk', p:'Van elk gebouw kun je er maximaal 2 hebben, precies wat je in je dorp ziet. Daarna maak je ze sterker met Upgrade, tot niveau 10. Elk tijdperk komen er hogere niveaus vrij. Met Upgrade max ga je in één keer zo hoog als je kunt betalen.', el:'#list .row', next:'Duidelijk'},
+  {t:'Bouw je eerste gebouw', p:'Tik op Bouw bij een gebouw. Een bouwer gaat meteen aan de slag. Bouwen kost even tijd; met edelstenen is het meteen klaar.', el:'#list [data-act="build"]:not([disabled])', done:t => buildings(S)>t.base, base:() => buildings(S)},
+  {t:'Je bouwers', p:'Je hebt 2 bouwers. Elke bouwer werkt aan één gebouw tegelijk. Hier zie je wie bezig is en wat je slim kunt bouwen. Met edelstenen huur je tijdelijk extra bouwers in, tot 5. Van elk gebouw heb je er maximaal 2; daarna upgrade je ze tot niveau 10.', el:'#bldChip', next:'Duidelijk', pre:() => { if(open){ open=false; render(); } }},
   {t:'Naar het volgende tijdperk', p:'Hier zie je wat je nodig hebt voor het volgende tijdperk. Haal je alle eisen, tik dan hierop of op het grote gebouw in het midden. Elk tijdperk brengt nieuwe gebouwen, grondstoffen en uiterlijk.', el:'#eraBtn', next:'Verder', pre:() => { if(open){ open=false; render(); } }},
   {t:'Gebouw-info', p:'Houd je vinger even op een gebouw in je dorp. Dan zie je wat het oplevert en kun je meteen bouwen of upgraden. Gewoon tikken verzamelt grondstoffen.', el:'#map', next:'Verder'},
   {t:'Opdrachten en je rijk', p:'Elke dag nieuwe opdrachten met edelstenen als beloning. Hier vind je ook wereldwonderen, je legende, je helden, de profetie en het verhaal van de maand.', el:'#questBtn', next:'Verder'},
@@ -2024,18 +2193,26 @@ const TSTEPS=[
   {t:'De wereld', p:'Op de wereldkaart zie je andere spelers, barbarenkampen en handelsroutes. Je kunt samen een alliantie vormen.', el:'#worldBtn', next:'Verder'},
   {t:'Klaar!', p:'Je krijgt 10 edelstenen als welkomstcadeau. Kwijt hoe het werkt? Tik op de ? rechts op de kaart om deze uitleg opnieuw te bekijken.', el:'#tutBtn', next:'Aan de slag!', end:true}];
 function tutStart(){ TUT={i:0}; if(open){ open=false; render(); } tutShow(); }
-function tutStop(skip){ const first=!S.tut; S.tut=1; dirty=true; TUT=null; const el=$('tutBox'); if(el) el.hidden=true; const r=$('tutRing'); if(r) r.hidden=true;
+function tutStop(skip){ const first=!S.tut; S.tut=1; dirty=true; TUT=null; const el=$('tutBox'); if(el) el.hidden=true; const r=$('tutRing'); if(r) r.hidden=true; tutArrow(null);
   if(first && !skip){ S.gems+=10; toast('Welkomstcadeau: 10 edelstenen!',4000); } render(); }
 function tutGo(){ if(!TUT) return; const s=TSTEPS[TUT.i]; if(s.end){ tutStop(false); return; } TUT.i++; const n=TSTEPS[TUT.i]; if(n.pre) n.pre(); TUT.base=n.base?n.base():0; tutShow(); }
 function tutShow(){ if(!TUT) return; const s=TSTEPS[TUT.i]; let box=$('tutBox'), ring=$('tutRing');
   if(!box){ box=mk('div','tutbox'); box.id='tutBox'; box.setAttribute('role','dialog'); document.body.append(box); ring=mk('div','tutring'); ring.id='tutRing'; document.body.append(ring); }
   const p=typeof s.p==='function'?s.p():s.p;
-  box.innerHTML=`<p class="tutstep">Uitleg ${TUT.i+1} van ${TSTEPS.length}</p><h3>${s.t}</h3><p>${p}</p><p class="tutprog" id="tutProg"></p><div class="tutbtns">${s.next?`<button class="buy" data-act="tutNext">${s.next}</button>`:''}${s.end?'':'<button class="tutskip" data-act="tutSkip">Uitleg overslaan</button>'}</div>`;
+  box.innerHTML=`<canvas class="tutface" id="tutFace" width="200" height="260" aria-hidden="true"></canvas><div class="tutbub"><p class="tutstep">Ida, de dorpsoudste · ${TUT.i+1} van ${TSTEPS.length}</p><h3>${s.t}</h3><p>${p}</p><p class="tutprog" id="tutProg"></p><div class="tutbtns">${s.next?`<button class="buy" data-act="tutNext">${s.next}</button>`:''}${s.end?'':'<button class="tutskip" data-act="tutSkip">Uitleg overslaan</button>'}</div></div>`;
+  tutFace();
   box.hidden=false; const el=s.el && document.querySelector(s.el); if(el && el.closest('#list')) try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){}
   tutPlace(); setTimeout(tutPlace,450); }
+// the advisor: a large 3D villager drawn next to her speech bubble
+function tutFace(){ const cv=$('tutFace'); if(!cv) return; const c=cv.getContext && cv.getContext('2d'); if(!c) return; const n='pp_v'+(typeof PGRP==='function'?PGRP(S.era):0)+'_0', a=ATLAS[n]; c.clearRect(0,0,cv.width,cv.height);
+  if(!a || !IMGS[a[4]-1]){ setTimeout(tutFace,500); return; } c.save(); c.translate(100,256); spr(c,n,0,0,250/(a[3]*K)); c.restore(); }
+function tutArrow(r){ let ar=$('tutArrow'); if(!ar){ ar=mk('div','tutarrow'); ar.id='tutArrow'; document.body.append(ar); }
+  if(!r){ ar.hidden=true; return; } ar.hidden=false; const vw=window.innerWidth, left=r.left>vw/2;
+  ar.className='tutarrow '+(left?'pl':'pr'); ar.style.top=(r.top+r.height/2-22)+'px'; ar.style.left=(left ? r.left-58 : r.right+12)+'px'; }
 function tutPlace(){ if(!TUT) return; const s=TSTEPS[TUT.i], box=$('tutBox'), ring=$('tutRing'); if(!box) return; const el=s.el && document.querySelector(s.el), vh=window.innerHeight, vw=window.innerWidth;
   let r=el && el.getBoundingClientRect(); if(r && (!r.width || !r.height || r.bottom<0 || r.top>vh)) r=null;
   if(r && s.el==='#map'){ r={left:r.left+r.width*.2,top:r.top+r.height*.25,width:r.width*.6,height:r.height*.5}; r.right=r.left+r.width; r.bottom=r.top+r.height; }
+  tutArrow(r && s.el!=='#map' ? r : null);
   if(r){ ring.hidden=false; const pad=6; Object.assign(ring.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'}); } else ring.hidden=true;
   const bh=box.offsetHeight||160, below=r ? r.bottom+14 : (vh-bh)/2, above=r ? r.top-bh-14 : 0;
   box.style.top=Math.max(8, Math.min(vh-bh-8, r ? ((r.top+r.height/2)<vh/2 ? below : above) : below))+'px';
@@ -2046,8 +2223,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-30e';
-const NEWS=['Blijvende bonussen tellen nu minder hard op, zodat de bedragen ook voor sterke spelers overzichtelijk blijven.','Het tabblad Spelers is opgedeeld in Ranglijst, Wereld, Alliantie en Meer. De ranglijst toont de top 10 en jouw plek; tik op een speler voor meer.','In de Ruimtetijd kun je alle gebouwen upgraden tot niveau 10.'];
+const GAME_VERSION='2026-12-01a';
+const NEWS=['Het spel is nu liggend: je dorp vult het hele scherm en het menu staat rechts.','Bouwers! Bouwen en upgraden kost tijd, en je hebt 2 bouwers. Met edelstenen maak je het meteen af of huur je tijdelijk extra bouwers, tot 5.','Gevechten zie je echt: pijlen, kogels, kanonskogels en lasers per tijdperk, met inslagen en ontploffingen.','Ida, de dorpsoudste, legt nieuwe spelers uit hoe alles werkt.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
