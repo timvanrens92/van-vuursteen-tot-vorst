@@ -483,7 +483,7 @@ const GATE = [null,
   {name:'Poortgebouw', era:5, cost:{stone:19000,iron:4600}}];
 const GEMUP = [
   {id:'gp',  name:'Gouden eeuw',   desc:'Blijvend +25% productie per niveau.', base:20, max:20},
-  {id:'gc',  name:'Meestertikker', desc:'Blijvend dubbele tikkracht per niveau.', base:25, max:10},
+  {id:'gc',  name:'Meestertikker', desc:'Blijvend +30% tikkracht per niveau.', base:25, max:10},
   {id:'auto',name:'Knecht',        desc:'Tikt 2 keer per seconde voor je, per niveau.', base:30, max:5},
   {id:'go',  name:'Nachtwacht',    desc:'Productie loopt 2 uur langer door terwijl je weg bent, per niveau.', base:15, max:5},
   {id:'gb',  name:'Bouwmeester',   desc:'Bouwen en upgraden wordt blijvend 8% goedkoper per niveau.', base:20, max:5},
@@ -511,7 +511,7 @@ function newState(now){ const res={}; for(const k of RES) res[k]=0;
     boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:3,last:now}; }
 function hydrate(saved,now){ const s=Object.assign(newState(now),saved); s.res=Object.assign(newState(now).res,saved.res||{});
   for(const k of ['b','lv','map','tech']) s[k]=Object.assign({},saved[k]||{}); s.u=Object.assign({arc:0,cav:0,sie:0},saved.u||{}); s.deco=Object.assign({},saved.deco||{}); s.hero=saved.hero?Object.assign({},saved.hero):null; s.rs=saved.rs?Object.assign({},saved.rs):null; s.flags=(saved.flags||[0]).slice(); s.claimed=(saved.claimed||[]).slice(-300);
-  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); return s; }
+  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); s.tool=Math.min(s.tool||0,TOOLMAX); return s; }
 // Balance 2 (Nov 2026): fewer, pricier buildings and smaller numbers. Old saves keep their era, levels, research and gems;
 // building counts shrink (n^0.8) and stockpiles become at most half an hour of the new production.
 // Balance 3 (30 Nov 2026): at most 2 of each building (what you see on the map), growth comes from levels (up to 10),
@@ -554,7 +554,9 @@ function lvlCap(s,d){ return Math.max(1,Math.min(MAXLVL, 3+s.era-d.era)); }
 const UPG = 1.75;
 function upCost(s,d){ return scaled(d.up, Math.pow(UPG,(s.lv[d.id]||1)-1)*disc(s)); }
 function toolCost(s){ const v=30*Math.pow(3.5,s.tool); return {food:v,wood:v}; }
-function clickPower(s){ return Math.pow(2,s.tool+s.gc)*Math.pow(1.7,s.era)*prMult(s)*(1+tb(s,'click')); }
+// a tap is worth a few seconds of what your village makes of that resource (at least a little), boosted by tools and gem upgrades
+const TOOLMAX = 10;
+function clickPower(s){ const r=gross(s,Date.now())[s.sel]||0; return Math.max(1,(1+Math.pow(1.5,s.era)+1.5*r)*(1+.15*s.tool)*(1+.3*s.gc)*(1+tb(s,'click'))); }
 function can(s,c){ for(const k in c) if(s.res[k] < c[k]) return false; return true; }
 function pay(s,c){ if(!can(s,c)) return false; for(const k in c) s.res[k]-=c[k]; return true; }
 function produce(s,sec,now){ const r=rates(s,now); for(const k of RES) s.res[k]=Math.min(RESCAP,s.res[k]+r[k]*sec); return r; }
@@ -569,9 +571,9 @@ function maxUp(s,d){ if(!s.b[d.id]) return 0; const res=Object.assign({},s.res),
 function upMax(s,d){ let k=0; while(upgrade(s,d)) k++; return k; }
 function canUpgrade(s,d){ return !!s.b[d.id] && (s.lv[d.id]||1) < lvlCap(s,d); }
 function upgrade(s,d){ if(!canUpgrade(s,d) || !pay(s,upCost(s,d))) return false; s.lv[d.id]=(s.lv[d.id]||1)+1; return true; }
-function buyTool(s){ if(!pay(s,toolCost(s))) return false; s.tool++; return true; }
+function buyTool(s){ if(s.tool>=TOOLMAX || !pay(s,toolCost(s))) return false; s.tool++; return true; }
 function click(s){ const p=clickPower(s); s.res[s.sel]=Math.min(RESCAP,s.res[s.sel]+p); s.taps=(s.taps||0)+1; return p; }
-function autoClick(s,sec){ if(s.auto) s.res[s.sel]+=clickPower(s)*2*s.auto*sec; }
+function autoClick(s,sec){ if(s.auto) s.res[s.sel]=Math.min(RESCAP,s.res[s.sel]+clickPower(s)*2*s.auto*sec); }
 
 function nextWall(s){ const w=WALL[s.wall+1]; return w && w.era<=s.era ? w : null; }
 function buyWall(s){ const w=nextWall(s); if(!w || !pay(s,scaled(w.cost,disc(s)))) return false; s.wall++; return true; }
@@ -1213,7 +1215,7 @@ function upHtml(){
     <div class="row"><h3>Versieringen<i class="num">${decoCount(S)} van ${DECO_MAX}</i></h3><p>Elke versiering geeft blijvend 2% meer productie en komt op een vrije plek in je dorp.</p>
     <div class="act"><button class="buy" data-act="move" data-arg="">${MOVE?'Klaar met verplaatsen':'Verplaats gebouwen'}</button></div></div>`;
   for(const d of DECOS){ if(d.era>S.era) continue; deco+=`<div class="row"><h3>${d.name}</h3>${decoCount(S)>=DECO_MAX?'<p class="hint">Je dorp staat vol versieringen.</p>':actLine('Plaats','deco',d.id,decoCost(S,d))}</div>`; }
-  let h=techHtml()+prHtml()+deco+`<h3 class="sub">Overig</h3>`+upkeepHtml()+`<div class="row"><h3>Beter gereedschap<i class="num">niveau ${S.tool}</i></h3><p>Verdubbelt wat je per tik verzamelt.</p>${actLine('Koop','tool','',toolCost(S))}</div>`;
+  let h=techHtml()+prHtml()+deco+`<h3 class="sub">Overig</h3>`+upkeepHtml()+`<div class="row"><h3>Beter gereedschap<i class="num">niveau ${S.tool} / ${TOOLMAX}</i></h3><p>+15% per tik per niveau. Een tik levert ongeveer anderhalve seconde productie op.</p>${S.tool<TOOLMAX?actLine('Koop','tool','',toolCost(S)):'<p class="hint">Hoogste niveau bereikt.</p>'}</div>`;
   h+= S.era>=1 ? `<div class="row"><h3>Feestmaal</h3><p>5 minuten lang 50% meer productie. <span id="feastLeft" class="num"></span></p>${actLine('Vier feest','feast','',feastCost(S))}</div>`
                : `<p class="hint">Vanaf de Bronstijd geef je met appels en vlees een feestmaal voor extra productie.</p>`;
   return h+`<p class="hint">Elk nieuw tijdperk geeft 60% meer productie en tikkracht.</p>`; }
@@ -2002,8 +2004,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-30a';
-const NEWS=['Nieuwe balans: alle bedragen blijven binnen de miljoenen.','Van elk gebouw heb je er maximaal 2, precies wat je in je dorp ziet. Sterker word je door te upgraden, tot niveau 10.','Wereldwonderen zijn veel goedkoper en dus al in je eigen tijdperk te bouwen.'];
+const GAME_VERSION='2026-11-30b';
+const NEWS=['Een tik levert nu ongeveer anderhalve seconde productie op, in plaats van honderdduizenden. Gereedschap en Meestertikker geven een vaste bonus per niveau.','Nieuwe balans: alles binnen de miljoenen, maximaal 2 van elk gebouw en upgraden tot niveau 10.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
