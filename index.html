@@ -431,56 +431,56 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 
 <script>
 //LOGIC-START
-const V = 2, GN = 9, MID = 4, EM = 1.6, GROWTH = 1.24, MAXLVL = 5;
+const V = 2, GN = 9, MID = 4, EM = 1, GROWTH = 3, MAXLVL = 10, MAXN = 2, RESCAP = 9.99e6;
 const RES = ['food','wood','stone','gold','apples','meat','hides','planks','iron','coal','steel','oil','power'];
 const MAIN = ['food','wood','stone','gold'], SIDE = ['power','oil','steel','coal','iron','planks','hides','meat','apples'];
 const RES_NAME = {food:'Voedsel',wood:'Hout',stone:'Steen',gold:'Goud',apples:'Appels',meat:'Vlees',hides:'Huiden',planks:'Planken',iron:'IJzer',coal:'Kolen',steel:'Staal',oil:'Olie',power:'Stroom'};
 const RES_ERA = {food:0,wood:0,stone:1,gold:2};
-const LVL = [1,2,3.5,6,10];
+const LVL = [1,1.5,2.1,2.8,3.6,4.5,5.5,6.6,7.8,9];
 const RAD = [1,2,2,3,3,3,4,4,4,4];
 const RAID = [0,0,10,30,125,330,650,1250,2150,3500], RAID_MS = 8*60000, RAID_DUR = 26000, TOWER_DEF = 8;
 const OFFLINE_CAP = 2*3600, BOOST_MS = 120000;
 const ERAS = [
   {name:'Steentijd'},
-  {name:'Bronstijd',        cost:{food:4800,wood:4000}, need:[['camp',6,2],['hut',6,2]]},
-  {name:'IJzertijd',        cost:{food:130000,wood:96000,stone:27000,hides:835}, need:[['farm',7,2],['quarry',6,2],['hut',7,3]]},
-  {name:'Oudheid',          cost:{food:1300000,wood:1000000,stone:440000,gold:44000,apples:8800}, need:[['mine',6,2],['mill',6,2],['barracks',1,1]], wall:1, guards:3},
-  {name:'Middeleeuwen',     cost:{food:47000000,wood:30000000,stone:15000000,gold:3000000,iron:60000,apples:260000}, need:[['farm',12,4],['market',6,2],['smithy',4,2]], wall:2, gate:1, guards:8, towers:2},
-  {name:'Renaissance',      cost:{food:370000000,wood:250000000,stone:140000000,gold:48000000,iron:1000000,planks:1000000}, need:[['guild',6,2],['watermill',6,2],['market',8,3],['barracks',3,3]], wall:3, gate:2, guards:15, towers:4},
-  {name:'Koloniale Tijd',      cost:{food:1400000000,wood:920000000,stone:740000000,gold:440000000,iron:5700000,planks:4400000}, need:[['bank',6,2],['smithy',8,4]], wall:4, gate:3, guards:25, towers:6},
-  {name:'Industriële Tijd', cost:{food:9400000000,wood:6500000000,stone:2500000000,gold:5000000000,iron:50000000,planks:38000000}, need:[['academy',6,2],['bank',10,3]], wall:5, gate:3, guards:40, towers:8},
-  {name:'Moderne Tijd',     cost:{food:14000000000,wood:9700000000,stone:3800000000,gold:7500000000,iron:75000000,steel:220000,coal:1100000}, need:[['factory',7,2],['academy',8,3]], wall:5, gate:3, guards:55, towers:10},
-  {name:'Ruimtetijd',       cost:{food:1400000000000,wood:1400000000000,stone:290000000000,gold:5500000000000,steel:780000000,oil:1200000000,power:640000000}, need:[['office',6,2],['factory',12,3]], wall:5, gate:3, guards:75, towers:12},
+  {name:'Bronstijd', cost:{food:540,wood:550}, need:[["camp",2,2],["hut",2,2]]},
+  {name:'IJzertijd', cost:{food:5300,wood:1600,stone:1900,hides:580}, need:[["farm",2,2],["quarry",2,2],["hut",2,3]]},
+  {name:'Oudheid', cost:{food:13000,wood:16000,stone:4900,gold:6000,apples:2100}, need:[["mine",2,2],["mill",2,2],["barracks",2,2]], wall:1, guards:3},
+  {name:'Middeleeuwen', cost:{food:59000,wood:35000,stone:11000,gold:32000,iron:6900,apples:13000}, need:[["farm",2,4],["market",2,2],["smithy",2,2]], wall:2, gate:1, guards:8, towers:2},
+  {name:'Renaissance', cost:{food:200000,wood:130000,stone:120000,gold:66000,iron:27000,planks:56000}, need:[["guild",2,2],["watermill",2,2],["market",2,3],["barracks",2,4]], wall:3, gate:2, guards:15, towers:4},
+  {name:'Koloniale Tijd', cost:{food:370000,wood:240000,stone:220000,gold:370000,iron:54000,planks:110000}, need:[["bank",2,2],["smithy",2,4]], wall:4, gate:3, guards:25, towers:6},
+  {name:'Industriële Tijd', cost:{food:660000,wood:430000,stone:430000,gold:1200000,iron:430000,planks:240000}, need:[["academy",2,2],["bank",2,3]], wall:5, gate:3, guards:40, towers:8},
+  {name:'Moderne Tijd', cost:{food:1200000,wood:2200000,stone:740000,gold:2200000,iron:900000,steel:2900000,coal:200000}, need:[["factory",2,2],["academy",2,3]], wall:5, gate:3, guards:55, towers:10},
+  {name:'Ruimtetijd', cost:{food:4800000,wood:3800000,stone:3200000,gold:6800000,steel:4900000,oil:4200000,power:4400000}, need:[["office",2,2],["factory",2,3]], wall:5, gate:3, guards:75, towers:12},
 ];
 const BUILD = [
-  {id:'camp',    name:'Jagerskamp',        era:0, out:{food:1},   cost:{food:15},  up:{food:200,wood:150}, side:[{l:2,r:'hides',q:.08},{l:3,r:'meat',q:.06}]},
-  {id:'hut',     name:'Houthakkershut',    era:0, out:{wood:1},   cost:{food:25},  up:{food:150,wood:200}, side:[{l:3,r:'planks',q:.08}]},
-  {id:'farm',    name:'Boerderij',         era:1, out:{food:5},   cost:{food:100,wood:250}, up:{food:1000,wood:2000,stone:500}, side:[{l:2,r:'apples',q:.15},{l:3,r:'meat',q:.1}]},
-  {id:'quarry',  name:'Steengroeve',       era:1, out:{stone:1.5},cost:{food:200,wood:200}, up:{food:2000,wood:2000}, side:[{l:3,r:'iron',q:.03},{l:1,e:8,r:'oil',q:.5}]},
-  {id:'mill',    name:'Houtzagerij',       era:2, out:{wood:8},   cost:{wood:1500,stone:600}, up:{wood:15000,stone:6000}, side:[{l:2,r:'planks',q:.25}]},
-  {id:'mine',    name:'Goudmijn',          era:2, out:{gold:1},   cost:{wood:2000,stone:1500}, up:{wood:15000,stone:12000,hides:100}, side:[{l:2,r:'iron',q:.1},{l:1,e:7,r:'coal',q:.6}]},
-  {id:'barracks',name:'Kazerne',           era:2, out:{},         cost:{wood:4000,stone:2000,hides:60}, up:{stone:40000,planks:500,iron:80}, g:1.8, side:[]},
-  {id:'smithy',  name:'Smederij',          era:3, out:{iron:.5},  cost:{wood:20000,stone:15000,gold:1500}, up:{stone:150000,gold:15000,planks:800}, side:[{l:1,e:7,r:'steel',q:.3}]},
-  {id:'market',  name:'Markt',             era:3, out:{gold:6,food:20}, cost:{wood:25000,stone:15000,gold:2000}, up:{wood:200000,stone:120000,gold:20000}, side:[{l:2,r:'apples',q:.5}]},
-  {id:'guild',   name:'Steenhouwersgilde', era:4, out:{stone:40}, cost:{wood:250000,gold:30000,iron:300}, up:{wood:2e6,gold:300000,iron:3000}, side:[{l:2,r:'iron',q:.5}]},
-  {id:'watermill',name:'Windmolen',        era:4, out:{food:150,wood:90}, cost:{stone:200000,planks:3000,iron:500}, up:{stone:2e6,planks:30000,iron:5000}, side:[{l:2,r:'planks',q:1.5},{l:1,e:8,r:'power',q:3}]},
-  {id:'bank',    name:'Handelshuis',       era:5, out:{gold:120}, cost:{stone:3e6,gold:500000,planks:5000}, up:{stone:3e7,gold:6e6,planks:50000}, side:[]},
-  {id:'academy', name:'Academie',          era:6, out:{gold:600,planks:8}, cost:{stone:4e7,gold:8e6,iron:60000}, up:{gold:8e7,planks:500000,iron:400000}, side:[{l:2,r:'iron',q:6}]},
-  {id:'factory', name:'Fabriek',           era:7, out:{wood:20000,planks:120,iron:60}, cost:{stone:5e8,gold:1.5e8,iron:1e6}, up:{stone:5e9,gold:1.5e9,iron:1e7}, side:[{l:1,e:7,r:'steel',q:25},{l:1,e:8,r:'oil',q:20}]},
-  {id:'office',  name:'Kantoortoren',      era:8, out:{gold:2e6,stone:250000,food:500000}, cost:{stone:2e9,gold:2e10,steel:1e7}, up:{stone:1.5e10,gold:2e11,steel:6e7}, side:[{l:1,e:8,r:'power',q:25}]},
-  {id:'spaceport',name:'Ruimtehaven',      era:9, out:{gold:2e7,food:5e6,wood:3e6,stone:2e6,iron:20000,planks:20000}, cost:{stone:3e10,gold:3e11,steel:1e8,oil:1e8}, up:{stone:3e11,gold:3e12,steel:1e9,power:1e9}, side:[]},
+  {id:'camp', name:'Jagerskamp', era:0, out:{food:1}, cost:{food:16}, up:{food:100,wood:100}, side:[{l:2,r:"hides",q:0.48},{l:3,r:"meat",q:0.36}]},
+  {id:'hut', name:'Houthakkershut', era:0, out:{wood:1}, cost:{food:16}, up:{food:100,wood:100}, side:[{l:3,r:"planks",q:0.48}]},
+  {id:'farm', name:'Boerderij', era:1, out:{food:3.2}, cost:{food:180,wood:190}, up:{food:920,wood:280,stone:340}, side:[{l:2,r:"apples",q:0.9},{l:3,r:"meat",q:0.6}]},
+  {id:'quarry', name:'Steengroeve', era:1, out:{stone:1.6}, cost:{food:180,wood:190}, up:{food:920,wood:280}, side:[{l:3,r:"iron",q:0.18},{l:1,e:8,r:"oil",q:3}]},
+  {id:'mill', name:'Houtzagerij', era:2, out:{wood:5.1}, cost:{wood:250,stone:300}, up:{wood:1400,stone:450}, side:[{l:2,r:"planks",q:1.5}]},
+  {id:'mine', name:'Goudmijn', era:2, out:{gold:2.6}, cost:{wood:250,stone:300}, up:{wood:1400,stone:450,hides:130}, side:[{l:2,r:"iron",q:0.6},{l:1,e:7,r:"coal",q:3.6}]},
+  {id:'barracks', name:'Kazerne', era:2, out:{}, cost:{wood:250,stone:300,hides:91}, up:{stone:450,planks:330,iron:120}, g:1.8, side:[]},
+  {id:'smithy', name:'Smederij', era:3, out:{iron:1}, cost:{wood:1300,stone:400,gold:490}, up:{stone:580,gold:1800,planks:450}, side:[{l:1,e:7,r:"steel",q:1.8}]},
+  {id:'market', name:'Markt', era:3, out:{gold:4.9,food:8.2}, cost:{wood:1300,stone:400,gold:490}, up:{wood:1900,stone:580,gold:1800}, side:[{l:2,r:"apples",q:3}]},
+  {id:'guild', name:'Steenhouwersgilde', era:4, out:{stone:16}, cost:{wood:1700,gold:1600,iron:340}, up:{wood:4400,gold:2300,iron:950}, side:[{l:2,r:"iron",q:3}]},
+  {id:'watermill', name:'Windmolen', era:4, out:{food:13,wood:9.8}, cost:{stone:520,planks:400,iron:340}, up:{stone:4100,planks:1900,iron:950}, side:[{l:2,r:"planks",q:9},{l:1,e:8,r:"power",q:18}]},
+  {id:'bank', name:'Handelshuis', era:5, out:{gold:26}, cost:{stone:3700,gold:2100,planks:1700}, up:{stone:5400,gold:8400,planks:2600}, side:[]},
+  {id:'academy', name:'Academie', era:6, out:{gold:42,planks:2.5}, cost:{stone:4800,gold:7600,iron:1100}, up:{gold:20000,planks:4000,iron:7000}, side:[{l:2,r:"iron",q:36}]},
+  {id:'factory', name:'Fabriek', era:7, out:{wood:81,planks:5.4,iron:4}, cost:{stone:6100,gold:18000,iron:6300}, up:{stone:8400,gold:26000,iron:10000}, side:[{l:1,e:7,r:"steel",q:150},{l:1,e:8,r:"oil",q:120}]},
+  {id:'office', name:'Kantoortoren', era:8, out:{gold:130,stone:86,food:130}, cost:{stone:7600,gold:23000,steel:29000}, up:{stone:28000,gold:59000,steel:43000}, side:[{l:1,e:8,r:"power",q:150}]},
+  {id:'spaceport', name:'Ruimtehaven', era:9, out:{gold:210,food:210,wood:210,stone:210,iron:10,planks:10}, cost:{stone:25000,gold:53000,steel:39000,oil:33000}, up:{stone:80000,gold:120000,steel:55000,power:49000}, side:[]},
 ];
 const BY = {}; BUILD.forEach(d => BY[d.id] = d);
 const WALL = [null,
-  {name:'Palissade',       era:2, cost:{wood:8000,planks:150}},
-  {name:'Stenen muur',     era:3, cost:{stone:120000,planks:2000}},
-  {name:'Versterkte muur', era:4, cost:{stone:1.5e6,iron:3000}},
-  {name:'Vestingmuur',     era:5, cost:{stone:2e7,iron:40000}},
-  {name:'Bastions',        era:6, cost:{stone:3e8,iron:500000}}];
+  {name:'Palissade', era:2, cost:{wood:6800,planks:1600}},
+  {name:'Stenen muur', era:3, cost:{stone:2800,planks:2200}},
+  {name:'Versterkte muur', era:4, cost:{stone:20000,iron:4600}},
+  {name:'Vestingmuur', era:5, cost:{stone:26000,iron:6100}},
+  {name:'Bastions', era:6, cost:{stone:33000,iron:34000}}];
 const GATE = [null,
-  {name:'Houten poort',  era:3, cost:{planks:800,iron:60}},
-  {name:'IJzeren poort', era:4, cost:{planks:15000,iron:1500}},
-  {name:'Poortgebouw',   era:5, cost:{stone:8e6,iron:20000}}];
+  {name:'Houten poort', era:3, cost:{planks:1600,iron:1300}},
+  {name:'IJzeren poort', era:4, cost:{planks:7000,iron:3400}},
+  {name:'Poortgebouw', era:5, cost:{stone:19000,iron:4600}}];
 const GEMUP = [
   {id:'gp',  name:'Gouden eeuw',   desc:'Blijvend +25% productie per niveau.', base:20, max:20},
   {id:'gc',  name:'Meestertikker', desc:'Blijvend dubbele tikkracht per niveau.', base:25, max:10},
@@ -508,19 +508,23 @@ const SLOTKEY = {}; SLOTS.forEach(t => SLOTKEY['t'+t.idx]=1);
 
 function newState(now){ const res={}; for(const k of RES) res[k]=0;
   return {v:V,res,b:{},lv:{},map:{},era:0,tool:0,gems:0,gp:0,gc:0,auto:0,go:0,gb:0,gs:0,gk:0,wall:0,gate:0,guards:0,u:{arc:0,cav:0,sie:0},hero:null,towers:0,deco:{},rn:0,raid:null,
-    boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:2,last:now}; }
+    boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:3,last:now}; }
 function hydrate(saved,now){ const s=Object.assign(newState(now),saved); s.res=Object.assign(newState(now).res,saved.res||{});
   for(const k of ['b','lv','map','tech']) s[k]=Object.assign({},saved[k]||{}); s.u=Object.assign({arc:0,cav:0,sie:0},saved.u||{}); s.deco=Object.assign({},saved.deco||{}); s.hero=saved.hero?Object.assign({},saved.hero):null; s.rs=saved.rs?Object.assign({},saved.rs):null; s.flags=(saved.flags||[0]).slice(); s.claimed=(saved.claimed||[]).slice(-300);
-  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if(!saved.bal) rebalance(s,now); return s; }
+  s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); return s; }
 // Balance 2 (Nov 2026): fewer, pricier buildings and smaller numbers. Old saves keep their era, levels, research and gems;
 // building counts shrink (n^0.8) and stockpiles become at most half an hour of the new production.
-function rebalance(s,now){ for(const k in s.b) if(s.b[k]>0) s.b[k]=Math.max(1,Math.round(Math.pow(s.b[k],.8)));
-  const r=rates(s,now||Date.now()); for(const k of RES) s.res[k]=Math.min(s.res[k]||0, Math.max(0,(r[k]||0)*1800)); s.bal=2; s.map={}; s.converted=true; }
+// Balance 3 (30 Nov 2026): at most 2 of each building (what you see on the map), growth comes from levels (up to 10),
+// and every amount stays in the millions at most. Many buildings of a kind become extra levels.
+function rebalance(s,now){ for(const k in s.b){ const d=BY[k], n=s.b[k]; if(!d || !n) continue; s.b[k]=Math.min(MAXN,n);
+    s.lv[k]=Math.max(1,Math.min(lvlCap(s,d),(s.lv[k]||1)+Math.round(Math.log2(Math.max(1,n))/2))); }
+  const r=rates(s,now||Date.now()); for(const k of RES) s.res[k]=Math.min(RESCAP, s.res[k]||0, Math.max(0,(r[k]||0)*1800));
+  s.wall=Math.min(s.wall||0,WALL.length-1); s.bal=3; s.map={}; s.converted=true; }
 function count(s,id){ return s.b[id]||0; }
 function lvl(s,id){ return s.b[id] ? (s.lv[id]||1) : 0; }
 const MILES = [10,25,50,75,100,150,200,300];
-function mile(n){ let k=0; for(const m of MILES) if(n>=m) k++; return Math.pow(1.25,k); }
-function toMile(n){ for(const m of MILES) if(n<m) return m-n; return 0; }
+function mile(n){ return 1; }
+function toMile(n){ return 0; }
 function eraMult(s){ return Math.pow(EM,s.era); }
 function mult(s,now){ return eraMult(s)*prMult(s)*decoMult(s)*(1+.25*s.gp)*(now<s.boostUntil?2:1)*(now<s.feastUntil?1.5:1)*(now<s.partyUntil?3:1); }
 function gross(s,now){ const r={}; for(const k of RES) r[k]=0; const m=mult(s,now), sm=m*(1+.5*s.gs);
@@ -545,26 +549,28 @@ function scaled(cost,f){ const c={}; for(const k in cost) c[k]=Math.ceil(cost[k]
 function disc(s){ return (1-.08*s.gb)*(1-tb(s,'build'))*(1-bonusB(s,'build')); }
 function buildCost(s,d){ return scaled(d.cost, Math.pow(d.g||GROWTH, s.b[d.id]||0)*disc(s)); }
 function bulkCost(s,d,k){ const g=d.g||GROWTH, n=s.b[d.id]||0; let f=0; for(let q=0;q<k;q++) f+=Math.pow(g,n+q); return scaled(d.cost,f*disc(s)); }
-function buyBulk(s,d,k){ if(d.era>s.era || !pay(s,bulkCost(s,d,k))) return false; s.b[d.id]=(s.b[d.id]||0)+k; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
-function lvlCap(s,d){ return Math.max(1,Math.min(MAXLVL, 2+s.era-d.era)); }
-function upCost(s,d){ return scaled(d.up, Math.pow(7,(s.lv[d.id]||1)-1)*disc(s)); }
-function toolCost(s){ const v=60*Math.pow(6,s.tool); return {food:v,wood:v}; }
-function clickPower(s){ return Math.pow(2,s.tool+s.gc)*eraMult(s)*prMult(s)*(1+tb(s,'click')); }
+function buyBulk(s,d,k){ if(d.era>s.era || (s.b[d.id]||0)+k>MAXN || !pay(s,bulkCost(s,d,k))) return false; s.b[d.id]=(s.b[d.id]||0)+k; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
+function lvlCap(s,d){ return Math.max(1,Math.min(MAXLVL, 3+s.era-d.era)); }
+const UPG = 1.75;
+function upCost(s,d){ return scaled(d.up, Math.pow(UPG,(s.lv[d.id]||1)-1)*disc(s)); }
+function toolCost(s){ const v=30*Math.pow(3.5,s.tool); return {food:v,wood:v}; }
+function clickPower(s){ return Math.pow(2,s.tool+s.gc)*Math.pow(1.7,s.era)*prMult(s)*(1+tb(s,'click')); }
 function can(s,c){ for(const k in c) if(s.res[k] < c[k]) return false; return true; }
 function pay(s,c){ if(!can(s,c)) return false; for(const k in c) s.res[k]-=c[k]; return true; }
-function produce(s,sec,now){ const r=rates(s,now); for(const k of RES) s.res[k]+=r[k]*sec; return r; }
-function buy(s,d){ if(d.era>s.era || !pay(s,buildCost(s,d))) return false; s.b[d.id]=(s.b[d.id]||0)+1; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
+function produce(s,sec,now){ const r=rates(s,now); for(const k of RES) s.res[k]=Math.min(RESCAP,s.res[k]+r[k]*sec); return r; }
+function capRes(s){ for(const k of RES) if(s.res[k]>RESCAP) s.res[k]=RESCAP; }
+function buy(s,d){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN || !pay(s,buildCost(s,d))) return false; s.b[d.id]=(s.b[d.id]||0)+1; if(!s.lv[d.id]) s.lv[d.id]=1; syncMap(s); return true; }
 // how many you can afford in one go (buildings: count, levels: steps up to the cap)
 function maxBuild(s,d){ if(d.era>s.era) return 0; const g=d.g||GROWTH, n=s.b[d.id]||0, ds=disc(s); let f=0, k=0;
-  while(k<500){ const f2=f+Math.pow(g,n+k); if(!can(s,scaled(d.cost,f2*ds))) break; f=f2; k++; } return k; }
+  while(n+k<MAXN){ const f2=f+Math.pow(g,n+k); if(!can(s,scaled(d.cost,f2*ds))) break; f=f2; k++; } return k; }
 function buyMax(s,d){ const k=maxBuild(s,d); if(!k) return 0; return buyBulk(s,d,k) ? k : 0; }
 function maxUp(s,d){ if(!s.b[d.id]) return 0; const res=Object.assign({},s.res), cap=lvlCap(s,d); let L=s.lv[d.id]||1, k=0;
-  while(L<cap){ const c=scaled(d.up, Math.pow(7,L-1)*disc(s)); let ok=true; for(const r in c) if(res[r]<c[r]){ ok=false; break; } if(!ok) break; for(const r in c) res[r]-=c[r]; L++; k++; } return k; }
+  while(L<cap){ const c=scaled(d.up, Math.pow(UPG,L-1)*disc(s)); let ok=true; for(const r in c) if(res[r]<c[r]){ ok=false; break; } if(!ok) break; for(const r in c) res[r]-=c[r]; L++; k++; } return k; }
 function upMax(s,d){ let k=0; while(upgrade(s,d)) k++; return k; }
 function canUpgrade(s,d){ return !!s.b[d.id] && (s.lv[d.id]||1) < lvlCap(s,d); }
 function upgrade(s,d){ if(!canUpgrade(s,d) || !pay(s,upCost(s,d))) return false; s.lv[d.id]=(s.lv[d.id]||1)+1; return true; }
 function buyTool(s){ if(!pay(s,toolCost(s))) return false; s.tool++; return true; }
-function click(s){ const p=clickPower(s); s.res[s.sel]+=p; s.taps=(s.taps||0)+1; return p; }
+function click(s){ const p=clickPower(s); s.res[s.sel]=Math.min(RESCAP,s.res[s.sel]+p); s.taps=(s.taps||0)+1; return p; }
 function autoClick(s,sec){ if(s.auto) s.res[s.sel]+=clickPower(s)*2*s.auto*sec; }
 
 function nextWall(s){ const w=WALL[s.wall+1]; return w && w.era<=s.era ? w : null; }
@@ -583,11 +589,11 @@ function unitName(x,era){ let n=x.names[x.era]; for(const e in x.names) if(+e<=e
 function ucount(s,id){ return id==='inf' ? s.guards : (s.u&&s.u[id])||0; }
 function uset(s,id,v){ if(id==='inf') s.guards=v; else s.u[id]=v; }
 function armySize(s){ return s.guards+(s.u?s.u.arc+s.u.cav+s.u.sie:0); }
-function guardCap(s){ return 8*count(s,'barracks'); }
+function guardCap(s){ return 6*count(s,'barracks')*lvl(s,'barracks'); }
 function unitBase(s,x){ const b = s.era>=8 ? {meat:30,steel:4,oil:6} : s.era>=7 ? {meat:30,steel:3,coal:10} : s.era>=6 ? {meat:30,iron:6,gold:40} : {meat:30,hides:12,iron:2};
   const k = x.id==='arc' ? {planks:12} : x.id==='cav' ? {apples:40,meat:20} : x.id==='sie' ? {planks:40,stone:400} : {}; const o={};
   for(const r in b) o[r]=b[r]; for(const r in k) o[r]=(o[r]||0)+k[r]*(1+Math.max(0,s.era-x.era)); return o; }
-function unitCost(s,x){ return scaled(unitBase(s,x), Math.pow(1.1,ucount(s,x.id))); }
+function unitCost(s,x){ return scaled(unitBase(s,x), Math.pow(1.04,ucount(s,x.id))); }
 function train(s,x){ if(x.era>s.era || armySize(s)>=guardCap(s) || !pay(s,unitCost(s,x))) return false; uset(s,x.id,ucount(s,x.id)+1); return true; }
 function guardBase(s){ return unitBase(s,UNITBY.inf); }
 function guardCost(s){ return unitCost(s,UNITBY.inf); }
@@ -644,7 +650,7 @@ function eraReqs(s){ const e=ERAS[s.era+1], out=[]; if(!e) return out;
 function canAdvance(s){ const r=eraReqs(s); return r.length>0 && r.every(x=>x.ok); }
 function advance(s,now){ if(!canAdvance(s)) return false; pay(s,ERAS[s.era+1].cost); s.era++; s.gems+=5; s.rn=0; if(s.era===2) s.raidAt=now+RAID_MS; syncMap(s); return true; }
 
-function shown(s,d){ const n=s.b[d.id]||0; return n ? (n>=25 ? 2 : 1) : 0; }
+function shown(s,d){ return Math.min(MAXN, s.b[d.id]||0); }
 function syncMap(s){ for(const k in s.map) if(!SLOTKEY[k]) delete s.map[k];
   const R=RAD[s.era], free=SLOTS.filter(t => t.ring<=R && !s.map['t'+t.idx] && !s.deco['t'+t.idx]), cnt={};
   for(const k of Object.keys(s.map).sort((a,b)=>SLOTS.findIndex(x=>"t"+x.idx===a)-SLOTS.findIndex(x=>"t"+x.idx===b))){ const id=s.map[k], d=BY[id]; if(!d) continue; if((cnt[id]||0) >= shown(s,d)){ delete s.map[k]; const tl=SLOTS.find(x => 't'+x.idx===k); if(tl && tl.ring<=R) free.push(tl); } else cnt[id]=(cnt[id]||0)+1; }
@@ -722,7 +728,7 @@ function prestige(s,now){ const g=prGain(s); if(!g) return false; const keep={};
 // ---- the overseer (gem upgrade): builds the cheapest affordable building, keeps a 25% reserve
 const OB_EVERY=[0,15,6,2];
 function overseerPick(s,fl){ let best=null, bc=Infinity;
-  for(const d of BUILD){ if(d.era>s.era) continue; const c=buildCost(s,d); let ok=true, sum=0;
+  for(const d of BUILD){ if(d.era>s.era || (s.b[d.id]||0)>=MAXN) continue; const c=buildCost(s,d); let ok=true, sum=0;
     for(const k in c){ if(s.res[k]-c[k] < (fl?fl[k]:s.res[k]*.25)){ ok=false; break; } sum+=c[k]; }
     if(ok && sum<bc){ bc=sum; best=d; } }
   return best; }
@@ -748,8 +754,11 @@ const SEASONS={winter:{name:'Winter',fx:{food:-.15},desc:'Sneeuw: 15% minder voe
 function season(now){ const m=new Date(now||Date.now()).getMonth(); return m===11||m<2 ? 'winter' : m<5 ? 'lente' : m<8 ? 'zomer' : 'herfst'; }
 function seasonFx(now,k){ if(!now) return 0; return SEASONS[season(now)].fx[k]||0; }
 // ---- decorations: placed on free tiles, each gives a small lasting bonus
-const DECOS=[{id:'statue',name:'Standbeeld',spr:'statue',era:1,cost:{stone:400,gold:0,food:300}},{id:'fountain',name:'Fontein',spr:'fountain',era:3,cost:{stone:20000,gold:2000}},
-  {id:'well',name:'Waterput',spr:'well',era:2,cost:{stone:3000,wood:2000}},{id:'banner',name:'Vaandel',spr:'banner',era:4,cost:{gold:20000,hides:400}},{id:'lamp',name:'Lantaarn',spr:'lightpost',era:7,cost:{steel:2000,gold:5e8}}];
+const DECOS=[{id:'statue',name:'Standbeeld',spr:'statue',era:1,cost:{stone:810,gold:0,food:2200}},
+  {id:'fountain',name:'Fontein',spr:'fountain',era:3,cost:{stone:1400,gold:4200}},
+  {id:'well',name:'Waterput',spr:'well',era:2,cost:{stone:1100,wood:3400}},
+  {id:'banner',name:'Vaandel',spr:'banner',era:4,cost:{gold:5500,hides:520}},
+  {id:'lamp',name:'Lantaarn',spr:'lightpost',era:7,cost:{steel:78000,gold:61000}}];
 const DECOBY={}; DECOS.forEach(d => DECOBY[d.id]=d); const DECO_MAX=10;
 function decoCount(s){ return Object.keys(s.deco||{}).length; }
 function decoMult(s){ return 1+.02*decoCount(s); }
@@ -777,7 +786,7 @@ const WONDERS=[
 const WONDERBY={}; WONDERS.forEach(w => WONDERBY[w.id]=w);
 const W_STAGES=5;
 function wonderB(s,k){ let v=0; const w=s&&s.wd; if(!w) return 0; for(const id in w){ if(w[id]<W_STAGES) continue; const d=WONDERBY[id]; if(!d) continue; if(d.b[k]) v+=d.b[k]; if(d.b.all && k!=='def' && k in RESKEY) v+=d.b.all; } return v; }
-function wonderCost(s,w){ const st=(s.wd&&s.wd[w.id])||0, base=ERAS[Math.min(w.era+1,ERAS.length-1)].cost, f=(w.era>=ERAS.length-1?.4:.09)*(1+st*.5), c={};
+function wonderCost(s,w){ const st=(s.wd&&s.wd[w.id])||0, base=ERAS[Math.max(1,w.era)].cost, f=.06*(1+st*.4), c={};
   for(const k in base) if(MAIN.indexOf(k)>=0) c[k]=Math.ceil(base[k]*f); return c; }
 function buildWonder(s,w){ if(w.era>s.era) return false; s.wd=s.wd||{}; if((s.wd[w.id]||0)>=W_STAGES || !pay(s,wonderCost(s,w))) return false; s.wd[w.id]=(s.wd[w.id]||0)+1; return true; }
 // ---- temporary effects from events and famous visitors
@@ -796,9 +805,9 @@ const TRAITBY={}; TRAITS.forEach(x => TRAITBY[x.id]=x);
 const HEIR_NAMES=['Willem','Juliana','Floris','Ada','Hendrik','Beatrix','Maurits','Emma','Frederik','Louise','Karel','Mathilde','Otto','Sophie','Jan','Wilhelmina','Diederik','Margriet'];
 // ---- secret discoveries: hidden combinations that give a lasting bonus
 const SECRETS=[
-  {id:'smiths',name:'Het Smidsgilde',hint:'Iets met veel smederijen en mijnen…',eff:{iron:.15,gold:.03},ok:s => (s.b.smithy||0)>=10 && (s.b.mine||0)>=8},
-  {id:'granary',name:'De Grote Graanschuur',hint:'Boerderijen en zagerijen werken samen…',eff:{food:.06},ok:s => (s.b.farm||0)>=15 && (s.b.mill||0)>=8},
-  {id:'mason',name:'Het Steenhouwersgeheim',hint:'Een steengroeve op het hoogste niveau…',eff:{stone:.08},ok:s => (s.lv.quarry||0)>=5},
+  {id:'smiths',name:'Het Smidsgilde',hint:'Smederijen en mijnen op een hoog niveau…',eff:{iron:.15,gold:.03},ok:s => lvl(s,'smithy')>=6 && lvl(s,'mine')>=6},
+  {id:'granary',name:'De Grote Graanschuur',hint:'Boerderijen en zagerijen werken samen…',eff:{food:.06},ok:s => lvl(s,'farm')>=7 && lvl(s,'mill')>=6},
+  {id:'mason',name:'Het Steenhouwersgeheim',hint:'Een steengroeve op het hoogste niveau…',eff:{stone:.08},ok:s => (s.lv.quarry||0)>=8},
   {id:'fortress',name:'De Onneembare Vesting',hint:'Hoge muren en veel torens…',eff:{def:.1},ok:s => (s.wall||0)>=3 && (s.towers||0)>=6},
   {id:'traveler',name:'De Wereldreiziger',hint:'Win vaak buiten je eigen muren…',eff:{gold:.06},ok:s => (s.vw||0)>=10},
   {id:'tapper',name:'De Noeste Arbeider',hint:'Werk zelf heel, heel hard…',eff:{all:.03},ok:s => (s.taps||0)>=5000},
@@ -1141,15 +1150,13 @@ function outText(d,L,n){ if(d.id==='barracks') return 'Plek voor 5 wachters per 
 function buildingRow(d, needed){ const n=count(S,d.id), L=S.lv[d.id]||1, cap=lvlCap(S,d), prod=d.id!=='barracks';
   const sides=d.side.map(sd => { const late=sd.e && S.era<sd.e, on=n&&L>=sd.l&&!late; return `<span class="pill ${on?'on':''}">${RES_NAME[sd.r]}: ${late?'vanaf '+de(ERAS[sd.e]):on?'actief':'vanaf niveau '+sd.l}</span>`; }).join('');
   let up='', ms='', bulk='';
-  if(prod){ const k=toMile(n); if(k){ ms=`<p class="hint">Mijlpaal: nog ${k} erbij en dit gebouwtype produceert 50% meer.</p>`;
-      if(k>1 && k<=25) bulk=actLine('Bouw × '+k,'bulk',d.id,bulkCost(S,d,k),'Tot de mijlpaal: '); } }
   if(n){ if(L>=MAXLVL) up='<p class="hint">Hoogste niveau bereikt.</p>';
     else if(L>=cap) up=`<p class="hint">Niveau ${L+1} komt vrij in ${ERAS[S.era+1]?de(ERAS[S.era+1]):'een later tijdperk'}.</p>`;
     else { const br=d.side.filter(sd=>sd.l===L+1).map(sd=>RES_NAME[sd.r].toLowerCase()), pct=Math.round((LVL[L]/LVL[L-1]-1)*100);
       up=actLine('Upgrade','up',d.id,upCost(S,d),`Naar niveau ${L+1}: ${prod?'+'+pct+'% productie':'wachters 25% sterker'}${br.length?', brengt '+br.join(' en '):''}. `); } }
-  return `<div class="row"><h3>${d.name}<i class="num">× ${n}${n?' · niveau '+L:''}</i></h3>${needed?`<p><span class="pill warn">Nodig voor ${de(ERAS[S.era+1])}</span></p>`:''}
-    <p>${outText(d,L,n)}</p>${sides?`<p class="pills">${sides}</p>`:''}${actLine('Bouw','build',d.id,buildCost(S,d))}${bulk}${ms}${up}
-    <div class="act maxrow"><button class="buy alt" data-act="bmax" data-arg="${d.id}" data-max="b">Bouw max</button>${n&&L<cap?`<button class="buy alt" data-act="umax" data-arg="${d.id}" data-max="u">Upgrade max</button>`:''}</div></div>`; }
+  return `<div class="row"><h3>${d.name}<i class="num">${n} / ${MAXN}${n?' · niveau '+L+' / '+MAXLVL:''}</i></h3>${needed?`<p><span class="pill warn">Nodig voor ${de(ERAS[S.era+1])}</span></p>`:''}
+    <p>${outText(d,L,n)}</p>${sides?`<p class="pills">${sides}</p>`:''}${n<MAXN?actLine(n?'Bouw de tweede':'Bouw','build',d.id,buildCost(S,d)):'<p class="hint">Je hebt er het maximum van 2. Upgrade ze om meer op te leveren.</p>'}${up}
+    ${n&&L<cap?`<div class="act maxrow"><button class="buy alt" data-act="umax" data-arg="${d.id}" data-max="u">Upgrade max</button></div>`:''}</div>`; }
 
 function defHtml(){
   if(S.era<2) return `<p class="hint">Verdediging komt vrij in de IJzertijd. Vanaf dan vallen rovers je dorp aan en heb je een muur, torens, een poort en wachters nodig.</p>`;
@@ -1530,11 +1537,11 @@ function hashStr(x){ let h=2166136261; for(let i=0;i<x.length;i++){ h^=x.charCod
 function chron(text){ S.chron=(S.chron||[]); S.chron.unshift({t:Date.now(),text}); if(S.chron.length>40) S.chron.length=40; }
 
 // what we measure, read from the state so no game code has to report it
-function metrics(s){ return {bld:buildings(s), up:Object.values(s.lv||{}).reduce((a,b)=>a+b,0), tap:s.taps||0, win:(s.wins||0)+(s.vw||0),
+function metrics(s){ return {bld:buildings(s)+Object.values(s.lv||{}).reduce((a,b)=>a+b,0), up:Object.values(s.lv||{}).reduce((a,b)=>a+b,0), tap:s.taps||0, win:(s.wins||0)+(s.vw||0),
   tech:Object.keys(s.tech||{}).length, army:armySize(s), gold:s.res.gold, ev:s.evDone||0, wd:Object.values(s.wd||{}).reduce((a,b)=>a+b,0)}; }
 const QUESTS=[
-  {id:'bld', era:0, goal:s => 4+Math.min(8,s.era), txt:n => `Bouw ${n} gebouwen`},
-  {id:'up', era:0, goal:s => 3+Math.floor(s.era/2), txt:n => `Doe ${n} upgrades`},
+  {id:'bld', era:0, goal:s => 3+Math.min(5,Math.floor(s.era/2)), txt:n => `Bouw of upgrade ${n} keer`},
+  {id:'up', era:0, goal:s => 2+Math.floor(s.era/3), txt:n => `Doe ${n} upgrades`},
   {id:'tap', era:0, goal:() => 150, txt:n => `Tik ${n} keer om grondstoffen te verzamelen`},
   {id:'win', era:2, goal:() => 2, txt:n => `Win ${n} gevechten`},
   {id:'tech', era:0, goal:() => 1, txt:n => `Rond ${n} onderzoek af`},
@@ -1620,7 +1627,7 @@ function fxChip(){ const now=Date.now(), L=(S.fx||[]).filter(f => now<f.until); 
 // era advance and big wins go into the chronicle
 let lastEra=null;
 function showConverted(){ delete S.converted; dirty=true; let el=$('event'); if(!el){ el=mk('div','report'); el.id='event'; el.setAttribute('role','dialog'); document.body.append(el); }
-  el.innerHTML=`<div class="card"><h2>Nieuwe spelbalans</h2><p>De getallen in het spel waren veel te groot geworden. Gebouwen worden nu sneller duurder, zodat je er minder nodig hebt en elk gebouw meer telt.</p><p>Je houdt je tijdperk, niveaus, onderzoek, edelstenen en kronen. Het aantal gebouwen en je voorraad zijn omgerekend naar de nieuwe balans.</p><button class="buy wide" data-act="convok" data-arg="">Verder spelen</button></div>`; el.hidden=false; }
+  el.innerHTML=`<div class="card"><h2>Nieuwe spelbalans</h2><p>Geen biljoenen meer: alles blijft nu binnen de miljoenen. Van elk gebouw heb je er maximaal 2, precies wat je in je dorp ziet. Sterker word je door gebouwen te upgraden, tot niveau 10.</p><p>Je houdt je tijdperk, onderzoek, edelstenen en kronen. Had je veel gebouwen van één soort, dan zijn die omgezet in extra niveaus. Je voorraad is omgerekend naar de nieuwe balans.</p><button class="buy wide" data-act="convok" data-arg="">Verder spelen</button></div>`; el.hidden=false; }
 setInterval(() => { if(typeof S==='undefined' || !S || VIEW_S) return; const now=Date.now(); if(S.converted && !EVNOW && !REPORT){ showConverted(); return; }
   if(lastEra!==null && S.era>lastEra) chron(`Het dorp ging naar ${ERAS[S.era].name}.`); lastEra=S.era;
   ensureQuests(now); questTick(); eventTick(now); refreshQuestBtn(); if(open && tab==='q') liveQuests(); const fc=$('fxChip'); if(fc){ const t=fxChip(); fc.textContent=t; fc.hidden=!t; } }, 1000);
@@ -1840,7 +1847,7 @@ function fireHit(){ if(!S.fire) return; S.fire.hp--; if(S.fire.hp<=0){ S.fire=nu
 function weekStart(now){ const d=new Date(now); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getTime(); }
 function weekKey(now){ return dayKey(weekStart(now)); }
 const PROPH=[{id:'tow',era:2,txt:'Wanneer drie nieuwe torens de hemel raken, zal het goud gaan stromen.',m:s => s.towers||0,need:3},
-  {id:'bld',txt:'Als het dorp met dertig daken groeit, opent de aarde haar schatkamer.',m:s => buildings(s),need:30},
+  {id:'bld',txt:'Als de daken van het dorp tien keer hoger reiken, opent de aarde haar schatkamer.',m:s => Object.values(s.lv||{}).reduce((a,b)=>a+b,0),need:10},
   {id:'tap',txt:'Duizend handen die werken, wekken de slapende reus.',m:s => s.taps||0,need:1000},
   {id:'camp',era:2,txt:'Wie twee keer buiten de muren overwint, zal een oude kist vinden.',m:s => s.vw||0,need:2},
   {id:'hero',txt:'Een nieuwe held zal opstaan uit het gewone volk.',m:s => (s.vil||[]).length,need:1},
@@ -1965,7 +1972,7 @@ const TSTEPS=[
   {t:'Kies wat je verzamelt', p:'Met deze knoppen kies je wat een tik oplevert. Kies nu eens Hout.', el:'#chips [data-arg="wood"]', done:() => S.sel==='wood'},
   {t:'Open het bouwmenu', p:'Tik op Bouw. Hier vind je alle gebouwen die grondstoffen voor je maken, ook als je niet speelt.', el:'#tabs [data-arg="b"]', done:() => open && tab==='b'},
   {t:'Bouw je eerste gebouw', p:'Tik op Bouw bij een gebouw. Vanaf nu werkt het gebouw elke seconde voor je.', el:'#list [data-act="build"]:not([disabled])', done:t => buildings(S)>t.base, base:() => buildings(S)},
-  {t:'Meer bouwen gaat sneller', p:'Met Bouw max koop je in één keer zoveel als je kunt betalen. Bij 10, 25, 50 en meer gebouwen van één soort krijg je een mijlpaal met extra productie. Met Upgrade verdubbel je de opbrengst.', el:'#list [data-act="bmax"]', next:'Duidelijk'},
+  {t:'Upgraden maakt je sterk', p:'Van elk gebouw kun je er maximaal 2 hebben, precies wat je in je dorp ziet. Daarna maak je ze sterker met Upgrade, tot niveau 10. Elk tijdperk komen er hogere niveaus vrij. Met Upgrade max ga je in één keer zo hoog als je kunt betalen.', el:'#list .row', next:'Duidelijk'},
   {t:'Naar het volgende tijdperk', p:'Hier zie je wat je nodig hebt voor het volgende tijdperk. Haal je alle eisen, tik dan hierop of op het grote gebouw in het midden. Elk tijdperk brengt nieuwe gebouwen, grondstoffen en uiterlijk.', el:'#eraBtn', next:'Verder', pre:() => { if(open){ open=false; render(); } }},
   {t:'Gebouw-info', p:'Houd je vinger even op een gebouw in je dorp. Dan zie je wat het oplevert en kun je meteen bouwen of upgraden. Gewoon tikken verzamelt grondstoffen.', el:'#map', next:'Verder'},
   {t:'Opdrachten en je rijk', p:'Elke dag nieuwe opdrachten met edelstenen als beloning. Hier vind je ook wereldwonderen, je legende, je helden, de profetie en het verhaal van de maand.', el:'#questBtn', next:'Verder'},
@@ -1995,8 +2002,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-28b';
-const NEWS=['Opdrachten, gebeurtenissen en bonussen passen nu bij je tijdperk: je krijgt geen goud- of verdedigingsdingen meer voordat je die hebt.','Nieuwe spelers krijgen een korte uitleg. Opnieuw bekijken? Tik op de gouden ? rechts op de kaart.'];
+const GAME_VERSION='2026-11-30a';
+const NEWS=['Nieuwe balans: alle bedragen blijven binnen de miljoenen.','Van elk gebouw heb je er maximaal 2, precies wat je in je dorp ziet. Sterker word je door te upgraden, tot niveau 10.','Wereldwonderen zijn veel goedkoper en dus al in je eigen tijdperk te bouwen.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
