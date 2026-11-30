@@ -464,6 +464,20 @@ html.land.narrow .res small{display:none}
 html.land.narrow .side span{font-size:10px}
 html.land.narrow .erabtn span{font-size:16px}
 
+/* by-products: one tidy row of small pills; on narrow screens only icon and amount */
+html.land .side{height:22px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;align-items:center}
+html.land .side span{display:inline-flex;align-items:center;gap:3px;height:20px;line-height:20px;padding:0 8px;border-radius:10px;white-space:nowrap;flex:none}
+html.land .side .ic{width:14px;height:14px;margin:0}
+html.land .side b{margin:0 0 0 2px}
+html.land .side small{opacity:.75;margin-left:3px}
+html.land.narrow .side em,html.land.narrow .side small{display:none}
+.side em{font-style:normal}
+/* world map and visiting another village: hide the village-only controls, compact top bar */
+html.land.inworld .questbtn,html.land.inworld .photobtn,html.land.inworld .bldchip,html.land.inworld .x3chips{display:none !important}
+html.land .viewbar{top:60px;left:6px;right:auto;max-width:calc(var(--appW,100vw) - 160px);padding:3px 4px 3px 10px;font-size:13px;gap:6px}
+html.land .viewbar .buy{padding:5px 9px;font-size:13px}
+html.land .viewbar .zoom .buy{min-width:30px;padding:4px 0}
+
 </style>
 </head>
 <body>
@@ -1483,7 +1497,7 @@ function listHtml(){ return tab==='q' ? questHtml() : tab==='w' ? (typeof worldH
 
 function initStatic(){
   $('res').innerHTML = MAIN.map(k => `<div id="r-${k}"><i class="ic ${k}" title="${RES_NAME[k]}"></i><b class="num"></b><small class="num"></small></div>`).join('');
-  $('side').innerHTML = SIDE.map(k => `<span id="s-${k}" hidden><i class="ic ${k}"></i>${RES_NAME[k]}<b class="num"></b><small class="num"></small></span>`).join(''); }
+  $('side').innerHTML = SIDE.map(k => `<span id="s-${k}" hidden title="${RES_NAME[k]}"><i class="ic ${k}"></i><em>${RES_NAME[k]}</em><b class="num"></b><small class="num"></small></span>`).join(''); }
 function render(){ if(BINFO && $('binfo') && !$('binfo').hidden) setTimeout(() => { if(BINFO) binfoShow(BINFO); },0);
   $('eraName').textContent = ERAS[S.era].name;
   $('eraBtn').style.setProperty('--banner', (FLAGS[S.flag]||FLAGS[0]).col);
@@ -1507,6 +1521,7 @@ function refresh(){ const now=Date.now(), r=rates(S,now);
     $('reqLine').textContent = !nx ? 'laatste tijdperk' : go ? 'Klaar! Tik hier voor '+de(nx) : `${done} van ${reqs.length} eisen voor ${de(nx)}`;
     const ab=$('advBtn'); if(ab) ab.textContent = nx ? 'Naar '+de(nx)+' ▸' : ''; }
   const vz=$('vZoom'); if(vz) vz.hidden = !!VIEW_S || (typeof WORLD_ON!=='undefined' && !!WORLD_ON);
+  document.documentElement.classList.toggle('inworld', !!VIEW_S || (typeof WORLD_ON!=='undefined' && !!WORLD_ON));
   const ab=$('advBtn'); if(ab) ab.hidden = !go || !nx || !!VIEW_S || !!REPLAY || !!ATTACK || MOVE || (typeof WORLD_ON!=='undefined' && !!WORLD_ON);
   const a2=$('adv2'); if(a2){ a2.disabled = !go; a2.textContent = !nx ? '' : go ? 'Ga naar '+de(nx)+' ▸' : `Nog ${reqs.length-done} ${reqs.length-done===1?'eis':'eisen'} te gaan`; a2.classList.toggle('ready',go); }
   const th=$('threat'); th.hidden = S.era<2;
@@ -2276,8 +2291,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01d';
-const NEWS=['Nieuwe indeling voor liggend spelen: knoppen staan netjes in kolommen links en rechts en een balk onderaan, en de bovenbalk is compacter. Zo heb je meer ruimte voor je dorp.','Bouwers, zichtbare gevechten en liggend spelen op elke telefoon.'];
+const GAME_VERSION='2026-12-01e';
+const NEWS=['De wereldkaart opent verder uitgezoomd, zodat je veel meer dorpen en kampen tegelijk ziet. Je kunt ook verder uitzoomen.','De balk met bijproducten (stroom, olie, staal…) is opgeruimd tot één nette rij.','Op de wereldkaart verdwijnen de dorpsknoppen, zodat niets meer over elkaar valt.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2474,7 +2489,7 @@ function findSel(type,id){ if(!WORLD) return null; const o = type==='player' ? W
 async function openWorld(focusId){ if(STATUS!=='approved'){ toast('De wereldkaart is er zodra je bent toegelaten.'); return; }
   VIEW_S=null; $('viewBar').hidden=true; WORLD_ON=true; WSEL=null; open=false; $('chips').hidden=true; $('tapBtn').hidden=true; $('worldBtn').hidden=true;
   $('viewText').textContent='Wereldkaart'; $('viewBar').hidden=false; document.querySelector('.viewbar .zoom').style.display='flex'; render(); await loadWorld();
-  const f = focusId ? WORLD && WORLD.players.find(p => p.id===focusId) : meW(); if(f) WCAM={x:(f.x+.5)*WT,y:(f.y+.5)*WT,z:WCAM?WCAM.z:1.6};
+  const f = focusId ? WORLD && WORLD.players.find(p => p.id===focusId) : meW(); if(f) WCAM={x:(f.x+.5)*WT,y:(f.y+.5)*WT,z:WCAM?WCAM.z:worldFitZ()};
   if(focusId){ WSEL=findSel('player',focusId); if(WSEL){ tab='w'; open=true; render(); } } }
 function closeWorld(){ document.querySelector('.viewbar .zoom').style.display='none'; WORLD_ON=false; WSEL=null; $('chips').hidden=false; $('tapBtn').hidden=false; $('worldBtn').hidden=false; $('viewBar').hidden=true; if(tab==='w') open=false; render(); }
 
@@ -2548,7 +2563,9 @@ async function playResults(){ if(ATTACK || REPLAY || !RESULTQ.length) return; co
     done(){ toast(msg,8000); setTimeout(() => { if(VIEW_S && !ATTACK) endView(); playResults(); }, 1500); }}; }
 
 // drawing the world map
-function drawWorld(c,w,h,dpr,t){ if(!WCAM) WCAM={x:WN*WT/2,y:WN*WT/2,z:1.6}; const z=WCAM.z, ox=w/2-WCAM.x*z, oy=h/2-WCAM.y*z;
+// start zoomed out so about 22 tiles fit across the screen
+function worldFitZ(){ const w=($('map')&&$('map').clientWidth)||700; return Math.max(.4,Math.min(1.2,w/(WT*22))); }
+function drawWorld(c,w,h,dpr,t){ if(!WCAM) WCAM={x:WN*WT/2,y:WN*WT/2,z:worldFitZ()}; const z=WCAM.z, ox=w/2-WCAM.x*z, oy=h/2-WCAM.y*z;
   c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle='#3a9a52'; c.fillRect(0,0,w,h);
   c.setTransform(dpr*z,0,0,dpr*z,dpr*ox,dpr*oy);
   const i0=Math.max(-2,Math.floor(-ox/z/WT)-1), i1=Math.min(WN+1,Math.ceil((w-ox)/z/WT)+1), j0=Math.max(-2,Math.floor(-oy/z/WT)-1), j1=Math.min(WN+1,Math.ceil((h-oy)/z/WT)+1);
@@ -2593,8 +2610,8 @@ function worldPointer(){ const cv=$('map');
   cv.addEventListener('pointermove', e => { if(!WORLD_ON || !wDrag) return; const dx=cX(e)-wDrag.x, dy=cY(e)-wDrag.y; if(Math.abs(dx)+Math.abs(dy)>6) wDrag.moved=true;
     WCAM.x=Math.max(0,Math.min(WN*WT, wDrag.cx-dx/WCAM.z)); WCAM.y=Math.max(0,Math.min(WN*WT, wDrag.cy-dy/WCAM.z)); });
   window.addEventListener('pointerup', () => { if(wDrag) setTimeout(() => { wDrag=null; },0); });
-  cv.addEventListener('wheel', e => { if(!WORLD_ON) return; e.preventDefault(); WCAM.z=Math.max(.6,Math.min(3,WCAM.z*(e.deltaY<0?1.15:.87))); }, {passive:false}); }
-function worldZoom(f){ if(WCAM) WCAM.z=Math.max(.6,Math.min(3,WCAM.z*f)); }
+  cv.addEventListener('wheel', e => { if(!WORLD_ON) return; e.preventDefault(); WCAM.z=Math.max(.35,Math.min(3,WCAM.z*(e.deltaY<0?1.15:.87))); }, {passive:false}); }
+function worldZoom(f){ if(WCAM) WCAM.z=Math.max(.35,Math.min(3,WCAM.z*f)); }
 setInterval(() => { if(WORLD_ON && Date.now()-wLoad>15000) loadWorld();
   const bar=$('incBar'); if(!bar) return; const now=Date.now(), inc=INCOMING.filter(x => x.arr>now-2000).sort((a,b)=>a.arr-b.arr);
   bar.hidden=!inc.length; if(inc.length) bar.textContent=`${inc[0].by} valt je aan! Aankomst over ${fmtLeft(Math.max(0,inc[0].arr-now))}. Versterk je verdediging.`;
