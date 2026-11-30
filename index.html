@@ -478,6 +478,17 @@ html.land .viewbar{top:60px;left:6px;right:auto;max-width:calc(var(--appW,100vw)
 html.land .viewbar .buy{padding:5px 9px;font-size:13px}
 html.land .viewbar .zoom .buy{min-width:30px;padding:4px 0}
 
+/* with a panel open the resources move left so you always see what you have */
+html.land.sheetopen #hud{right:calc(76px + min(440px, var(--appW,100vw)*.52));grid-template-columns:auto;grid-template-rows:auto auto auto}
+html.land.sheetopen.sheettall #hud{right:calc(76px + min(520px, var(--appW,100vw)*.6))}
+html.land.sheetopen .res{grid-column:1;grid-row:3;justify-self:start;flex-wrap:wrap}
+html.land.sheetopen .side{display:none}
+html.land.sheetopen .threat{max-width:100%}
+html.land.sheetopen .lcol{top:118px}
+@media (max-height:430px){ html.land.sheetopen #hud{right:calc(64px + min(440px, var(--appW,100vw)*.52))} html.land.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)*.6))} }
+html.rot.sheetopen #hud{right:calc(64px + min(440px, var(--appW,100vw)*.52))}
+html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)*.6))}
+
 </style>
 </head>
 <body>
@@ -1503,7 +1514,7 @@ function render(){ if(BINFO && $('binfo') && !$('binfo').hidden) setTimeout(() =
   $('eraBtn').style.setProperty('--banner', (FLAGS[S.flag]||FLAGS[0]).col);
   $('chips').innerHTML = MAIN.filter(k => RES_ERA[k] <= S.era).map(k => `<button data-act="pick" data-arg="${k}" aria-pressed="${S.sel===k}"><i class="ic ${k}"></i>${RES_NAME[k]}</button>`).join('');
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', open && b.dataset.arg===tab));
-  const sh=$('sheet'); sh.hidden = !open; sh.classList.toggle('tall', tab==='a');
+  const sh=$('sheet'); sh.hidden = !open; sh.classList.toggle('tall', tab==='a'); document.documentElement.classList.toggle('sheetopen', !!open); document.documentElement.classList.toggle('sheettall', !!open && tab==='a');
   if(open){ const nx=ERAS[S.era+1]; $('sheetTitle').textContent = tab==='e' ? (nx ? 'Weg naar '+de(nx) : 'Laatste tijdperk') : TITLES[tab];
     $('list').hidden = tab==='a'; $('v-alfa').hidden = tab!=='a'; if(tab==='a' && typeof asubShow==='function') asubShow();
     if(tab!=='a') $('list').innerHTML = listHtml(); }
@@ -2291,8 +2302,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01e';
-const NEWS=['De wereldkaart opent verder uitgezoomd, zodat je veel meer dorpen en kampen tegelijk ziet. Je kunt ook verder uitzoomen.','De balk met bijproducten (stroom, olie, staal…) is opgeruimd tot één nette rij.','Op de wereldkaart verdwijnen de dorpsknoppen, zodat niets meer over elkaar valt.'];
+const GAME_VERSION='2026-12-01f';
+const NEWS=['Met een menu open zie je je grondstoffen nu links, zodat je altijd ziet wat je hebt.','De wereldkaart opent verder uitgezoomd en de balk met bijproducten is opgeruimd.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
