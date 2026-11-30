@@ -324,6 +324,23 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 .marches p{margin:4px 0}
 .marches p.bad b{color:#ff8a6a}
 
+.aseg{display:flex;gap:4px;background:rgba(0,0,0,.3);border-radius:12px;padding:4px;margin:4px 0 10px;position:sticky;top:0;z-index:2}
+.aseg button{flex:1;border:0;background:none;color:var(--bone);opacity:.7;font-weight:800;font-size:14px;padding:8px 2px;border-radius:9px}
+.aseg button[aria-selected="true"]{background:var(--gold);color:#1b140c;opacity:1}
+.rk{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:4px;cursor:pointer}
+.rk.mine{background:rgba(240,197,78,.16);outline:1px solid rgba(240,197,78,.5)}
+.rkpos{font-weight:800;font-size:16px;text-align:center;color:var(--gold)}
+.rkname{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+.rkname small{flex-basis:100%;font-weight:400;font-size:12px;opacity:.7}
+.rkdef{font-weight:800;font-size:15px}
+.rkdef::before{content:'🛡 ';font-size:12px}
+.rkdet{grid-column:1 / -1;padding-top:4px}
+.rkdet p{margin:2px 0 6px;font-size:13px;opacity:.85}
+.rkgap{text-align:center;margin:0;opacity:.5;letter-spacing:4px}
+.rkmore{margin-top:6px}
+#rankList .rk{margin:0 0 4px;padding:6px 10px;min-height:0}
+#rankList .rk .rkname{font-size:15px}
+
 </style>
 </head>
 <body>
@@ -366,8 +383,11 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
     <div id="sheetBody">
       <div class="list" id="list"></div>
       <div id="v-alfa" class="view" hidden>
-        <h3 class="sub">Ranglijst</h3>
+        <div class="aseg" role="tablist"><button data-act="asub" data-arg="rang" aria-selected="true">Ranglijst</button><button data-act="asub" data-arg="wereld">Wereld</button><button data-act="asub" data-arg="alli">Alliantie</button><button data-act="asub" data-arg="meer">Meer</button></div>
+        <div class="asub" data-sub="rang">
         <div class="list" id="rankList"></div>
+        </div>
+        <div class="asub" data-sub="wereld" hidden>
         <h3 class="sub">Weekendtoernooi</h3>
         <div id="tourBox"></div>
         <div id="rivalBox"></div>
@@ -375,11 +395,14 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
         <div id="newsBox"><p class="hint">Laden…</p></div>
         <h3 class="sub">Wereldbaas</h3>
         <div id="bossBox"><p class="hint">Laden…</p></div>
-        <h3 class="sub">Alliantie</h3>
+        </div>
+        <div class="asub" data-sub="alli" hidden>
         <div id="siegeBox"></div>
         <div id="clanBox"><p class="hint">Laden…</p></div>
         <div id="routeBox"></div>
         <div id="crestBox"></div>
+        </div>
+        <div class="asub" data-sub="meer" hidden>
         <div id="installBox"></div>
         <p class="hint" id="alfaState">Verbinden met de alfa…</p>
         <div class="row"><h3>Jouw herstelcode</h3><p>Hiermee speel je verder op een ander apparaat. Houd hem geheim: wie hem heeft, speelt als jou.</p><p class="num small" id="myCode">–</p><div class="act"><button class="buy" data-act="copyMy" data-arg="">Kopieer herstelcode</button></div></div>
@@ -401,6 +424,7 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
           <h3 class="sub">Spelleider</h3>
           <div class="row"><p id="adminInfo">Laden…</p><p>Aanmeldingen, spelers zoeken, edelstenen uitdelen, ideeën en bugs, betalingen en resetten doe je in het spelleidersportaal.</p>
           <div class="act"><a class="buy linkbtn" href="admin.html" target="_blank" rel="noopener">Open het spelleidersportaal</a></div></div>
+        </div>
         </div>
       </div>
     </div>
@@ -532,13 +556,17 @@ const MILES = [10,25,50,75,100,150,200,300];
 function mile(n){ return 1; }
 function toMile(n){ return 0; }
 function eraMult(s){ return Math.pow(EM,s.era); }
-function mult(s,now){ return eraMult(s)*prMult(s)*decoMult(s)*(1+.25*s.gp)*(now<s.boostUntil?2:1)*(now<s.feastUntil?1.5:1)*(now<s.partyUntil?3:1); }
-function gross(s,now){ const r={}; for(const k of RES) r[k]=0; const m=mult(s,now), sm=m*(1+.5*s.gs);
+// lasting bonuses (crowns, gem upgrades, decorations, research, wonders, artifacts…) stack with diminishing returns:
+// x4 in bonuses gives x2, x60 gives about x7.7. Short boosts (party, feast, events) still count in full.
+function soft(p){ return p<=1 ? p : Math.pow(p,.5); }
+function permMult(s){ return eraMult(s)*prMult(s)*decoMult(s)*(1+.25*s.gp); }
+function tempMult(s,now){ return (now<s.boostUntil?2:1)*(now<s.feastUntil?1.5:1)*(now<s.partyUntil?3:1); }
+function mult(s,now){ return soft(permMult(s))*tempMult(s,now); }
+function gross(s,now){ const r={}; for(const k of RES) r[k]=0; const pm=permMult(s), tm=tempMult(s,now), sm=soft(pm*(1+.5*s.gs))*tm;
   for(const d of BUILD){ const n=s.b[d.id]||0; if(!n) continue; const L=s.lv[d.id]||1;
-    const mi=mile(n);
     const nb=NIGHT_IDS[d.id]&&isNight(now)?1.25:1;
-    for(const k in d.out) r[k]+=d.out[k]*n*LVL[L-1]*m*mi*nb*(1+tb(s,k)+seasonFx(now,k)+wonderB(s,k)+extB(k)+bonusB(s,k))*fxM(s,now,k);
-    for(const sd of d.side) if(L>=sd.l && (!sd.e || s.era>=sd.e)) r[sd.r]+=sd.q*n*LVL[L-sd.l]*sm*mi; }
+    for(const k in d.out) r[k]+=d.out[k]*n*LVL[L-1]*soft(pm*Math.max(.2,1+tb(s,k)+wonderB(s,k)+extB(k)+bonusB(s,k)))*tm*nb*(1+seasonFx(now,k))*fxM(s,now,k);
+    for(const sd of d.side) if(L>=sd.l && (!sd.e || s.era>=sd.e)) r[sd.r]+=sd.q*n*LVL[L-sd.l]*sm; }
   return r; }
 function buildings(s){ let n=0; for(const k in s.b) n+=s.b[k]; return n; }
 // Upkeep: the share of each resource the town itself uses up.
@@ -1152,8 +1180,8 @@ const chips = c => Object.keys(c).map(k => `<span class="need num" data-k="${k}"
 const actLine = (label,act,arg,cost,pre) => `<div class="act"><button class="buy" data-act="${act}" data-arg="${arg}" data-cost='${JSON.stringify(cost)}'>${label}</button><span class="cost">${pre||''}${chips(cost)}</span></div>`;
 const gemBtn = (label,act,arg,cost,lock) => `<button class="buy" data-act="${act}" data-arg="${arg}" ${lock?'data-lock="1" disabled':`data-gems="${cost}"`}>${label}</button>`;
 
-function outText(d,L,n){ if(d.id==='barracks') return 'Plek voor 5 wachters per kazerne. Elk niveau maakt wachters 25% sterker.';
-  const m=eraMult(S)*(1+.25*S.gp)*mile(n), sm=m*(1+.5*S.gs), parts=[];
+function outText(d,L,n){ if(d.id==='barracks') return `Plek voor ${6*L} soldaten per kazerne (6 per niveau). Elk niveau maakt ze ook 25% sterker.`;
+  const m=soft(permMult(S)), sm=soft(permMult(S)*(1+.5*S.gs)), parts=[];
   for(const k in d.out) parts.push('+'+fmtRate(d.out[k]*LVL[L-1]*m)+' '+RES_NAME[k].toLowerCase()+'/s');
   for(const sd of d.side) if(L>=sd.l && (!sd.e || S.era>=sd.e)) parts.push('+'+fmtRate(sd.q*LVL[L-sd.l]*sm)+' '+RES_NAME[sd.r].toLowerCase()+'/s');
   return parts.join(', ')+' per gebouw'; }
@@ -1276,7 +1304,7 @@ function render(){ if(BINFO && $('binfo') && !$('binfo').hidden) setTimeout(() =
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', open && b.dataset.arg===tab));
   const sh=$('sheet'); sh.hidden = !open; sh.classList.toggle('tall', tab==='a');
   if(open){ const nx=ERAS[S.era+1]; $('sheetTitle').textContent = tab==='e' ? (nx ? 'Weg naar '+de(nx) : 'Laatste tijdperk') : TITLES[tab];
-    $('list').hidden = tab==='a'; $('v-alfa').hidden = tab!=='a';
+    $('list').hidden = tab==='a'; $('v-alfa').hidden = tab!=='a'; if(tab==='a' && typeof asubShow==='function') asubShow();
     if(tab!=='a') $('list').innerHTML = listHtml(); }
   readyState = null; refresh(); }
 function setLeft(id, until, now, pre, post){ const el=$(id); if(el) el.textContent = until>now ? pre+fmtLeft(until-now)+post : ''; }
@@ -1362,6 +1390,9 @@ function act(a,arg){ const now=Date.now(); let ok=true;
     case 'photo': villagePhoto(); return;
     case 'heir': pickHeir(arg); return;
     case 'ruin': if(typeof ruinAct==='function') ruinAct(arg); return;
+    case 'asub': ASUB=arg; asubShow(); return;
+    case 'rkOpen': RK_OPEN = RK_OPEN===arg ? null : arg; renderRanks(); return;
+    case 'rkAll': RK_ALL=!RK_ALL; renderRanks(); return;
     case 'tut': tutStart(); return;
     case 'tutNext': tutGo(); return;
     case 'tutSkip': tutStop(true); return;
@@ -2015,8 +2046,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-11-30d';
-const NEWS=['In de Ruimtetijd kun je nu alle gebouwen upgraden tot niveau 10.','Je aanval staat bovenin naast je verdediging, en lopende aanvallen zie je links op de kaart.'];
+const GAME_VERSION='2026-11-30e';
+const NEWS=['Blijvende bonussen tellen nu minder hard op, zodat de bedragen ook voor sterke spelers overzichtelijk blijven.','Het tabblad Spelers is opgedeeld in Ranglijst, Wereld, Alliantie en Meer. De ranglijst toont de top 10 en jouw plek; tik op een speler voor meer.','In de Ruimtetijd kun je alle gebouwen upgraden tot niveau 10.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2131,18 +2162,28 @@ function tryCode(e){ e.preventDefault(); } function adminCode(e){ e.preventDefau
 let RANKS=[], rankT=0;
 async function loadRanks(){ if(STATUS!=='approved') return; rankT=Date.now();
   try{ RANKS=await rpc('leaderboard',{p_token:token()})||[]; }catch(e){ return; } renderRanks(); }
+// compact ranking: top 10 plus your own spot, tap a row for details and actions
+let RK_ALL=false, RK_OPEN=null, ASUB='rang';
 function renderRanks(){ const box=$('rankList'); if(!box) return; box.textContent='';
   if(!RANKS.length){ box.append(mk('p','hint','Nog geen spelers.')); return; }
-  RANKS.forEach((p,i) => { const e=ERAS[+p.era]||ERAS[0], row=mk('div','row rank'+(p.me?' mine':'')), h=mk('h3');
-    h.append(mk('span','pos num',String(i+1))); if(p.crest && typeof crestImg==='function') h.append(crestImg(p.crest,20)); h.append(document.createTextNode(p.name));
-    if(p.me && p.crest && typeof MYCREST!=='undefined' && !MYCREST) MYCREST=p.crest; if(p.me) h.append(mk('i','','jij'));
-    const bar=mk('span','erabar'); const fill=mk('i'); fill.style.width=Math.round((+p.era+1)/ERAS.length*100)+'%'; bar.append(fill);
-    row.append(h, mk('p','',`${typeof titleOf==='function'?titleOf(p)+' · ':''}${e.name} · ${+p.bld||0} gebouwen · verdediging ${+p.def||0} · actief ${ago(+p.seen)}`), bar);
-    const a=mk('div','act');
-    if(!p.me && p.has){ const b=mk('button','buy','Bekijk dorp'); b.dataset.act='view'; b.dataset.arg=p.id; a.append(b); }
-    if(!p.me){ const b=mk('button','buy','Op de kaart'); b.dataset.act='worldAt'; b.dataset.arg=p.id; a.append(b); }
-    if(a.children.length) row.append(a);
-    box.append(row); }); }
+  const meI=RANKS.findIndex(p => p.me), show=RANKS.map((p,i) => [p,i]).filter(([p,i]) => RK_ALL || i<10 || i===meI);
+  let last=-1;
+  for(const [p,i] of show){ if(i>last+1){ box.append(mk('p','rkgap','···')); } last=i;
+    const e=ERAS[+p.era]||ERAS[0], row=mk('div','rk'+(p.me?' mine':'')+(RK_OPEN===p.id?' open':''));
+    row.dataset.act='rkOpen'; row.dataset.arg=p.id;
+    const pos=mk('span','rkpos num',String(i+1)), nm=mk('span','rkname'), sub=mk('small','',`${e.name} · ${ago(+p.seen)}`);
+    if(p.crest && typeof crestImg==='function') nm.append(crestImg(p.crest,18)); if(p.me && p.crest && typeof MYCREST!=='undefined' && !MYCREST) MYCREST=p.crest;
+    nm.append(document.createTextNode(p.name+(p.me?' (jij)':''))); nm.append(sub);
+    const df=mk('span','rkdef num',fmt(+p.def||0)); df.title='verdediging';
+    row.append(pos,nm,df);
+    if(RK_OPEN===p.id){ const det=mk('div','rkdet'); det.append(mk('p','',`${typeof titleOf==='function'?titleOf(p)+' · ':''}${+p.bld||0} gebouwen · verdediging ${+p.def||0}`));
+      const a=mk('div','act');
+      if(!p.me && p.has){ const b=mk('button','buy','Bekijk dorp'); b.dataset.act='view'; b.dataset.arg=p.id; a.append(b); }
+      if(!p.me){ const b=mk('button','buy alt','Op de kaart'); b.dataset.act='worldAt'; b.dataset.arg=p.id; a.append(b); }
+      if(a.children.length) det.append(a); row.append(det); }
+    box.append(row); }
+  if(RANKS.length>11){ const b=mk('button','buy alt wide rkmore',RK_ALL?'Toon alleen de top 10':`Toon alle ${RANKS.length} spelers`); b.dataset.act='rkAll'; b.dataset.arg=''; box.append(b); } }
+function asubShow(){ document.querySelectorAll('#v-alfa .asub').forEach(d => d.hidden = d.dataset.sub!==ASUB); document.querySelectorAll('#v-alfa .aseg button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.arg===ASUB))); }
 async function viewVillage(id){ const p=RANKS.find(x => x.id===id) || (WORLD && WORLD.players.find(x => x.id===id)); WORLD_ON=false; WSEL=null; document.querySelector('.viewbar .zoom').style.display='none';
   try{ const d=await rpc('player_village',{p_token:token(),p_player:id}); if(!d){ toast('Dit dorp is nog niet te bekijken.'); return; }
     const v=hydrate(Object.assign({},d,{res:{}}),Date.now()); v.raid=null; VIEW_S=v; VIEW_NAME=p?p.name:'';
