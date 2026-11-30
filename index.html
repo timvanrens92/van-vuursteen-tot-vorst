@@ -353,77 +353,70 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 .gemi::after{content:'';display:inline-block;width:11px;height:13px;margin-left:5px;vertical-align:-1px;background:#3fc6a8;clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%)}
 
 /* ===== Landscape layout (Nov 2026): the village fills the screen, menu rail on the right, panels slide in over the map ===== */
-#rotate{display:none}
-@media (orientation:portrait) and (max-width:900px){
-  #rotate{display:flex;position:fixed;inset:0;z-index:999;background:var(--ground);align-items:center;justify-content:center;text-align:center;padding:30px}
-  #rotate p{color:var(--muted);max-width:300px;margin:10px auto 0}
-  #rotate .rotgo{margin-top:18px;padding:12px 26px;font-size:18px}
-  #rotate .rothint{font-size:13px;margin-top:16px}
-  .rotph{width:56px;height:92px;border:4px solid var(--bone);border-radius:12px;margin:0 auto 18px;animation:rotph 2.2s ease-in-out infinite}
-  @keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
-  #app{visibility:hidden}
-}
-@media (orientation:landscape){
-  #app{max-width:none;display:block}
-  #field{position:absolute;left:0;top:0;bottom:0;right:76px;min-height:0}
-  #hud{position:absolute;left:0;right:76px;top:0;z-index:4;background:linear-gradient(rgba(16,22,18,.85),rgba(16,22,18,0));padding:6px 8px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 8px;pointer-events:none}
-  #hud > *{pointer-events:auto}
-  .hudtop{grid-column:1;grid-row:1;gap:6px}
-  .erabtn{padding:3px 10px 4px;flex:none;max-width:42vw}
-  .erabtn span{font-size:21px}.erabtn small{font-size:12px}
-  .gemchip{padding:0 10px;font-size:15px}
-  .res{grid-column:2;grid-row:1;justify-self:end;display:flex;gap:5px}
-  .res div{display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(24,33,27,.9)}
-  .res b{font-size:15px}.res small{font-size:11px;margin-left:2px}
-  .side{grid-column:2;grid-row:2;justify-self:end;max-width:100%}
-  .side span{background:rgba(24,33,27,.85);font-size:12px}
-  .threat{grid-column:1;grid-row:2;font-size:12px;padding:3px 9px 4px;max-width:46vw}
-  #notice{position:absolute;left:50%;transform:translateX(-50%);top:70px;z-index:5;max-width:60vw}
-  .chips{top:86px}
-  .timechip{top:auto;bottom:52px;right:8px}
-  .questbtn{top:86px}
-  .photobtn{top:122px}
-  .bldchip{top:76px;left:50%;right:auto;transform:translateX(-50%)}
-  .erabtn small{display:none}
-  .rschip{top:auto;bottom:84px;right:8px}
-  .vzoom{right:8px;bottom:92px;top:auto;transform:none}
-  .vzoom button{width:36px;height:36px}
-  .x3chips{left:8px;bottom:58px}
-  .worldbtn{left:8px;right:auto;bottom:8px;padding:9px 18px;font-size:16px;background:#8a3324;border-color:#e8836c}
-  .tapbtn{bottom:8px}
-  .newsticker{left:140px;right:150px;bottom:56px}
-  .fxchip{top:112px}
-  .viewbar{top:76px}
-  /* menu rail */
-  .tabs{position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;flex-direction:column;border-top:0;border-left:1px solid var(--line);z-index:7;padding:4px 0}
-  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;font-size:12px;border-top:0;border-left:3px solid transparent}
-  .tabs button::before{content:'';width:26px;height:26px;background:center/contain no-repeat;opacity:.85}
-  .tabs button[aria-selected="true"]{border-left-color:var(--banner);border-top-color:transparent}
-  .tabs button[aria-selected="true"]::before{opacity:1}
-  /* panel */
-  #sheet{position:absolute;top:0;bottom:0;right:76px;width:min(440px,52vw);z-index:6;border-top:0;border-left:2px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.45);animation:sheetin .18s ease-out}
-  #sheet.tall{width:min(520px,60vw)}
-  @keyframes sheetin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
-  .sheethead button{font-size:0;width:34px;height:34px;padding:0;border-radius:8px;background:#b3261e;border:2px solid #ffb4a6;position:relative}
-  .sheethead button::before{content:'×';font-size:26px;line-height:28px;color:#fff;font-weight:800}
-  #toast{top:auto;bottom:62px;z-index:8;max-width:56vw}
-}
-@media (orientation:landscape){ .tabs button[data-arg="b"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l9-9'/%3E%3Cpath d='M12 4l5-1 4 4-1 5-3-3-3 3-3-3 3-3z'/%3E%3C/svg%3E")} }
-@media (orientation:landscape){ .tabs button[data-arg="d"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'/%3E%3C/svg%3E")} }
-@media (orientation:landscape){ .tabs button[data-arg="u"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E")} }
-@media (orientation:landscape){ .tabs button[data-arg="s"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")} }
-@media (orientation:landscape){ .tabs button[data-arg="a"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M3 20c0-4 3-6 6-6s6 2 6 6'/%3E%3Cpath d='M15 15c3 0 6 1 6 5'/%3E%3C/svg%3E")} }
+#rotate{display:none !important}
+html.land #app{max-width:none;display:block}
+html.land #field{position:absolute;left:0;top:0;bottom:0;right:76px;min-height:0}
+html.land #hud{position:absolute;left:0;right:76px;top:0;z-index:4;background:linear-gradient(rgba(16,22,18,.85),rgba(16,22,18,0));padding:6px 8px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 8px;pointer-events:none}
+html.land #hud > *{pointer-events:auto}
+html.land .hudtop{grid-column:1;grid-row:1;gap:6px}
+html.land .erabtn{padding:3px 10px 4px;flex:none;max-width:calc(var(--appW,100vw)*0.42)}
+html.land .erabtn span{font-size:21px}.erabtn small{font-size:12px}
+html.land .gemchip{padding:0 10px;font-size:15px}
+html.land .res{grid-column:2;grid-row:1;justify-self:end;display:flex;gap:5px}
+html.land .res div{display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(24,33,27,.9)}
+html.land .res b{font-size:15px}.res small{font-size:11px;margin-left:2px}
+html.land .side{grid-column:2;grid-row:2;justify-self:end;max-width:100%}
+html.land .side span{background:rgba(24,33,27,.85);font-size:12px}
+html.land .threat{grid-column:1;grid-row:2;font-size:12px;padding:3px 9px 4px;max-width:calc(var(--appW,100vw)*0.46)}
+html.land #notice{position:absolute;left:50%;transform:translateX(-50%);top:70px;z-index:5;max-width:calc(var(--appW,100vw)*0.6)}
+html.land .chips{top:86px}
+html.land .timechip{top:auto;bottom:52px;right:8px}
+html.land .questbtn{top:86px}
+html.land .photobtn{top:122px}
+html.land .bldchip{top:76px;left:50%;right:auto;transform:translateX(-50%)}
+html.land .erabtn small{display:none}
+html.land .rschip{top:auto;bottom:84px;right:8px}
+html.land .vzoom{right:8px;bottom:92px;top:auto;transform:none}
+html.land .vzoom button{width:36px;height:36px}
+html.land .x3chips{left:8px;bottom:58px}
+html.land .worldbtn{left:8px;right:auto;bottom:8px;padding:9px 18px;font-size:16px;background:#8a3324;border-color:#e8836c}
+html.land .tapbtn{bottom:8px}
+html.land .newsticker{left:140px;right:150px;bottom:56px}
+html.land .fxchip{top:112px}
+html.land .viewbar{top:76px}
+/* menu rail */
+html.land .tabs{position:absolute;right:0;top:0;bottom:0;width:76px;display:flex;flex-direction:column;border-top:0;border-left:1px solid var(--line);z-index:7;padding:4px 0}
+html.land .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;font-size:12px;border-top:0;border-left:3px solid transparent}
+html.land .tabs button::before{content:'';width:26px;height:26px;background:center/contain no-repeat;opacity:.85}
+html.land .tabs button[aria-selected="true"]{border-left-color:var(--banner);border-top-color:transparent}
+html.land .tabs button[aria-selected="true"]::before{opacity:1}
+/* panel */
+html.land #sheet{position:absolute;top:0;bottom:0;right:76px;width:min(440px,calc(var(--appW,100vw)*0.52));z-index:6;border-top:0;border-left:2px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.45);animation:sheetin .18s ease-out}
+html.land #sheet.tall{width:min(520px,calc(var(--appW,100vw)*0.6))}
+@keyframes sheetin{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+html.land .sheethead button{font-size:0;width:34px;height:34px;padding:0;border-radius:8px;background:#b3261e;border:2px solid #ffb4a6;position:relative}
+html.land .sheethead button::before{content:'×';font-size:26px;line-height:28px;color:#fff;font-weight:800}
+html.land #toast{top:auto;bottom:62px;z-index:8;max-width:calc(var(--appW,100vw)*0.56)}
+html.land .tabs button[data-arg="b"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l9-9'/%3E%3Cpath d='M12 4l5-1 4 4-1 5-3-3-3 3-3-3 3-3z'/%3E%3C/svg%3E")}
+html.land .tabs button[data-arg="d"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'/%3E%3C/svg%3E")}
+html.land .tabs button[data-arg="u"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'/%3E%3Cpath d='M7 15h10'/%3E%3C/svg%3E")}
+html.land .tabs button[data-arg="s"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")}
+html.land .tabs button[data-arg="a"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece5d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M3 20c0-4 3-6 6-6s6 2 6 6'/%3E%3Cpath d='M15 15c3 0 6 1 6 5'/%3E%3C/svg%3E")}
 
 .tutbox{display:flex;align-items:flex-end;gap:0;background:none;border:0;box-shadow:none;padding:0;max-width:560px;pointer-events:none}
 .tutbox > *{pointer-events:auto}
 .tutface{width:110px;height:143px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));margin-right:-8px;z-index:1}
 .tutbub{flex:1;background:#fffaf0;color:#2a1d10;border:3px solid #6b4a22;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative}
 .tutbub::before{content:'';position:absolute;left:-14px;bottom:26px;border:9px solid transparent;border-right:14px solid #6b4a22}
-@media (orientation:landscape){ .tutbox{left:10px;right:auto;margin:0;width:min(560px,62vw)} .tutface{width:130px;height:169px} }
+html.land .tutbox{left:10px;right:auto;margin:0;width:min(560px,calc(var(--appW,100vw)*0.62))} html.land .tutface{width:130px;height:169px}
 .tutarrow{position:fixed;z-index:72;width:48px;height:44px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M2 14h24V2l20 20-20 20V30H2z' fill='%23ffb020' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 .tutarrow.pl{animation:tarr 0.8s ease-in-out infinite alternate}
 .tutarrow.pr{transform:scaleX(-1);animation:tarr2 0.8s ease-in-out infinite alternate}
 @keyframes tarr{to{margin-left:-10px}} @keyframes tarr2{to{margin-left:10px}}
+
+/* rotated: the page is drawn sideways on a phone held upright */
+html.rot body{position:fixed;top:0;left:0;width:var(--appW,100vh);height:var(--appH,100vw);transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+html.rot #app{height:var(--appH,100vw)}
 
 </style>
 </head>
@@ -1614,19 +1607,19 @@ const VZMIN=.45, VZMAX=3;
 function vZoom(f){ VZ=Math.max(VZMIN,Math.min(VZMAX,VZ*f)); if(Math.abs(VZ-1)<.04){ VZ=1; VPX=0; VPY=0; } const b=$('vZoomOut'); if(b) b.disabled=VZ<=VZMIN; const i=$('vZoomIn'); if(i) i.disabled=VZ>=VZMAX; }
 // hold a finger on a building (or hold the mouse) to open its info card; a normal tap still gathers
 let LPT=0, LPDONE=false;
-function buildingAt(cx,cy){ if(!MAPT) return null; const q=$('map').getBoundingClientRect(), wx=(cx-q.left-MAPT.ox)/MAPT.z, wy=(cy-q.top-MAPT.oy)/MAPT.z;
+function buildingAt(cx,cy){ if(!MAPT) return null; const q=rectL($('map')), wx=(cx-q.left-MAPT.ox)/MAPT.z, wy=(cy-q.top-MAPT.oy)/MAPT.z;
   if(Math.abs(wx-CPT[0])<TW*.52 && wy>centerTop(S)-8 && wy<CPT[1]+TH*.5) return null;
   const [ti,tj]=hitTile(wx,wy+TH*.25); const T=ti>=0&&tj>=0&&ti<GN&&tj<GN ? TILES[ti*GN+tj] : null, id=T&&S.map['t'+T.idx]; return id && BY[id] ? id : null; }
 function villagePointer(){ const cv=$('map'); cv.addEventListener('contextmenu', e => e.preventDefault());
   const world=() => typeof WORLD_ON!=='undefined' && WORLD_ON;
-  cv.addEventListener('pointerdown', e => { if(world()) return; VPTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    VDRAG={moved:false, x:e.clientX, y:e.clientY, px:VPX, py:VPY, z:VZ, d:null}; clearTimeout(LPT); LPDONE=false;
-    if(VPTR.size===1 && !VIEW_S && !MOVE){ const cx=e.clientX, cy=e.clientY; LPT=setTimeout(() => { if(!VDRAG || VDRAG.moved || VPTR.size!==1) return; const id=buildingAt(cx,cy);
+  cv.addEventListener('pointerdown', e => { if(world()) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)});
+    VDRAG={moved:false, x:cX(e), y:cY(e), px:VPX, py:VPY, z:VZ, d:null}; clearTimeout(LPT); LPDONE=false;
+    if(VPTR.size===1 && !VIEW_S && !MOVE){ const cx=cX(e), cy=cY(e); LPT=setTimeout(() => { if(!VDRAG || VDRAG.moved || VPTR.size!==1) return; const id=buildingAt(cx,cy);
       if(id){ LPDONE=true; try{ navigator.vibrate && navigator.vibrate(15); }catch(x){} binfoShow(id); } }, 450); }
     if(VPTR.size===2){ const [a,b]=[...VPTR.values()]; VDRAG.d=Math.hypot(a.x-b.x,a.y-b.y); } });
-  cv.addEventListener('pointermove', e => { if(world() || !VDRAG || !VPTR.has(e.pointerId)) return; VPTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  cv.addEventListener('pointermove', e => { if(world() || !VDRAG || !VPTR.has(e.pointerId)) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)});
     if(VPTR.size>=2 && VDRAG.d){ const [a,b]=[...VPTR.values()], d=Math.hypot(a.x-b.x,a.y-b.y); VZ=Math.max(VZMIN,Math.min(VZMAX,VDRAG.z*d/VDRAG.d)); VDRAG.moved=true; return; }
-    const dx=e.clientX-VDRAG.x, dy=e.clientY-VDRAG.y; if(Math.abs(dx)+Math.abs(dy)>8) VDRAG.moved=true;
+    const dx=cX(e)-VDRAG.x, dy=cY(e)-VDRAG.y; if(Math.abs(dx)+Math.abs(dy)>8) VDRAG.moved=true;
     if(VDRAG.moved && MAPT){ VPX=VDRAG.px-dx/MAPT.z; VPY=VDRAG.py-dy/MAPT.z; } });
   const up=e => { clearTimeout(LPT); VPTR.delete(e.pointerId); if(!VPTR.size && VDRAG){ const m=VDRAG.moved; setTimeout(() => { if(VDRAG && !VPTR.size) VDRAG=null; }, m?60:0); } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
@@ -1676,7 +1669,7 @@ function start(){
   render();
   try{ if(!localStorage.getItem('vv-onderhoud') && buildings(S)>0){ localStorage.setItem('vv-onderhoud','1'); toast('Nieuw: je stad kost nu onderhoud. Het overzicht staat bij Verbeter.',7000); } }catch(e){}
   document.addEventListener('click', e => { const b=e.target.closest('[data-act]'); if(b && !b.disabled) act(b.dataset.act, b.dataset.arg||''); });
-  $('map').addEventListener('click', e => { if(typeof WORLD_ON!=='undefined' && WORLD_ON){ if(wDrag&&wDrag.moved) return; const q=$('map').getBoundingClientRect(); worldTap(e.clientX-q.left,e.clientY-q.top); return; } if(LPDONE){ LPDONE=false; return; } if(VIEW_S || (VDRAG && VDRAG.moved)) return; const q=$('map').getBoundingClientRect(), sx=e.clientX-q.left, sy=e.clientY-q.top, wx=(sx-MAPT.ox)/MAPT.z, wy=(sy-MAPT.oy)/MAPT.z;
+  $('map').addEventListener('click', e => { if(typeof WORLD_ON!=='undefined' && WORLD_ON){ if(wDrag&&wDrag.moved) return; const q=rectL($('map')); worldTap(cX(e)-q.left,cY(e)-q.top); return; } if(LPDONE){ LPDONE=false; return; } if(VIEW_S || (VDRAG && VDRAG.moved)) return; const q=rectL($('map')), sx=cX(e)-q.left, sy=cY(e)-q.top, wx=(sx-MAPT.ox)/MAPT.z, wy=(sy-MAPT.oy)/MAPT.z;
     if(MOVE){ const [ti,tj]=hitTile(wx,wy+TH*.25); const T=ti>=0&&tj>=0&&ti<GN&&tj<GN ? TILES[ti*GN+tj] : null, key=T?'t'+T.idx:null;
       if(!key || !SLOTKEY[key] || T.ring>RAD[S.era]){ toast('Kies een plek binnen je dorp.'); return; }
       if(!MOVESEL){ if(!S.map[key] && !S.deco[key]){ toast('Tik eerst op een gebouw of versiering.'); return; } MOVESEL=key; toast('Tik nu op de nieuwe plek.'); return; }
@@ -1684,7 +1677,7 @@ function start(){
     const near=WPOS.find(p => Math.hypot(p.x-sx,p.y+10-sy)<16); if(near){ villagerSays(near.w,near.x,near.y); return; }
     if(Math.abs(wx-CPT[0])<TW*.52 && wy>centerTop(S)-8 && wy<CPT[1]+TH*.5){ centerTap(); return; }
     gather(sx,sy); });
-  $('tapBtn').addEventListener('click', () => { if(VIEW_S) return; const q=$('field').getBoundingClientRect(); gather(q.width/2, q.height-40); });
+  $('tapBtn').addEventListener('click', () => { if(VIEW_S) return; const q=rectL($('field')); gather(q.width/2, q.height-40); });
   if(typeof worldPointer==='function') worldPointer();
   villagePointer();
   document.addEventListener('submit', e => { if(e.target && e.target.id==='heroForm'){ e.preventDefault(); if(hireHero(S,$('heroName').value)){ dirty=true; toast(S.hero.name+' staat klaar om je leger aan te voeren!'); render(); } } });
@@ -1712,8 +1705,18 @@ function start(){
 }
 
 // real visible height: some phones (installed app, gesture bar, browser bars) report 100dvh too large
-(function(){ let last=0; const fit=() => { const vv=window.visualViewport, h=Math.round(Math.min(window.innerHeight, vv?vv.height+vv.offsetTop:1e9, document.documentElement.clientHeight||1e9));
-    if(h>200 && h!==last){ last=h; document.documentElement.style.setProperty('--appH',h+'px'); window.scrollTo(0,0); } };
+// ---- always landscape: on a phone held upright (or with auto-rotate off) the whole game is drawn sideways,
+// so it works on every phone; turn the phone and it is upright. Touch points are turned back with cX/cY/rectL.
+let ROT=false;
+function cX(e){ return ROT ? e.clientY : e.clientX; }
+function cY(e){ return ROT ? window.innerWidth-e.clientX : e.clientY; }
+function VW(){ return ROT ? window.innerHeight : window.innerWidth; }
+function VH(){ return ROT ? window.innerWidth : window.innerHeight; }
+function rectL(el){ const r=el.getBoundingClientRect(); if(!ROT) return r; const W=window.innerWidth, o={left:r.top,top:W-r.right,width:r.height,height:r.width}; o.right=o.left+o.width; o.bottom=o.top+o.height; return o; }
+(function(){ let last=''; const fit=() => { const vv=window.visualViewport, w=window.innerWidth, h=Math.round(Math.min(window.innerHeight, vv?vv.height+vv.offsetTop:1e9, document.documentElement.clientHeight||1e9));
+    const rot = h>w && w<=900, key=w+'x'+h+rot;
+    if(key!==last){ last=key; ROT=rot; const de=document.documentElement; de.classList.toggle('rot',rot); de.classList.toggle('land', rot || w>=h);
+      de.style.setProperty('--appH',(rot?w:h)+'px'); de.style.setProperty('--appW',(rot?h:w)+'px'); window.scrollTo(0,0); } };
   fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',() => setTimeout(fit,300)); if(window.visualViewport) window.visualViewport.addEventListener('resize',fit);
   document.addEventListener('visibilitychange',() => setTimeout(fit,200)); setInterval(fit,1500); })();
 
@@ -2217,10 +2220,10 @@ function tutShow(){ if(!TUT) return; const s=TSTEPS[TUT.i]; let box=$('tutBox'),
 function tutFace(){ const cv=$('tutFace'); if(!cv) return; const c=cv.getContext && cv.getContext('2d'); if(!c) return; const n='pp_v'+(typeof PGRP==='function'?PGRP(S.era):0)+'_0', a=ATLAS[n]; c.clearRect(0,0,cv.width,cv.height);
   if(!a || !IMGS[a[4]-1]){ setTimeout(tutFace,500); return; } c.save(); c.translate(100,256); spr(c,n,0,0,250/(a[3]*K)); c.restore(); }
 function tutArrow(r){ let ar=$('tutArrow'); if(!ar){ ar=mk('div','tutarrow'); ar.id='tutArrow'; document.body.append(ar); }
-  if(!r){ ar.hidden=true; return; } ar.hidden=false; const vw=window.innerWidth, left=r.left>vw/2;
+  if(!r){ ar.hidden=true; return; } ar.hidden=false; const vw=VW(), left=r.left>vw/2;
   ar.className='tutarrow '+(left?'pl':'pr'); ar.style.top=(r.top+r.height/2-22)+'px'; ar.style.left=(left ? r.left-58 : r.right+12)+'px'; }
-function tutPlace(){ if(!TUT) return; const s=TSTEPS[TUT.i], box=$('tutBox'), ring=$('tutRing'); if(!box) return; const el=s.el && document.querySelector(s.el), vh=window.innerHeight, vw=window.innerWidth;
-  let r=el && el.getBoundingClientRect(); if(r && (!r.width || !r.height || r.bottom<0 || r.top>vh)) r=null;
+function tutPlace(){ if(!TUT) return; const s=TSTEPS[TUT.i], box=$('tutBox'), ring=$('tutRing'); if(!box) return; const el=s.el && document.querySelector(s.el), vh=VH(), vw=VW();
+  let r=el && rectL(el); if(r && (!r.width || !r.height || r.bottom<0 || r.top>vh)) r=null;
   if(r && s.el==='#map'){ r={left:r.left+r.width*.2,top:r.top+r.height*.25,width:r.width*.6,height:r.height*.5}; r.right=r.left+r.width; r.bottom=r.top+r.height; }
   tutArrow(r && s.el!=='#map' ? r : null);
   if(r){ ring.hidden=false; const pad=6; Object.assign(ring.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'}); } else ring.hidden=true;
@@ -2233,8 +2236,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01b';
-const NEWS=['Het spel is nu liggend: je dorp vult het hele scherm en het menu staat rechts.','Bouwers! Bouwen en upgraden kost tijd, en je hebt 2 bouwers. Met edelstenen maak je het meteen af of huur je tijdelijk extra bouwers, tot 5.','Gevechten zie je echt: pijlen, kogels, kanonskogels en lasers per tijdperk, met inslagen en ontploffingen.','Ida, de dorpsoudste, legt nieuwe spelers uit hoe alles werkt.'];
+const GAME_VERSION='2026-12-01c';
+const NEWS=['Het spel is liggend, op elke telefoon: houd je je telefoon rechtop of staat draaien uit, dan staat het spel gewoon op zijn kant. Draai je telefoon en alles staat recht.','Bouwers: bouwen en upgraden kost tijd, met 2 bouwers en tot 5 met edelstenen.','Gevechten zie je echt: pijlen, kogels, kanonskogels en lasers per tijdperk.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2546,8 +2549,8 @@ function worldTap(sx,sy){ const wx=(sx-MAPT.ox)/MAPT.z, wy=(sy-MAPT.oy)/MAPT.z; 
   for(const h of WHITS){ const d=Math.hypot(h.x-wx,h.y-wy); if(d<h.r && d<bd){ bd=d; best=h; } }
   WSEL = best ? findSel(best.type==='site'?'site':'player', best.id) : null; tab='w'; open=!!WSEL || open; render(); }
 function worldPointer(){ const cv=$('map');
-  cv.addEventListener('pointerdown', e => { if(!WORLD_ON) return; wDrag={x:e.clientX,y:e.clientY,cx:WCAM.x,cy:WCAM.y,moved:false}; });
-  cv.addEventListener('pointermove', e => { if(!WORLD_ON || !wDrag) return; const dx=e.clientX-wDrag.x, dy=e.clientY-wDrag.y; if(Math.abs(dx)+Math.abs(dy)>6) wDrag.moved=true;
+  cv.addEventListener('pointerdown', e => { if(!WORLD_ON) return; wDrag={x:cX(e),y:cY(e),cx:WCAM.x,cy:WCAM.y,moved:false}; });
+  cv.addEventListener('pointermove', e => { if(!WORLD_ON || !wDrag) return; const dx=cX(e)-wDrag.x, dy=cY(e)-wDrag.y; if(Math.abs(dx)+Math.abs(dy)>6) wDrag.moved=true;
     WCAM.x=Math.max(0,Math.min(WN*WT, wDrag.cx-dx/WCAM.z)); WCAM.y=Math.max(0,Math.min(WN*WT, wDrag.cy-dy/WCAM.z)); });
   window.addEventListener('pointerup', () => { if(wDrag) setTimeout(() => { wDrag=null; },0); });
   cv.addEventListener('wheel', e => { if(!WORLD_ON) return; e.preventDefault(); WCAM.z=Math.max(.6,Math.min(3,WCAM.z*(e.deltaY<0?1.15:.87))); }, {passive:false}); }
