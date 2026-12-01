@@ -488,6 +488,13 @@ html.land.sheetopen .lcol{top:118px}
 @media (max-height:430px){ html.land.sheetopen #hud{right:calc(64px + min(440px, var(--appW,100vw)*.52))} html.land.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)*.6))} }
 html.rot.sheetopen #hud{right:calc(64px + min(440px, var(--appW,100vw)*.52))}
 html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)*.6))}
+.honor{font-size:13px;margin:4px 0}.honor.good b{color:var(--good)}.honor.bad b{color:var(--bad,#c0392b)}
+.lgb{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--lg);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.lgbar{height:8px;border-radius:6px;background:rgba(0,0,0,.12);overflow:hidden;margin:8px 0 4px}.lgbar b{display:block;height:100%;border-radius:6px}
+.lgall>div{display:grid;grid-template-columns:96px 56px 1fr;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}.lgall>div.on{background:rgba(255,200,80,.12)}
+.rkrow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}.rkrow span i{display:block;font-style:normal;font-size:12px;color:var(--muted)}.rkrow.me{background:rgba(255,200,80,.15)}
+.laysl{display:flex;align-items:center;gap:8px;margin:6px 0}.laysl .sub{flex:1;color:var(--muted);font-size:13px}.laysl .link{white-space:nowrap}
+.field{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit}
 
 </style>
 </head>
@@ -527,9 +534,12 @@ html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)
     <div id="sheetBody">
       <div class="list" id="list"></div>
       <div id="v-alfa" class="view" hidden>
-        <div class="aseg" role="tablist"><button data-act="asub" data-arg="rang" aria-selected="true">Ranglijst</button><button data-act="asub" data-arg="wereld">Wereld</button><button data-act="asub" data-arg="alli">Alliantie</button><button data-act="asub" data-arg="meer">Meer</button></div>
+        <div class="aseg" role="tablist"><button data-act="asub" data-arg="rang" aria-selected="true">Ranglijst</button><button data-act="asub" data-arg="comp">Competitie</button><button data-act="asub" data-arg="wereld">Wereld</button><button data-act="asub" data-arg="alli">Alliantie</button><button data-act="asub" data-arg="meer">Meer</button></div>
         <div class="asub" data-sub="rang">
         <div class="list" id="rankList"></div>
+        </div>
+        <div class="asub" data-sub="comp" hidden>
+        <div id="leagueBox"><p class="hint">Laden…</p></div>
         </div>
         <div class="asub" data-sub="wereld" hidden>
         <h3 class="sub">Weekendtoernooi</h3>
@@ -541,6 +551,7 @@ html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)
         <div id="bossBox"><p class="hint">Laden…</p></div>
         </div>
         <div class="asub" data-sub="alli" hidden>
+        <div id="castleBox"></div>
         <div id="siegeBox"></div>
         <div id="clanBox"><p class="hint">Laden…</p></div>
         <div id="routeBox"></div>
@@ -681,10 +692,10 @@ const SLOTS = TILES.filter(t => t.ring>0 && !(t.i===MID && t.j>MID) && !(t.i===M
 const SLOTKEY = {}; SLOTS.forEach(t => SLOTKEY['t'+t.idx]=1);
 
 function newState(now){ const res={}; for(const k of RES) res[k]=0;
-  return {v:V,res,b:{},lv:{},map:{},era:0,tool:0,gems:0,gp:0,gc:0,auto:0,go:0,gb:0,gs:0,gk:0,wall:0,gate:0,guards:0,u:{arc:0,cav:0,sie:0},hero:null,towers:0,deco:{},rn:0,raid:null,
+  return {v:V,res,b:{},lv:{},map:{},era:0,tool:0,gems:0,gp:0,gc:0,auto:0,go:0,gb:0,gs:0,gk:0,wall:0,gate:0,guards:0,u:{arc:0,cav:0,sie:0},hero:null,towers:0,deco:{},traps:{},rn:0,raid:null,
     boostUntil:0,feastUntil:0,partyUntil:0,peaceUntil:0,mercUntil:0,raidAt:0,lastRaid:null,wins:0,flag:0,flags:[0],claimed:[],sel:'food',tech:{},rs:null,pr:0,bal:3,jobs:[],xb:[],last:now}; }
 function hydrate(saved,now){ const s=Object.assign(newState(now),saved); s.res=Object.assign(newState(now).res,saved.res||{});
-  for(const k of ['b','lv','map','tech']) s[k]=Object.assign({},saved[k]||{}); s.u=Object.assign({arc:0,cav:0,sie:0},saved.u||{}); s.deco=Object.assign({},saved.deco||{}); s.hero=saved.hero?Object.assign({},saved.hero):null; s.rs=saved.rs?Object.assign({},saved.rs):null; s.flags=(saved.flags||[0]).slice(); s.claimed=(saved.claimed||[]).slice(-300);
+  for(const k of ['b','lv','map','tech']) s[k]=Object.assign({},saved[k]||{}); s.u=Object.assign({arc:0,cav:0,sie:0},saved.u||{}); s.deco=Object.assign({},saved.deco||{}); s.traps=Object.assign({},saved.traps||{}); s.hero=saved.hero?Object.assign({},saved.hero):null; s.rs=saved.rs?Object.assign({},saved.rs):null; s.flags=(saved.flags||[0]).slice(); s.claimed=(saved.claimed||[]).slice(-300);
   s.lastRaid=saved.lastRaid?JSON.parse(JSON.stringify(saved.lastRaid)):null; s.raid=saved.raid?JSON.parse(JSON.stringify(saved.raid)):null; if(!ERAS[s.era]) s.era=0; if(RES_ERA[s.sel]===undefined) s.sel='food'; if((saved.bal||0)<3) rebalance(s,now); s.tool=Math.min(s.tool||0,TOOLMAX); s.jobs=(saved.jobs||[]).map(j => Object.assign({},j)); s.xb=(saved.xb||[]).slice(); return s; }
 // Balance 2 (Nov 2026): fewer, pricier buildings and smaller numbers. Old saves keep their era, levels, research and gems;
 // building counts shrink (n^0.8) and stockpiles become at most half an hour of the new production.
@@ -813,7 +824,7 @@ function hireHero(s,name){ if(s.hero || s.era<2) return false; s.hero={name:Stri
 function unitMult(s){ return (1+.25*Math.max(0,lvl(s,'barracks')-1))*defMult(s)*heroMult(s); }
 function army(s,now){ const m=unitMult(s), merc=now<s.mercUntil?2:1, ka=(1+tb(s,'atk'))*merc, kd=(1+tb(s,'def'))*merc, o={};
   for(const x of UNITS){ const n=ucount(s,x.id); o[x.id]=[Math.round(n*x.a*m*ka), Math.round(n*x.d*m*kd)]; }
-  o.w=Math.round((s.wall*20+s.gate*15+s.towers*TOWER_DEF)*defMult(s)*(1+tb(s,'def'))*merc); o.h=heroLv(s); return o; }
+  o.w=Math.round((s.wall*20+s.gate*15+s.towers*TOWER_DEF+trapCount(s)*TRAP_DEF)*defMult(s)*(1+tb(s,'def'))*merc); o.h=heroLv(s); return o; }
 function towerCap(s){ return s.wall ? 2+2*s.wall : 0; }
 function towerCost(s){ return scaled(s.era>=7 ? {stone:1500,steel:40} : {stone:1500,planks:60}, Math.pow(1.5,s.towers)*disc(s)); }
 function buyTower(s){ if(s.towers>=towerCap(s) || !pay(s,towerCost(s))) return false; s.towers++; return true; }
@@ -857,7 +868,7 @@ function advance(s,now){ if(!canAdvance(s)) return false; pay(s,ERAS[s.era+1].co
 
 function shown(s,d){ const j=(s.jobs||[]).find(x => x.id===d.id && x.k==='b'); return Math.min(MAXN, (s.b[d.id]||0)+(j?1:0)); }
 function syncMap(s){ for(const k in s.map) if(!SLOTKEY[k]) delete s.map[k];
-  const R=RAD[s.era], free=SLOTS.filter(t => t.ring<=R && !s.map['t'+t.idx] && !s.deco['t'+t.idx]), cnt={};
+  const R=RAD[s.era], free=SLOTS.filter(t => t.ring<=R && !s.map['t'+t.idx] && !s.deco['t'+t.idx] && !(s.traps&&s.traps['t'+t.idx])), cnt={};
   for(const k of Object.keys(s.map).sort((a,b)=>SLOTS.findIndex(x=>"t"+x.idx===a)-SLOTS.findIndex(x=>"t"+x.idx===b))){ const id=s.map[k], d=BY[id]; if(!d) continue; if((cnt[id]||0) >= shown(s,d)){ delete s.map[k]; const tl=SLOTS.find(x => 't'+x.idx===k); if(tl && tl.ring<=R) free.push(tl); } else cnt[id]=(cnt[id]||0)+1; }
   free.sort((a,b)=>SLOTS.indexOf(a)-SLOTS.indexOf(b));
   for(const d of BUILD){ if(!shown(s,d) || cnt[d.id]) continue; const t=free.shift();
@@ -973,7 +984,37 @@ function placeDeco(s,d){ if(d.era>s.era || decoCount(s)>=DECO_MAX) return false;
 // rearranging: swap what stands on two tiles of the village
 function swapTiles(s,a,b){ if(a===b) return false; const ta=TILES.find(t => 't'+t.idx===a), tbb=TILES.find(t => 't'+t.idx===b), R=RAD[s.era];
   if(!ta || !tbb || !SLOTKEY[a] || !SLOTKEY[b] || ta.ring>R || tbb.ring>R) return false;
-  for(const k of ['map','deco']){ const x=s[k][a], y=s[k][b]; delete s[k][a]; delete s[k][b]; if(y!==undefined) s[k][a]=y; if(x!==undefined) s[k][b]=x; } return true; }
+  s.traps=s.traps||{}; for(const k of ['map','deco','traps']){ const x=s[k][a], y=s[k][b]; delete s[k][a]; delete s[k][b]; if(y!==undefined) s[k][a]=y; if(x!==undefined) s[k][b]=x; } return true; }
+// ---- traps: hidden defences you place yourself, one kind per era group
+const TRAPS=[{era:0,id:'pit',name:'Kuil met staken',d:'Een verborgen kuil vol puntige staken.'},{era:4,id:'keg',name:'Kruitvat',d:'Een vat buskruit dat ontploft als rovers erlangs komen.'},
+  {era:7,id:'mine',name:'Landmijn',d:'Een mijn onder de grond die afgaat bij aanraking.'},{era:9,id:'laser',name:'Laservloer',d:'Een vloer met lasers die rovers verschroeit.'}], TRAP_DEF=10;
+function trapType(s){ let t=TRAPS[0]; for(const x of TRAPS) if(x.era<=s.era) t=x; return t; }
+function trapCount(s){ return Object.keys(s.traps||{}).length; }
+function trapCap(s){ return s.wall ? 2+Math.floor(s.era/2) : 0; }
+function trapCost(s){ return scaled(s.era>=7 ? {stone:1200,steel:60} : s.era>=4 ? {stone:1200,iron:80} : {wood:700,stone:500}, Math.pow(1.6,trapCount(s))*disc(s)); }
+function trapFree(s){ const R=RAD[s.era]; return SLOTS.filter(t => t.ring<=R && !s.map['t'+t.idx] && !s.deco['t'+t.idx] && !(s.traps||{})['t'+t.idx]).sort((a,b)=>b.ring-a.ring); }
+function buyTrap(s){ if(trapCount(s)>=trapCap(s)) return false; const f=trapFree(s); if(!f.length || !pay(s,trapCost(s))) return false; s.traps=s.traps||{}; s.traps['t'+f[Math.floor(Math.random()*Math.min(4,f.length))].idx]=1; return true; }
+// ---- layouts: save the placement of buildings, decorations and traps, and share it as a short code
+function layoutGet(s){ return {m:Object.assign({},s.map), d:Object.assign({},s.deco), t:Object.assign({},s.traps||{})}; }
+function layoutCode(s){ const L=layoutGet(s), parts=[]; for(const k in L.m) parts.push(k.slice(1)+'.'+L.m[k]); for(const k in L.t) parts.push(k.slice(1)+'.!');
+  return 'VV1-'+s.era+'-'+btoa(parts.join(',')).replace(/=+$/,''); }
+// put my buildings on the spots of a layout; buildings I do not have stay where they fit
+function layoutApply(s,L){ const R=RAD[s.era], ok=k => SLOTKEY[k] && (TILES.find(t => 't'+t.idx===k)||{ring:99}).ring<=R;
+  const want={}; for(const k in L.m) if(ok(k)) (want[L.m[k]]=want[L.m[k]]||[]).push(k);
+  const have={}; for(const k in s.map) (have[s.map[k]]=have[s.map[k]]||[]).push(k);
+  const map={}; for(const id in have){ const spots=(want[id]||[]).slice(); for(const k of have[id]){ const sp=spots.shift(); if(sp && !map[sp]) map[sp]=id; else (map['_'+k]=id); } }
+  const traps={}, n=trapCount(s); let c=0; for(const k in (L.t||{})) if(ok(k) && !map[k] && c<n){ traps[k]=1; c++; }
+  const deco={}; for(const k in s.deco){ if(!map[k] && !traps[k]) deco[k]=s.deco[k]; }
+  const used=k => map[k] || traps[k] || deco[k];
+  const free=SLOTS.filter(t => t.ring<=R).map(t => 't'+t.idx).filter(k => !used(k));
+  for(const k of Object.keys(map)) if(k[0]==='_'){ const id=map[k]; delete map[k]; const f=free.shift(); if(f) map[f]=id; }
+  for(const k in s.deco) if(map[k] || traps[k]){ const f=free.shift(); if(f) deco[f]=s.deco[k]; }
+  while(c<n){ const f=free.pop(); if(!f) break; traps[f]=1; c++; }
+  s.map=map; s.deco=deco; s.traps=traps; return true; }
+function layoutParse(code){ const m=/^VV1-(\d+)-([A-Za-z0-9+/]+)$/.exec(String(code).trim()); if(!m) return null;
+  let txt=''; try{ txt=atob(m[2]); }catch(e){ return null; } const L={m:{},d:{},t:{}};
+  for(const p of txt.split(',')){ const [i,id]=p.split('.'); if(!/^\d+$/.test(i||'')) continue; if(id==='!') L.t['t'+i]=1; else if(BY[id]) L.m['t'+i]=id; }
+  return L; }
 //LOGIC-END
 
 // ---- world wonders: one per era, built in five stages; a finished wonder gives a lasting bonus
@@ -1208,6 +1249,18 @@ function pips(c,x,y,L){ for(let k=0;k<L;k++){ const px=x+(k-(L-1)/2)*7; poly(c,'
 let WSP=null;
 function wonderSpot(s){ if(typeof WONDERS==='undefined' || !s.wd) return null; let best=null; for(const w of WONDERS){ const st=s.wd[w.id]||0; if(st>0 && ATLAS['wd_'+w.id]) best={id:w.id,st}; }
   if(!best) return null; const R=RAD[s.era]; best.i=MID-R-1; best.j=MID-1; return best; }
+// traps are only visible in your own village; during an attack they go off one by one
+function drawTrap(c,x,y,id,t,raid,seed){ c.save(); const ph=(t*.6+seed*.37)%3;
+  if(id==='pit'){ c.fillStyle='rgba(40,28,18,.85)'; c.beginPath(); c.ellipse(x,y,15,7,0,0,7); c.fill(); c.strokeStyle='#c9a46a'; c.lineWidth=1.6; for(let k=-2;k<=2;k++){ c.beginPath(); c.moveTo(x+k*5,y+2); c.lineTo(x+k*5+1,y-6); c.stroke(); } }
+  else if(id==='keg'){ c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(x,y+2,10,4,0,0,7); c.fill(); c.fillStyle='#8a5a2e'; c.fillRect(x-7,y-14,14,15); c.fillStyle='#5a3a1e'; c.fillRect(x-7,y-11,14,2); c.fillRect(x-7,y-4,14,2);
+    c.strokeStyle='#333'; c.lineWidth=1.2; c.beginPath(); c.moveTo(x+2,y-14); c.quadraticCurveTo(x+6,y-20,x+9,y-18); c.stroke(); if(Math.sin(t*12+seed)>0){ c.fillStyle='#ffb020'; c.beginPath(); c.arc(x+9,y-18,1.6,0,7); c.fill(); } }
+  else if(id==='mine'){ c.fillStyle='#4b5248'; c.beginPath(); c.ellipse(x,y,9,4.5,0,0,7); c.fill(); c.fillStyle='#6b7366'; c.beginPath(); c.ellipse(x,y-2,6,3,0,0,7); c.fill();
+    c.fillStyle=Math.sin(t*5+seed)>.3?'#ff3030':'#7a1010'; c.beginPath(); c.arc(x,y-3,1.6,0,7); c.fill(); }
+  else { const a=.35+.25*Math.sin(t*4+seed); c.strokeStyle='rgba(60,210,240,'+a.toFixed(2)+')'; c.lineWidth=1.3; const w=TW*.36, h=TH*.36;
+    for(const f of [-.5,0,.5]){ c.beginPath(); c.moveTo(x-w/2+f*w,y-h/2-f*h*0+f*h*0+(f*h)); c.lineTo(x+w/2+f*w,y+h/2+f*h-h); c.stroke(); c.beginPath(); c.moveTo(x+w/2+f*w-w,y-h/2+f*h+h*0); c.lineTo(x-w/2+f*w+w*0-w*0,y+h/2+f*h); c.stroke(); }
+    c.beginPath(); c.moveTo(x,y-h); c.lineTo(x+w,y); c.lineTo(x,y+h); c.lineTo(x-w,y); c.closePath(); c.stroke(); }
+  if(raid && ph<.45){ const u=ph/.45; c.fillStyle='rgba(255,'+Math.round(200-120*u)+',40,'+(1-u).toFixed(2)+')'; c.beginPath(); c.arc(x,y-6,6+22*u,0,7); c.fill(); }
+  c.restore(); }
 function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
   const e=s.era, R=RAD[e], a=MID-R, b=MID+R, lo=a-.5, hi=b+.5, raid=opt.raid, after=opt.after;
   const zone=(i,j)=> (i<a||j<a) ? 0 : (i<=b&&j<=b) ? 1 : 2, inner=GROUND[e], rd=ROAD[e];
@@ -1251,6 +1304,7 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
     const [x,y]=P(i,j), look=guardLook(s,o); if(ut==='arc') look.tool='bow'; if(ut==='cav'||ut==='sie') look.tool=ut==='cav'&&s.era<6?'spear':null; put(i,j,()=>person(c,x,y,look)); if(raid && !o.down) defs.push([x,y-14,ut,k]); }
   if(s.hero){ let hi2=MID+.05, hj=s.wall?hi+.35:MID+1.2, o={unit:'inf',walk:0}; if(raid){ const p=Math.max(0,Math.min(1,(el-2)/4)); hj+=(lineJ+.1-hj)*p; if(p>0&&p<1) o.walk=el*12; }
     const [x,y]=P(hi2,hj), look=guardLook(s,Object.assign(o,{sc:1.8,cape:'#b3261e',crown:true,tool:weapon(s.era,false)})); look.shield=null; put(hi2,hj,()=>person(c,x,y,look)); }
+  if(s===S && typeof castleDraw==='function') castleDraw(c,t,put);
   const marks=[], tops={}, lit=[], ccount={}, jobMarks=[]; let ctop=CPT[1]-40;
   const pass=z=>{ for(let sum=-2*EXT;sum<=2*(GN+EXT-1);sum++){ for(let i=-EXT;i<GN+EXT;i++){ const j=sum-i; if(j<-EXT||j>=GN+EXT||zone(i,j)!==z) continue;
         const [x,y]=P(i,j), ring=Math.max(Math.abs(i-MID),Math.abs(j-MID)), inG=i>=0&&j>=0&&i<GN&&j<GN, Tl=inG?TILES[i*GN+j]:null, id=Tl?s.map['t'+Tl.idx]:null;
@@ -1265,6 +1319,7 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
         else if(WSP && Math.abs(i-WSP.i)+Math.abs(j-WSP.j)<=1 && ring>R){ }
         else if(ring>R && !(j>MID && Math.abs(i-MID)<=2)){ const r=h2(i,j); if(r<.78){ const nm=r<.22?'wt_trees_a':r<.42?'wt_trees_b':r<.62?'wt_tree':'wt_trees_a'; stand(c,nm,x+(h2(j,i)-.5)*16,y+(h2(i+3,j)-.5)*8,nm==='wt_tree'?1.05:1.25); }
           else if(r>.95) stand(c,'wt_rock',x,y,.9); }
+        else if(Tl && ring<=R && s.traps && s.traps['t'+Tl.idx]){ if(s===S || opt.showTraps) drawTrap(c,x,y,trapType(s).id,t,!!s.raid,Tl.idx); }
         else if(Tl && ring<=R && s.deco && s.deco['t'+Tl.idx]){ const d=DECOBY[s.deco['t'+Tl.idx]]; if(d) stand(c,d.spr,x,y,d.id==='fountain'?.9:1.05); lit.push([x,y-14]); }
         else if(Tl && ring<=R && !(i===MID&&j>MID)){ const r=Tl.tr; if(r<.3){ const dk=DECO[e][Math.floor(r/.3*4)%4]; stand(c,dk,x,y,dk==='fountain'||dk==='ruinsCorner'?.8:1); } } }
       const pr=rows[z][sum]; if(pr) for(const fn of pr) fn(); } };
@@ -1438,6 +1493,11 @@ function defHtml(){
   const tc=towerCap(S);
   h+=`<div class="row"><h3>Wachttorens<i class="num">${S.towers} van ${tc}</i></h3><p>Elke toren geeft ${u(TOWER_DEF)} verdediging en schiet mee bij een overval.</p>`
     +(!tc?'<p class="hint">Bouw eerst een muur.</p>':S.towers>=tc?'<p class="hint">Alle plekken zijn bezet. Een hogere muur geeft 2 plekken extra.</p>':actLine('Bouw toren','tower','',towerCost(S)))+'</div>';
+  { const ty=trapType(S), n=trapCount(S), cap=trapCap(S);
+    h+=`<div class="row"><h3>${ty.name}<i class="num">${n} van ${cap} vallen</i></h3><p>${ty.d} Elke val geeft ${u(TRAP_DEF)} verdediging. Aanvallers zien je vallen niet als ze je dorp bekijken. Verplaats ze zelf via Verplaats gebouwen.</p>`
+      +(!cap?'<p class="hint">Bouw eerst een muur.</p>':n>=cap?'<p class="hint">Alle vallen zijn geplaatst. Elk tweede tijdperk geeft een extra val.</p>':!trapFree(S).length?'<p class="hint">Er is geen vrije plek meer in je dorp.</p>':actLine('Plaats val','trap','',trapCost(S)))
+      +`<div class="act"><button class="buy" data-act="move" data-arg="">${MOVE?'Klaar met verplaatsen':'Verplaats gebouwen en vallen'}</button></div></div>`; }
+  h+=layoutHtml();
   const g=nextGate(S), gn=GATE[S.gate+1];
   h+=`<div class="row"><h3>Poort<i>${S.gate?GATE[S.gate].name+' · niveau '+S.gate:'nog niet gebouwd'}</i></h3><p>Elk poortniveau geeft ${u(15)} verdediging.</p>`
     +(g?actLine('Bouw','gate','',scaled(g.cost,disc(S)),g.name+': '):gn?`<p class="hint">${gn.era>S.era?gn.name+' komt vrij in '+de(ERAS[gn.era])+'.':'Bouw eerst een hogere muur.'}</p>`:'<p class="hint">Hoogste poort bereikt.</p>')+'</div>';
@@ -1602,6 +1662,8 @@ function act(a,arg){ const now=Date.now(); let ok=true;
     case 'guard': ok=recruit(S); break;
     case 'train': ok=train(S,UNITBY[arg]); break;
     case 'deco': ok=placeDeco(S,DECOBY[arg]); if(ok) toast(DECOBY[arg].name+' geplaatst: +2% productie.'); break;
+    case 'trap': ok=buyTrap(S); if(ok) toast('Val geplaatst. Je ziet hem alleen zelf.'); break;
+    case 'lay': layoutAct(arg); return;
     case 'move': MOVE=!MOVE; MOVESEL=null; if(MOVE){ open=false; toast('Verplaatsen: tik op een gebouw en dan op de nieuwe plek. Tik weer op Klaar als je klaar bent.',6000); } $('moveBtn').hidden=!MOVE; render(); return;
     case 'pack': if(typeof buyPack==='function') buyPack(+arg); return;
     case 'share': if(typeof shareGame==='function') shareGame(); return;
@@ -1617,13 +1679,14 @@ function act(a,arg){ const now=Date.now(); let ok=true;
     case 'photo': villagePhoto(); return;
     case 'heir': pickHeir(arg); return;
     case 'ruin': if(typeof ruinAct==='function') ruinAct(arg); return;
-    case 'asub': ASUB=arg; asubShow(); return;
+    case 'asub': ASUB=arg; asubShow(); if(arg==='comp' && typeof leagueLoad==='function') leagueLoad(); if(arg==='alli' && typeof castleLoad==='function') castleLoad(); return;
     case 'rkOpen': RK_OPEN = RK_OPEN===arg ? null : arg; renderRanks(); return;
     case 'rkAll': RK_ALL=!RK_ALL; renderRanks(); return;
     case 'tut': tutStart(); return;
     case 'tutNext': tutGo(); return;
     case 'tutSkip': tutStop(true); return;
     case 'binfoClose': binfoClose(); return;
+    case 'x4': if(typeof x4act==='function') x4act(arg); return;
     case 'x3': if(typeof x3act==='function') x3act(arg); return;
     case 'foundOk': $('found').hidden=true; return;
     case 'siegeJoin': rpc('siege_join',{p_token:token(),p_siege:+arg}).then(() => { toast('Je leger sluit zich aan bij de belegering.'); loadSiege(); }).catch(e => toast(e.message,5000)); return;
@@ -1751,7 +1814,7 @@ function start(){
   $('map').addEventListener('click', e => { if(typeof WORLD_ON!=='undefined' && WORLD_ON){ if(wDrag&&wDrag.moved) return; const q=rectL($('map')); worldTap(cX(e)-q.left,cY(e)-q.top); return; } if(LPDONE){ LPDONE=false; return; } if(VIEW_S || (VDRAG && VDRAG.moved)) return; const q=rectL($('map')), sx=cX(e)-q.left, sy=cY(e)-q.top, wx=(sx-MAPT.ox)/MAPT.z, wy=(sy-MAPT.oy)/MAPT.z;
     if(MOVE){ const [ti,tj]=hitTile(wx,wy+TH*.25); const T=ti>=0&&tj>=0&&ti<GN&&tj<GN ? TILES[ti*GN+tj] : null, key=T?'t'+T.idx:null;
       if(!key || !SLOTKEY[key] || T.ring>RAD[S.era]){ toast('Kies een plek binnen je dorp.'); return; }
-      if(!MOVESEL){ if(!S.map[key] && !S.deco[key]){ toast('Tik eerst op een gebouw of versiering.'); return; } MOVESEL=key; toast('Tik nu op de nieuwe plek.'); return; }
+      if(!MOVESEL){ if(!S.map[key] && !S.deco[key] && !(S.traps||{})[key]){ toast('Tik eerst op een gebouw, versiering of val.'); return; } MOVESEL=key; toast('Tik nu op de nieuwe plek.'); return; }
       if(swapTiles(S,MOVESEL,key)){ dirty=true; toast('Verplaatst.'); } MOVESEL=null; return; }
     const near=WPOS.find(p => Math.hypot(p.x-sx,p.y+10-sy)<16); if(near){ villagerSays(near.w,near.x,near.y); return; }
     if(Math.abs(wx-CPT[0])<TW*.52 && wy>centerTop(S)-8 && wy<CPT[1]+TH*.5){ centerTap(); return; }
@@ -1833,6 +1896,19 @@ async function goLandscape(){ try{ if(!(window.matchMedia && matchMedia('(displa
 (function(){ const b=$('rotGo'); if(b) b.addEventListener('click', goLandscape);
   // the installed app: try once on the first tap
   if(window.matchMedia && matchMedia('(display-mode: standalone)').matches){ const once=() => { document.removeEventListener('pointerdown',once,true); goLandscape(); }; document.addEventListener('pointerdown',once,true); } })();
+
+// ---- saved layouts: three slots, and a code to share with friends (like base layouts in Clash of Clans)
+function layoutHtml(){ const L=S.lays||[], slot=k => L[k] ? `Opgeslagen ${new Date(L[k].at).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}` : 'leeg';
+  let h=`<h3 class="sub">Dorpsindeling</h3><div class="row"><h3>Indelingen<i>3 plekken</i></h3><p>Sla je indeling op en wissel snel tussen een indeling voor groei en een voor verdediging. Gebouwen die je nog niet hebt, komen op een vrije plek.</p>`;
+  for(let k=0;k<3;k++) h+=`<p class="laysl"><b>Indeling ${k+1}</b> <span class="sub">${slot(k)}</span> <button class="link" data-act="lay" data-arg="save|${k}">Opslaan</button>${L[k]?` <button class="link" data-act="lay" data-arg="load|${k}">Gebruik</button>`:''}</p>`;
+  h+=`<div class="act"><button class="buy" data-act="lay" data-arg="copy|">Kopieer deelcode</button></div>
+    <p class="hint">Kreeg je een code van een vriend? Plak hem hier:</p><div class="act"><input id="layCode" class="field" placeholder="VV1-…" autocomplete="off"><button class="buy" data-act="lay" data-arg="paste|">Gebruik code</button></div></div>`;
+  return h; }
+function layoutAct(arg){ const [w,k]=arg.split('|');
+  if(w==='save'){ S.lays=S.lays||[]; S.lays[+k]=Object.assign(layoutGet(S),{at:Date.now()}); dirty=true; toast('Indeling '+(+k+1)+' opgeslagen.'); render(); return; }
+  if(w==='load'){ const L=(S.lays||[])[+k]; if(!L) return; layoutApply(S,L); dirty=true; toast('Indeling '+(+k+1)+' staat klaar.'); render(); return; }
+  if(w==='copy'){ const code=layoutCode(S); try{ navigator.clipboard.writeText(code).then(() => toast('Deelcode gekopieerd. Stuur hem naar een vriend.'), () => toast(code,8000)); }catch(e){ toast(code,8000); } return; }
+  if(w==='paste'){ const el=$('layCode'), L=el&&layoutParse(el.value); if(!L){ toast('Deze code klopt niet. Hij begint met VV1-.'); return; } layoutApply(S,L); dirty=true; el.value=''; toast('Indeling van je vriend overgenomen.'); render(); } }
 
 // ---- extras: daily missions with a streak, events with choices, famous visitors, world wonders panel, village chronicle
 const DAYMS=86400000;
@@ -1977,8 +2053,8 @@ async function villagePhoto(){ const W=1080, H=1350, cv=document.createElement('
   if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],text:'Kijk mijn dorp in Van Vuursteen tot Vorst! Speel mee: '+link}); spXp(10); return; }catch(e){ if(e && e.name==='AbortError') return; } }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mijn-dorp.png'; document.body.append(a); a.click(); a.remove(); toast('Foto opgeslagen. Deel hem met je vrienden!'); }
 
-// ---- holidays: Sinterklaas (until 5 December) and Christmas (18 to 31 December)
-function holiday(now){ const d=new Date(now), m=d.getMonth()+1, day=d.getDate(); if((m===11 && day>=14) || (m===12 && day<=5)) return 'sint'; if(m===12 && day>=18) return 'kerst'; return null; }
+// ---- holidays: Christmas (18 to 31 December)
+function holiday(now){ const d=new Date(now), m=d.getMonth()+1, day=d.getDate(); if(m===12 && day>=18) return 'kerst'; return null; }
 EVENTS.push({id:'sint', era:0, when:'sint', t:'Sinterklaas komt langs!', d:'De Sint en zijn pieten strooien pepernoten door het dorp.', a:'Zet je schoen', b:'Zing een liedje',
   go:(s,n) => { s.gems+=3; return 'In je schoen: 3 edelstenen!'; }, no:(s,n) => { addFx(s,n,'all',1.3,20); return 'De pieten helpen mee: 20 minuten +30% productie.'; }});
 EVENTS.push({id:'kerst', era:0, when:'kerst', t:'Kerstmarkt', d:'Het dorp viert kerst met lichtjes en warme chocolademelk.', a:'Pakjes uitdelen', b:'Kerstdiner',
@@ -2315,8 +2391,8 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
 window.addEventListener('resize',() => tutPlace());
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-01k';
-const NEWS=['Alle poppetjes zijn nu even groot en in verhouding met de gebouwen, en staan weer met beide voeten op de grond.','Bewoners lopen over de paadjes tussen de gebouwen, niet meer dwars erdoorheen.','Nieuwe poorten: een slagboom in de Moderne tijd en een energiepoort in de Ruimtetijd.','Opgelost: dorpen van andere spelers waren leeg als je ze bekeek.'];
+const GAME_VERSION='2026-12-02a';
+const NEWS=['Competitie: verdien trofeeën met aanvallen en verdedigen en klim van Brons naar Legende. Elke week een bonus in edelstenen (Spelers, Competitie).','Clankasteel: alliantiegenoten sturen troepen die je dorp mee verdedigen. Vraag erom of help anderen bij Alliantie.','Vallen: kuilen, kruitvaten, landmijnen en laservloeren. Alleen jij ziet ze (Verdedig).','Dorpsindeling: sla 3 indelingen op en deel je indeling met een code.','Aanvallen door de tijd: een lager tijdperk aanvallen is oneervol (minder buit), een hoger tijdperk geeft extra buit en trofeeën.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2485,7 +2561,10 @@ async function loadRaidLog(){ const box=$('raidLog'); if(!box || STATUS!=='appro
   for(const x of L){ const mine = x.dir==='uit' ? x.won : !x.won, row=mk('div','row'), lt=x.loot||{};
     const h=mk('h3','', x.dir==='uit' ? 'Jij viel '+x.other+' aan' : x.other+' viel jou aan'); h.append(mk('i','',ago(+x.at)));
     const pl=mk('p'); pl.append(mk('span','pill '+(mine?'on':'bad'), mine?'Gewonnen':'Verloren'));
-    row.append(h, mk('p','',`Aanval ${x.atk} tegen verdediging ${x.def}`+(x.won&&lt.gold!==undefined?` · buit ${fmt(+lt.gold||0)} goud, ${fmt(+lt.food||0)} voedsel`:'')), pl); box.append(row); } }
+    row.append(h, mk('p','',`Aanval ${x.atk} tegen verdediging ${x.def}`+(x.won&&lt.gold!==undefined?` · buit ${fmt(+lt.gold||0)} goud, ${fmt(+lt.food||0)} voedsel`:'')), pl);
+    const rw=x.rw||{}; if(rw.honor){ const tr=x.dir==='uit'?+rw.tr||0:+rw.trd||0; pl.append(mk('span','pill', (tr>=0?'+':'')+tr+' trofeeën')); if(rw.honor!=='gelijk') pl.append(mk('span','pill '+(rw.honor==='david'?'on':'bad'), rw.honor==='david'?'David tegen Goliath':'Oneervol')); }
+    if(x.dir==='in' && +rw.castle) pl.append(mk('span','pill on','clankasteel +'+fmt(+rw.castle)));
+    box.append(row); } }
 function renderPush(){ const t=$('pushTopic'); if(!t) return; t.textContent=MYTOPIC||'…'; $('pushLink').href='https://ntfy.sh/'+(MYTOPIC||''); }
 
 // --- what's new: shown once per version to players who already played; a bar when a newer version is live
@@ -2531,6 +2610,7 @@ function worldHtml(){ const now=Date.now(); if(!WORLD) return '<p class="hint">D
     const secs=travelSecs(d,'player',rev), why = S.era<2 ? 'Aanvallen kan vanaf de IJzertijd.' : !armySize(S) ? 'Train eerst een leger bij Verdedig.' : +o.era<2 ? 'Nog beschermd tot hun IJzertijd.'
       : busy ? 'Je leger is al onderweg.' : (shield && !rev) ? 'Net geplunderd, beschermd tot '+new Date(+o.shield).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+'.' : '';
     h+=`<p>Reistijd ${fmtLeft(secs*1000)} · jouw aanval ${myAtk}${rev?' + 25% wraakbonus':''} tegen hun verdediging ${+o.def||0}. Kans: ${chance(myAtk*(rev?1.25:1),+o.def||0)}.</p>`;
+    { const hi=honorInfo(+o.era); h+=`<p class="honor ${hi.c}"><b>${hi.n}</b> ${hi.t}</p>`; }
     h+=`<div class="act">${rev?`<button class="buy" data-act="march" data-arg="player|${o.id}|1" ${why&&!(!busy&&armySize(S))?'disabled':''}>Neem wraak</button>`:''}<button class="buy" data-act="march" data-arg="player|${o.id}|0" ${why?'disabled':''}>Val aan</button><button class="buy" data-act="view" data-arg="${o.id}">Bekijk dorp</button>${typeof giftBtn==='function'?giftBtn(o):''}${typeof routeBtn==='function'?routeBtn(o):''}${typeof siegeBtn==='function'?siegeBtn(o):''}</div>${why?`<p class="hint">${why}</p>`:''}</div>`;
     return h; }
   if(o.kind==='camp'){ const b=battle(myA,campArmy(o.lv)), why = S.era<2 ? 'Aanvallen kan vanaf de IJzertijd.' : !armySize(S) ? 'Train eerst een leger bij Verdedig.' : busy ? 'Je leger is al onderweg.' : +o.busy>now ? 'Er is hier net gevochten. Kom over '+fmtLeft(+o.busy-now)+' terug.' : '';
@@ -2540,6 +2620,13 @@ function worldHtml(){ const now=Date.now(); if(!WORLD) return '<p class="hint">D
   const why2 = scouting ? 'Je verkenner is al op pad.' : +o.busy>now ? 'Een andere verkenner is hier al. Kom over '+fmtLeft(+o.busy-now)+' terug.' : '';
   return h+`<div class="row"><h3>Ruïne</h3><p>Oude resten van een verdwenen dorp. Stuur een verkenner: hij vindt misschien een schat, edelstenen, vrijwilligers of een strijdboek voor je held.</p>
     <p>Reistijd heen en terug ${fmtLeft(travelSecs(d,'scout')*1000)}.</p><div class="act"><button class="buy" data-act="march" data-arg="scout|${o.id}|0" ${why2?'disabled':''}>Stuur verkenner</button></div>${why2?`<p class="hint">${why2}</p>`:''}</div>`; }
+// attacking across eras: a lower era gives less loot and trophies, a higher era more
+function honorInfo(te){ const d=te-S.era, x=v=>'×'+(Math.round(v*100)/100).toLocaleString('nl-NL');
+  if(d<0){ const m=Math.max(.25,1+.35*d); return {m,c:'bad',n:'Oneervol.',t:`Dit dorp zit ${-d} tijdperk${d<-1?'en':''} lager dan jij. Buit ${x(m)} en weinig trofeeën.`}; }
+  if(d>0){ const m=Math.min(2.2,1+.4*d); return {m,c:'good',n:'David tegen Goliath!',t:`Dit dorp zit ${d} tijdperk${d>1?'en':''} hoger. Win je, dan krijg je buit ${x(m)} en extra trofeeën.`}; }
+  return {m:1,c:'',n:'Eerlijk gevecht.',t:'Jullie zitten in hetzelfde tijdperk.'}; }
+function honorMsg(rw){ if(!rw||!rw.honor) return ''; const tr=+rw.tr||0;
+  return (rw.honor==='david'?' David tegen Goliath!':rw.honor==='oneervol'?' Een oneervol gevecht.':'')+` ${tr>=0?'+':''}${tr} trofeeën.`; }
 function chance(a,d){ return a>d*1.2?'groot':a>d*.9?'gelijk':'klein'; }
 function esc(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function marchList(){ if(!WORLD || !WORLD.marches.length) return ''; let h='<h3 class="sub">Onderweg</h3>';
@@ -2561,7 +2648,7 @@ async function loadResults(){ let L=[]; try{ L=await rpc('my_results',{p_token:t
     let msg='';
     if(r.kind==='player'){ const lg=Math.floor((+(r.loot&&r.loot.gold)||0)*lootMul), lf=Math.floor((+(r.loot&&r.loot.food)||0)*lootMul);
       if(r.won){ S.res.gold+=lg; S.res.food+=lf; S.vw=(S.vw||0)+1; if(typeof tcount==='function') tcount('wins',1); } heroXp(S, r.won?50:15);
-      msg = r.won ? `Je hebt ${esc(r.name)} verslagen! Buit: ${fmt(lg)} goud en ${fmt(lf)} voedsel.${lostTxt}` : `De aanval op ${esc(r.name)} is mislukt (${r.atk} tegen ${r.def}).${lostTxt}`; }
+      msg = r.won ? `Je hebt ${esc(r.name)} verslagen! Buit: ${fmt(lg)} goud en ${fmt(lf)} voedsel.${lostTxt}` : `De aanval op ${esc(r.name)} is mislukt (${r.atk} tegen ${r.def}).${lostTxt}`; msg+=honorMsg(rw); if(typeof leagueLoad==='function') leagueLoad(); }
     else if(r.kind==='camp'){ const sec=60+30*(+r.lv||1); let lg=0, lf=0;
       if(r.won){ lg=Math.max(+rw.gold||0, Math.round(g.gold*sec)); lf=Math.max(+rw.food||0, Math.round(g.food*sec)); S.res.gold+=lg; S.res.food+=lf; S.gems+=(+rw.gems||0); if(typeof tcount==='function') tcount('wins',1); }
       heroXp(S,+rw.xp||0);
@@ -2824,6 +2911,53 @@ async function setRoute(arg){ const [id,on]=arg.split('|'); try{ await rpc('rout
 
 setInterval(() => { if(STATUS!=='approved') return; const now=Date.now(), onA=open&&tab==='a';
   if(now-clanT > (onA?15000:120000)) loadClan(); if(now-bossT > (onA?20000:300000)) loadBoss(); if(now-routesT>300000) loadRoutes(); if(onA && BOSS) renderBoss(); }, 5000);
+
+// ---- competition leagues (Bronze to Legend) and the clan castle (online build)
+const LEAGUES=[['Brons',0,'#b0743f'],['Zilver',200,'#9aa6b1'],['Goud',500,'#d9a92c'],['Kristal',900,'#a56ad8'],['Meester',1400,'#55606b'],['Kampioen',2000,'#c9433a'],['Titaan',2700,'#3d9dbb'],['Legende',3500,'#e0b84a']],
+  LEAGUE_GEMS=[2,4,6,10,15,22,32,50];
+let LEAGUE=null, leagueT=0, CASTLE=null, castleT=0;
+function leagueBadge(l){ const L=LEAGUES[l]||LEAGUES[0]; return `<span class="lgb" style="--lg:${L[2]}">${L[0]}</span>`; }
+async function leagueLoad(){ if(STATUS!=='approved') return; leagueT=Date.now(); try{ LEAGUE=await rpc('league_info',{p_token:token()}); }catch(e){ return; } renderLeague(); }
+function renderLeague(){ const box=$('leagueBox'); if(!box || !LEAGUE) return; const L=LEAGUE, l=+L.league, cur=LEAGUES[l], nx=LEAGUES[l+1], tr=+L.trophies;
+  const pct=nx ? Math.max(0,Math.min(100,(tr-cur[1])/(nx[1]-cur[1])*100)) : 100;
+  let h=`<div class="row lgtop"><h3>${leagueBadge(l)}<i class="num">${tr} trofeeën · plek ${L.rank} in ${cur[0]}</i></h3>
+    <div class="lgbar"><b style="width:${pct.toFixed(1)}%;background:${cur[2]}"></b></div>
+    <p class="hint">${nx?`Nog ${nx[1]-tr} trofeeën tot ${nx[0]}.`:'Je zit in de hoogste klasse.'} Onder ${cur[1]} trofeeën zak je terug.</p>
+    <div class="act">${L.claimed?`<button class="buy" disabled>Weekbonus opgehaald</button>`:`<button class="buy" data-act="x4" data-arg="lclaim">Haal weekbonus: ${LEAGUE_GEMS[l]} edelstenen</button>`}</div>
+    <p class="hint">Elke week (vanaf maandag) haal je een bonus op die hoort bij je klasse. Hoe hoger je klasse, hoe meer edelstenen.</p></div>`;
+  h+=`<div class="row"><h3>Zo verdien je trofeeën</h3><p>Aanval gewonnen: +30, tegen een hoger tijdperk tot +57, tegen een lager tijdperk maar +6 tot +23. Aanval verloren: −12. Verdediging gewonnen: +10. Verdediging verloren: −20 (−12 tegen een kleiner tijdperk).</p></div>`;
+  h+=`<h3 class="sub">Klasse ${cur[0]}</h3><div class="list rk">`;
+  (L.top||[]).forEach((p,i) => { h+=`<div class="rkrow${p.name===window.ME_NAME?' me':''}"><b class="num">${i+1}</b><span>${esc(p.name)}<i>${(ERAS[+p.era]||ERAS[0]).name}</i></span><b class="num">${p.trophies}</b></div>`; });
+  h+='</div><h3 class="sub">Alle klassen</h3><div class="lgall">';
+  LEAGUES.forEach((x,i) => { h+=`<div class="${i===l?'on':''}">${leagueBadge(i)}<span class="num">${x[1]}+</span><span class="sub">${(L.counts||{})[i]||0} spelers · ${LEAGUE_GEMS[i]} 💎/week</span></div>`; });
+  box.innerHTML=h+'</div>'; }
+async function castleLoad(){ if(STATUS!=='approved') return; castleT=Date.now(); try{ CASTLE=await rpc('castle_info',{p_token:token()}); }catch(e){ return; } renderCastle(); }
+function renderCastle(){ const box=$('castleBox'); if(!box || !CASTLE) return; const C=CASTLE;
+  if(!C.clan){ box.innerHTML='<div class="row"><h3>Clankasteel</h3><p>Word lid van een alliantie. Dan kunnen je alliantiegenoten troepen naar je clankasteel sturen die je dorp mee verdedigen.</p></div>'; return; }
+  const mine=C.mine||[], cap=+C.cap;
+  let h=`<div class="row"><h3>Jouw clankasteel<i class="num">${mine.length} van ${cap} plekken</i></h3>`;
+  h+= mine.length ? '<p>'+mine.map(m => `<span class="pill on">${esc(m.name)} +${fmt(+m.power)}</span>`).join(' ')+'</p><p class="hint">Deze troepen staan bij je raadhuis en vechten mee bij de volgende aanval op je dorp. Daarna keren ze terug. Ze blijven maximaal een dag.</p>'
+    : '<p class="hint">Nog geen troepen. Vraag je alliantie om hulp.</p>';
+  h+=`<div class="act"><button class="buy" data-act="x4" data-arg="creq" ${mine.length>=cap?'disabled':''}>Vraag om troepen</button></div>
+    <p class="hint">Een hoger alliantieniveau geeft meer plekken (maximaal 6).</p></div>`;
+  const ms=C.members||[];
+  if(ms.length){ h+=`<div class="row"><h3>Help je alliantie<i class="num">nog ${+C.left} keer vandaag</i></h3><p>Je stuurt 5% van je verdediging. Dat kost jou niets en levert 5 alliantiepunten op.</p>`;
+    for(const m of ms) h+=`<p class="laysl"><b>${esc(m.name)}</b> <span class="sub">${+m.n} van ${cap}</span> <button class="link" data-act="x4" data-arg="cdon|${m.id}" ${(+m.n>=cap||!+C.left||S.era<2)?'disabled':''}>Stuur troepen</button></p>`;
+    h+='</div>'; }
+  box.innerHTML=h; }
+// donated troops stand guard near the town hall, with the name of the friend who sent them
+function castleDraw(c,t,put){ if(!CASTLE || !CASTLE.mine || !CASTLE.mine.length || VIEW_S) return;
+  CASTLE.mine.slice(0,6).forEach((m,k) => { const i=MID-1.2+k*.32, j=MID+.5+(k%2)*.12, [x,y]=P(i,j);
+    put(i,j,() => { person(c,x,y,{era:+m.era||S.era,unit:'inf',hat:'helm',walk:0,flip:k%2===1});
+      if(k%2===0){ c.save(); c.font='600 7px system-ui,sans-serif'; c.textAlign='center'; const w=c.measureText(m.name).width+6; c.fillStyle='rgba(20,20,20,.55)'; c.fillRect(x-w/2,y-34,w,10); c.fillStyle='#fff'; c.fillText(m.name,x,y-26.5); c.restore(); } }); }); }
+async function x4act(arg){ const [w,id]=arg.split('|');
+  try{
+    if(w==='lclaim'){ const r=await rpc('league_claim',{p_token:token()}); toast(`Weekbonus: ${r.gems} edelstenen. Ze staan in je inbox.`,5000); if(typeof loadInbox==='function') loadInbox(); leagueLoad(); }
+    if(w==='creq'){ await rpc('castle_request',{p_token:token()}); toast('Je vraag staat in de alliantiechat.'); if(typeof loadClan==='function') loadClan(); }
+    if(w==='cdon'){ const r=await rpc('castle_donate',{p_token:token(),p_to:id}); toast(`Troepen verstuurd: +${fmt(+r.power)} verdediging voor je alliantiegenoot.`); castleLoad(); if(typeof loadClan==='function') loadClan(); }
+  }catch(e){ toast(e.message,5000); } }
+setInterval(() => { if(STATUS!=='approved') return; const now=Date.now(), onA=open&&tab==='a';
+  if(now-leagueT > (onA&&ASUB==='comp'?20000:300000)) leagueLoad(); if(now-castleT > (onA&&ASUB==='alli'?20000:120000)) castleLoad(); }, 5000);
 
 window.claude && window.claude.hot && window.claude.hot.ready ? window.claude.hot.ready(start) : start();
 </script>
