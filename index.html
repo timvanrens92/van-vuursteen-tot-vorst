@@ -495,6 +495,45 @@ html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)
 .rkrow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}.rkrow span i{display:block;font-style:normal;font-size:12px;color:var(--muted)}.rkrow.me{background:rgba(255,200,80,.15)}
 .laysl{display:flex;align-items:center;gap:8px;margin:6px 0}.laysl .sub{flex:1;color:var(--muted);font-size:13px}.laysl .link{white-space:nowrap}
 .field{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit}
+/* live battle */
+html.inbattle #tabs,html.inbattle #prChip,html.inbattle #hud,html.inbattle #notice,html.inbattle .hudtop,html.inbattle .lcol,html.inbattle .rcol,html.inbattle .bbar,html.inbattle #viewBar,html.inbattle .tabs,html.inbattle #news,html.inbattle .vzoom,html.inbattle #replayBar{display:none !important}
+.btui{position:absolute;inset:0;pointer-events:none;z-index:30;font-family:inherit}
+.btui button{pointer-events:auto}
+.bttop{position:absolute;left:10px;right:10px;top:8px;display:flex;align-items:flex-start;gap:10px}
+.btname{display:flex;flex-direction:column;gap:2px;background:rgba(20,16,12,.62);color:#fff;padding:6px 12px;border-radius:12px;font-size:12px}
+.btname b{font-size:16px}.btloot{font-weight:700;color:#ffe08a}
+.bthon{font-weight:700}.bthon.good{color:#8ff08f}.bthon.bad{color:#ff9a8a}
+.bttime{margin:0 auto;background:rgba(20,16,12,.62);color:#fff;padding:6px 14px;border-radius:12px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;max-width:46%;text-align:center}
+.bttime:empty{display:none}
+.btend{background:#c9433a;color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #8d2a23}
+.btdmg{position:absolute;right:10px;bottom:96px;background:rgba(20,16,12,.62);color:#fff;border-radius:12px;padding:6px 12px;text-align:center;font-size:12px}
+.btdmg div{display:flex;align-items:center;gap:3px;font-size:22px}.btdmg i{font-style:normal;color:rgba(255,255,255,.25)}.btdmg i.on{color:#ffd23a;text-shadow:0 0 6px rgba(255,200,40,.7)}
+.btdmg b{font-size:22px;margin-left:8px;font-variant-numeric:tabular-nums}
+.btbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(30,22,14,.75) 35%)}
+.btcard{width:72px;height:78px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:linear-gradient(#5aa7e8,#2f6fb0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btcard.on{border-color:#ffd23a;transform:translateY(-6px);box-shadow:0 0 0 3px rgba(255,210,58,.5),0 5px 0 rgba(0,0,0,.35)}
+.btcard:disabled{filter:grayscale(1);opacity:.55}
+.btcard .ic{font-size:24px;line-height:1}.btcard b{font-size:13px}.btcard small{font-size:9.5px;line-height:1.05;text-align:center;max-width:66px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bthint{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:rgba(20,16,12,.7);color:#fff;padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;max-width:80%}
+.bthint:empty{display:none}
+.btend2{position:absolute;inset:0;z-index:40;background:radial-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7));display:flex;align-items:center;justify-content:center}
+.btbox{text-align:center;color:#fff;max-width:92%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.btstars{display:flex;gap:6px;align-items:flex-end}.btstars i{font-style:normal;font-size:58px;color:rgba(255,255,255,.25);line-height:1}
+.btstars i:nth-child(2){font-size:76px}.btstars i.on{color:#f2f2f2;text-shadow:0 0 14px rgba(255,255,255,.7);animation:btpop .5s var(--d) both}
+@keyframes btpop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.btribbon{background:linear-gradient(#ffd54a,#e0a420);color:#5a3a00;font-weight:900;font-size:26px;padding:6px 38px;border-radius:8px;box-shadow:0 4px 0 #a06f00;letter-spacing:.02em;margin-top:-6px}
+.btribbon.lose{background:linear-gradient(#c9c9c9,#8d8d8d);color:#333;box-shadow:0 4px 0 #555}
+.btpct{font-size:16px;margin:8px 0 0}.btpct b{color:#9ff59f;font-size:20px}
+.btgot{font-size:16px}.btgot b{color:#ffe08a;font-size:20px}.bttr{font-weight:700;color:#ffd23a}
+.btused{font-size:13px;opacity:.9}.btused span{display:inline-block;background:rgba(255,255,255,.12);border-radius:8px;padding:2px 6px;margin:0 2px}
+.btgo{margin-top:8px;font-size:18px;padding:12px 34px;background:#5bbf3a;color:#fff;border:0;border-radius:14px;box-shadow:0 4px 0 #3a8a20;font-weight:900}
+.crn{display:inline-block;margin-left:5px;padding:0 6px;border-radius:999px;background:linear-gradient(#ffe27a,#e0a92a);color:#5a3a00;font-size:11px;font-weight:800;vertical-align:1px}
+.prchip{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:14px;padding:6px 12px;background:linear-gradient(#ffe27a,#d99a1e);color:#4a2e00;font-weight:800;font-size:14px;box-shadow:0 3px 0 #9a6a10;line-height:1.1}
+.prchip small{font-size:11px;font-weight:700}
+.prchip.max{animation:prglow 1.8s ease-in-out infinite}
+@keyframes prglow{0%,100%{box-shadow:0 3px 0 #9a6a10,0 0 0 0 rgba(255,210,70,.0)}50%{box-shadow:0 3px 0 #9a6a10,0 0 0 7px rgba(255,210,70,.45)}}
+.prrow{border:2px solid #e0a92a}
+html.inbattle #field,html.land.inbattle #field,html.rot.inbattle #field{right:0 !important}
 
 </style>
 </head>
@@ -524,7 +563,7 @@ html.rot.sheetopen.sheettall #hud{right:calc(64px + min(520px, var(--appW,100vw)
     <div class="replaybar" id="replayBar" hidden></div>
     <button class="advbtn" id="advBtn" data-act="adv" data-arg="" hidden></button>
     <div class="lcol"><div class="chips" id="chips" role="group" aria-label="Kies wat je verzamelt"></div><div class="x3chips" id="x3chips"></div></div>
-    <div class="rcol"><button class="questbtn" id="questBtn" data-act="tab" data-arg="q">Opdrachten</button><button class="photobtn" id="photoBtn" data-act="photo" data-arg="" aria-label="Maak een foto van je dorp">Foto</button><button class="bldchip" id="bldChip" data-act="bpanel" data-arg="" aria-label="Bouwers"></button><div class="vzoom" id="vZoom"><button id="vZoomIn" data-act="vzoom" data-arg="1.3" aria-label="Inzoomen">+</button><button id="vZoomOut" data-act="vzoom" data-arg="0.77" aria-label="Uitzoomen">−</button><button id="tutBtn" class="tutq" data-act="tut" data-arg="" aria-label="Uitleg van het spel">?</button></div></div>
+    <div class="rcol"><button class="prchip" id="prChip" data-act="prGo" data-arg="" hidden></button><button class="questbtn" id="questBtn" data-act="tab" data-arg="q">Opdrachten</button><button class="photobtn" id="photoBtn" data-act="photo" data-arg="" aria-label="Maak een foto van je dorp">Foto</button><button class="bldchip" id="bldChip" data-act="bpanel" data-arg="" aria-label="Bouwers"></button><div class="vzoom" id="vZoom"><button id="vZoomIn" data-act="vzoom" data-arg="1.3" aria-label="Inzoomen">+</button><button id="vZoomOut" data-act="vzoom" data-arg="0.77" aria-label="Uitzoomen">−</button><button id="tutBtn" class="tutq" data-act="tut" data-arg="" aria-label="Uitleg van het spel">?</button></div></div>
     <div class="bbar"><button class="worldbtn" id="worldBtn" data-act="world" data-arg="">Wereld</button><button class="tapbtn" id="tapBtn"><strong id="tapN"></strong><span id="tapL"></span></button><div class="timechip" id="timeChip"></div></div>
     <div id="toast" role="status" hidden></div>
   </main>
@@ -674,7 +713,7 @@ const GEMUP = [
   {id:'gb',  name:'Bouwmeester',   desc:'Bouwen en upgraden wordt blijvend 8% goedkoper per niveau.', base:20, max:5},
   {id:'gk',  name:'Rentmeester',   desc:'Het onderhoud van je stad wordt blijvend 10% lager per niveau.', base:20, max:5},
   {id:'gs',  name:'Molenaar',      desc:'Blijvend +50% bijproducten (van appels tot stroom) per niveau.', base:20, max:4},
-  {id:'ob',  name:'Opzichter',     desc:'Een bouwmeester die zelf bouwt en upgradet zodra het kan, ook als je weg bent. Hij houdt altijd een kwart van je voorraad achter. Elk niveau werkt hij vaker.', base:40, max:3},
+  {id:'ob',  name:'Opzichter',     desc:'Een bouwmeester die zelf bouwt en upgradet zodra het kan, maar alleen terwijl je spel open staat. Hij houdt altijd een kwart van je voorraad achter. Elk niveau werkt hij vaker.', base:400, max:3},
 ];
 const GEMUSE = [
   {id:'warp',  name:'Tijdsprong',     desc:'Krijg direct 1 uur productie.', cost:10},
@@ -1305,10 +1344,12 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
   if(s.hero){ let hi2=MID+.05, hj=s.wall?hi+.35:MID+1.2, o={unit:'inf',walk:0}; if(raid){ const p=Math.max(0,Math.min(1,(el-2)/4)); hj+=(lineJ+.1-hj)*p; if(p>0&&p<1) o.walk=el*12; }
     const [x,y]=P(hi2,hj), look=guardLook(s,Object.assign(o,{sc:1.8,cape:'#b3261e',crown:true,tool:weapon(s.era,false)})); look.shield=null; put(hi2,hj,()=>person(c,x,y,look)); }
   if(s===S && typeof castleDraw==='function') castleDraw(c,t,put);
+  if(opt.battle) opt.battle(c,t,put);
   const marks=[], tops={}, lit=[], ccount={}, jobMarks=[]; let ctop=CPT[1]-40;
   const pass=z=>{ for(let sum=-2*EXT;sum<=2*(GN+EXT-1);sum++){ for(let i=-EXT;i<GN+EXT;i++){ const j=sum-i; if(j<-EXT||j>=GN+EXT||zone(i,j)!==z) continue;
         const [x,y]=P(i,j), ring=Math.max(Math.abs(i-MID),Math.abs(j-MID)), inG=i>=0&&j>=0&&i<GN&&j<GN, Tl=inG?TILES[i*GN+j]:null, id=Tl?s.map['t'+Tl.idx]:null;
-        if(ring===0){ const L=CENTER[Math.min(e,CENTER.length-1)]; if(e<2) stand(c,'fire',x-24,y+8,1.1+Math.sin(t*9)*.06); ctop=stand(c,L[0],x,y,L[1]);
+        if(ring===0 && opt.noCenter){ /* destroyed town hall: rubble is drawn by the battle */ }
+        else if(ring===0){ const L=CENTER[Math.min(e,CENTER.length-1)]; if(e<2) stand(c,'fire',x-24,y+8,1.1+Math.sin(t*9)*.06); ctop=stand(c,L[0],x,y,L[1]);
           if(e===9) stand(c,'rocket',x+30,y+8,.9); if(e>=1) smoke(c,x-8,ctop+10,t,3);
           c.strokeStyle='#4a3520'; c.lineWidth=1.6; c.beginPath(); c.moveTo(x+14,ctop+16); c.lineTo(x+14,ctop-4); c.stroke(); const fl=Math.sin(t*3)*1.5; poly(c,'#2b2118',[x+13,ctop-5, x+28,ctop-1+fl, x+13,ctop+5]); poly(c,(FLAGS[s.flag]||FLAGS[0]).col,[x+14,ctop-3.6, x+25.5,ctop-.8+fl, x+14,ctop+3.4]); }
         else if(id && ring<=R){ const L=s.lv[id]||1; ccount[id]=(ccount[id]||0)+1; const jb=jobOf(s,id), nw=jb&&jb.k==='b'&&ccount[id]>(s.b[id]||0), ug=jb&&jb.k==='u'&&ccount[id]===1;
@@ -1324,13 +1365,15 @@ function drawScene(c,s,t,opt){ opt=opt||{}; if(!IMG) return; WSP=wonderSpot(s);
         else if(Tl && ring<=R && !(i===MID&&j>MID)){ const r=Tl.tr; if(r<.3){ const dk=DECO[e][Math.floor(r/.3*4)%4]; stand(c,dk,x,y,dk==='fountain'||dk==='ruinsCorner'?.8:1); } } }
       const pr=rows[z][sum]; if(pr) for(const fn of pr) fn(); } };
   const spots=towerSpots(lo,hi), tname = e>=9?'turret_large':e>=8?'turret_medium':'tower', tk=e>=8?.8:.72, srcs=[];
-  const towers=zz=>{ for(let k=0;k<Math.min(s.towers,spots.length);k++){ const sp=spots[k]; if(sp[2]!==zz) continue; const [x,y]=P(sp[0],sp[1]), tp=stand(c,tname,x,y,tk); srcs.push([x,tp+6]); } };
+  const towers=zz=>{ for(let k=0;k<Math.min(s.towers,spots.length);k++){ const sp=spots[k]; if(sp[2]!==zz || (opt.deadT&&opt.deadT[k])) continue; const [x,y]=P(sp[0],sp[1]), tp=stand(c,tname,x,y,tk); srcs.push([x,tp+6]); } };
   pass(0);
-  if(s.wall){ wallLine(c,lo,lo,hi,lo,s.wall,e); wallLine(c,lo,lo,lo,hi,s.wall,e); } towers(0);
+  if(s.wall){ if((!opt.wallDown||!opt.wallDown.jl)) wallLine(c,lo,lo,hi,lo,s.wall,e); if((!opt.wallDown||!opt.wallDown.il)) wallLine(c,lo,lo,lo,hi,s.wall,e); } towers(0);
   pass(1);
   towers(1);
   const g0=MID-.42, g1=MID+.42, [gx,gy]=P(MID,hi);
-  if(s.wall){ wallLine(c,hi,lo,hi,hi,s.wall,e); wallLine(c,lo,hi,g0,hi,s.wall,e); wallLine(c,g1,hi,hi,hi,s.wall,e);
+  if(s.wall && (!opt.wallDown||!opt.wallDown.jh)){ if((!opt.wallDown||!opt.wallDown.ih)) wallLine(c,hi,lo,hi,hi,s.wall,e); wallLine(c,lo,hi,g0,hi,s.wall,e); wallLine(c,g1,hi,hi,hi,s.wall,e); }
+  if(s.wall && !(!opt.wallDown||!opt.wallDown.jh) && (!opt.wallDown||!opt.wallDown.ih)) wallLine(c,hi,lo,hi,hi,s.wall,e);
+  if(s.wall && (!opt.wallDown||!opt.wallDown.jh)){
     if(s.gate && e>=8){ const [x0,y0]=P(g0,hi), [x1,y1]=P(g1,hi), gh=WALLH[s.wall]+6+s.gate*2;
       const post=(x,y)=>{ c.fillStyle=e>=9?'#55626b':'#8a949a'; c.fillRect(x-3,y-gh,6,gh); c.fillStyle=e>=9?'#35c8e8':'#ffcc00'; c.fillRect(x-3,y-gh-3,6,3); };
       post(x0,y0);
@@ -1441,7 +1484,6 @@ function applyAway(now){
     if(gone > away+60) lines.push(`Je dorp werkte ${fmtLeft(away*1000)} door. Met de Nachtwacht (Winkel) werkt het langer door.`);
     const done=researchTick(S,now); if(done) lines.push('Onderzoek klaar: '+done.name+'.');
     const fin=finishJobs(S,now); if(fin.length) lines.push('Je bouwers maakten af: '+fin.map(j => BY[j.id].name.toLowerCase()+(j.k==='b'?'':' (niveau '+S.lv[j.id]+')')).join(', ')+'.');
-    if(S.ob && !S.obOff){ const f=overseer(S,now); if(f) lines.push('Je opzichter zette je bouwers weer aan het werk.'); }
     if(gone > 300) REPORT={gone, lines, t:now}; else if(got.length) toast('Terwijl je weg was: '+got.slice(0,4).join(', '), 5000); }
   S.last = now; if(S.raid){ S.raid = null; S.raidAt = now+180000; } if(S.raidAt && S.raidAt < now+120000) S.raidAt = now+180000; syncMap(S);
 }
@@ -1528,7 +1570,7 @@ function techHtml(){ const now=Date.now(); let h=`<h3 class="sub">Onderzoek</h3>
       +(st==='done' ? '<p><span class="pill on">Onderzocht</span></p>' : st==='locked' ? `<p class="hint">Komt vrij in ${de(ERAS[t.era])}.</p>` : S.rs ? `<p class="cost">${chips(techCost(t))}</p>` : actLine('Onderzoek','study',t.id,techCost(t)))+'</div>'; }
   return h; }
 function prHtml(){ const g=prGain(S), n=S.pr||0;
-  let h=`<h3 class="sub">Nieuw rijk stichten</h3><div class="row"><h3>Kronen<i class="num">${n}</i></h3><p>Elke kroon geeft blijvend 50% meer productie en tikkracht${n?`. Nu: ${Math.round((prMult(S)-1)*100)}% extra`:''}.</p>`;
+  let h=`<h3 class="sub" id="prSec">Prestige: nieuw rijk stichten</h3><div class="row prrow"><h3>👑 Kronen (prestige)<i class="num">${n}</i></h3><p>Elke kroon geeft blijvend 50% meer productie en tikkracht${n?`. Nu: ${Math.round((prMult(S)-1)*100)}% extra`:''}.</p>`;
   if(!g) return h+`<p class="hint">Vanaf ${de(ERAS[PR_ERA])} kun je opnieuw beginnen met een nieuw rijk. Hoe verder je komt, hoe meer kronen je krijgt.</p></div>`;
   return h+`<p>Begin opnieuw in de Steentijd en krijg <b>${g} ${g>1?'kronen':'kroon'}</b> en ${5*g} edelstenen. Je houdt je edelstenen, edelsteen-verbeteringen en vlaggen. Gebouwen, grondstoffen en onderzoek begin je opnieuw.</p>
     <div class="act"><button class="buy" id="prBtn" data-act="prestige" data-arg="">Sticht een nieuw rijk</button></div></div>`; }
@@ -1583,7 +1625,8 @@ function initStatic(){
   $('res').innerHTML = MAIN.map(k => `<div id="r-${k}"><i class="ic ${k}" title="${RES_NAME[k]}"></i><b class="num"></b><small class="num"></small></div>`).join('');
   $('side').innerHTML = SIDE.map(k => `<span id="s-${k}" hidden title="${RES_NAME[k]}"><i class="ic ${k}"></i><em>${RES_NAME[k]}</em><b class="num"></b><small class="num"></small></span>`).join(''); }
 function render(){ if(BINFO && $('binfo') && !$('binfo').hidden) setTimeout(() => { if(BINFO) binfoShow(BINFO); },0);
-  $('eraName').textContent = ERAS[S.era].name;
+  $('eraName').textContent = ERAS[S.era].name+(S.pr?' 👑'+S.pr:'');
+  { const pc=$('prChip'), g=prGain(S); if(pc){ pc.hidden=!g || !!VIEW_S; if(g){ pc.innerHTML=`👑 <b>Prestige</b><small>Nieuw rijk: +${g} ${g>1?'kronen':'kroon'}</small>`; pc.classList.toggle('max', S.era>=ERAS.length-1); } } }
   $('eraBtn').style.setProperty('--banner', (FLAGS[S.flag]||FLAGS[0]).col);
   $('chips').innerHTML = MAIN.filter(k => RES_ERA[k] <= S.era).map(k => `<button data-act="pick" data-arg="${k}" aria-pressed="${S.sel===k}"><i class="ic ${k}"></i>${RES_NAME[k]}</button>`).join('');
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', open && b.dataset.arg===tab));
@@ -1653,6 +1696,7 @@ function act(a,arg){ const now=Date.now(); let ok=true;
     case 'tool': ok=buyTool(S); break;
     case 'study': ok=study(S,TECHBY[arg],now); if(ok) toast('Onderzoek gestart: '+TECHBY[arg].name); break;
     case 'rush': ok=rush(S,now); if(ok){ const t=researchTick(S,now); if(t) toast('Onderzoek klaar: '+t.name+'. '+t.desc+'.',5000); } break;
+    case 'prGo': tab='u'; open=true; render(); setTimeout(() => { const el=$('prSec'); if(el) el.scrollIntoView({block:'start'}); }, 60); return;
     case 'prestige': { const b=$('prBtn'); if(now-prConfirm>6000){ prConfirm=now; if(b) b.textContent='Tik nogmaals: begin opnieuw'; return; }
       prConfirm=0; const prev={name:S.heir?S.heir.name:'De stichter', era:S.era, pr:S.pr||0, t:now}; const g=prestige(S,now); ok=!!g; if(ok){ S.dyn=(S.dyn||[]).concat([prev]); S.heir=null; setTimeout(showHeirs,1500); WORKERS.length=0; CAM=null; AFTER=null; save(); toast('Je nieuwe rijk is gesticht! Je hebt nu '+S.pr+' '+(S.pr>1?'kronen':'kroon')+': '+Math.round((prMult(S)-1)*100)+'% meer productie.',7000); } } break;
     case 'attack': if(typeof attackPlayer==='function') attackPlayer(arg); return;
@@ -1686,6 +1730,10 @@ function act(a,arg){ const now=Date.now(); let ok=true;
     case 'tutNext': tutGo(); return;
     case 'tutSkip': tutStop(true); return;
     case 'binfoClose': binfoClose(); return;
+    case 'btSel': btSel(arg); return;
+    case 'liveAtk': if(typeof liveAttack==='function') liveAttack(arg); return;
+    case 'btEnd': btEndClick(); return;
+    case 'btHome': btHome(); return;
     case 'x4': if(typeof x4act==='function') x4act(arg); return;
     case 'x3': if(typeof x3act==='function') x3act(arg); return;
     case 'foundOk': $('found').hidden=true; return;
@@ -1754,16 +1802,16 @@ function buildingAt(cx,cy){ if(!MAPT) return null; const q=rectL($('map')), wx=(
   const [ti,tj]=hitTile(wx,wy+TH*.25); const T=ti>=0&&tj>=0&&ti<GN&&tj<GN ? TILES[ti*GN+tj] : null, id=T&&S.map['t'+T.idx]; return id && BY[id] ? id : null; }
 function villagePointer(){ const cv=$('map'); cv.addEventListener('contextmenu', e => e.preventDefault());
   const world=() => typeof WORLD_ON!=='undefined' && WORLD_ON;
-  cv.addEventListener('pointerdown', e => { if(world()) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)});
+  cv.addEventListener('pointerdown', e => { if(world()) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)}); if(typeof BATTLE!=='undefined' && BATTLE && VPTR.size===1) btDown(cX(e),cY(e)); else if(typeof BT_HOLD!=='undefined' && BT_HOLD){ BT_HOLD.moved=true; }
     VDRAG={moved:false, x:cX(e), y:cY(e), px:VPX, py:VPY, z:VZ, d:null}; clearTimeout(LPT); LPDONE=false;
     if(VPTR.size===1 && !VIEW_S && !MOVE){ const cx=cX(e), cy=cY(e); LPT=setTimeout(() => { if(!VDRAG || VDRAG.moved || VPTR.size!==1) return; const id=buildingAt(cx,cy);
       if(id){ LPDONE=true; try{ navigator.vibrate && navigator.vibrate(15); }catch(x){} binfoShow(id); } }, 450); }
     if(VPTR.size===2){ const [a,b]=[...VPTR.values()]; VDRAG.d=Math.hypot(a.x-b.x,a.y-b.y); } });
-  cv.addEventListener('pointermove', e => { if(world() || !VDRAG || !VPTR.has(e.pointerId)) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)});
+  cv.addEventListener('pointermove', e => { if(world() || !VDRAG || !VPTR.has(e.pointerId)) return; VPTR.set(e.pointerId,{x:cX(e),y:cY(e)}); if(typeof BATTLE!=='undefined' && BATTLE) btMove(cX(e),cY(e));
     if(VPTR.size>=2 && VDRAG.d){ const [a,b]=[...VPTR.values()], d=Math.hypot(a.x-b.x,a.y-b.y); VZ=Math.max(VZMIN,Math.min(VZMAX,VDRAG.z*d/VDRAG.d)); VDRAG.moved=true; return; }
     const dx=cX(e)-VDRAG.x, dy=cY(e)-VDRAG.y; if(Math.abs(dx)+Math.abs(dy)>8) VDRAG.moved=true;
     if(VDRAG.moved && MAPT){ VPX=VDRAG.px-dx/MAPT.z; VPY=VDRAG.py-dy/MAPT.z; } });
-  const up=e => { clearTimeout(LPT); VPTR.delete(e.pointerId); if(!VPTR.size && VDRAG){ const m=VDRAG.moved; setTimeout(() => { if(VDRAG && !VPTR.size) VDRAG=null; }, m?60:0); } };
+  const up=e => { clearTimeout(LPT); VPTR.delete(e.pointerId); if(typeof BATTLE!=='undefined' && BATTLE) btUp(); if(!VPTR.size && VDRAG){ const m=VDRAG.moved; setTimeout(() => { if(VDRAG && !VPTR.size) VDRAG=null; }, m?60:0); } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
   cv.addEventListener('wheel', e => { if(world()) return; e.preventDefault(); vZoom(e.deltaY<0?1.15:.87); }, {passive:false}); }
 function draw(t,dt){ const cv=$('map'), w=cv.clientWidth, h=cv.clientHeight; if(!w || !h) return; const D=VIEW_S||S, own=!VIEW_S;
@@ -1796,7 +1844,9 @@ function draw(t,dt){ const cv=$('map'), w=cv.clientWidth, h=cv.clientHeight; if(
   else if(after) opt.after = after.t0!==undefined ? {el:(now-after.t0)/1000,won:after.won,n:after.n,str:after.str,def:after.def} : after;
   c.setTransform(1,0,0,1,0,0); c.fillStyle='#27ae60'; c.fillRect(0,0,W,H);
   c.setTransform(dpr*z,0,0,dpr*z,dpr*ox,dpr*oy); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+  if(typeof BATTLE!=='undefined' && BATTLE && !own){ if(dt) btStep(dt); opt.battle=battleDraw; opt.noCenter=BATTLE.noCenter; opt.deadT=BATTLE.deadT; opt.wallDown=BATTLE.down; opt.showTraps=false; }
   drawScene(c,D,t,opt);
+  if(typeof BATTLE!=='undefined' && BATTLE && !own) battleTop(c,t);
   WPOS = own ? WORKERS.map(w => { const p=P(w.i,w.j); return {w, x:p[0]*z+ox, y:p[1]*z+oy}; }) : [];
   c.setTransform(dpr,0,0,dpr,0,0);
   if(IMG && reqs.length && !fight){ const go=done===reqs.length, bob=go?Math.sin(t*5)*2:0;
@@ -1827,7 +1877,7 @@ function start(){
   let prev=Date.now();
   setInterval(() => { const now=Date.now(), dt=Math.min((now-prev)/1000, OFFLINE_CAP); prev=now; produce(S,dt,now); autoClick(S,dt);
     animTick(now);
-    const ob=overseer(S,now); if(ob){ dirty=true; if(open && tab==='b') render(); }
+    const ob=!document.hidden && overseer(S,now); if(ob){ dirty=true; if(open && tab==='b') render(); }
     if(REPORT && now-REPORT.t>2500 && !REPLAY && !ATTACK) showReport();
     const done=researchTick(S,now); if(done){ dirty=true; toast('Onderzoek klaar: '+done.name+'. '+done.desc+'.',5000); render(); }
     const fin=finishJobs(S,now); if(fin.length){ dirty=true; for(const j of fin){ FX.push({id:j.id,t0:performance.now()}); toast(jobDoneText(j),4000); } render(); }
@@ -2390,9 +2440,167 @@ setInterval(() => { if(typeof S==='undefined' || !S) return;
   if(!TUT) return; const s=TSTEPS[TUT.i]; if(s.done && s.done(TUT)){ tutGo(); return; } tutPlace(); }, 300);
 window.addEventListener('resize',() => tutPlace());
 
+// ---- live battles, like Clash of Clans: drop your troops around a village, they attack on their own.
+// Destroying buildings raises the damage percentage; 50% = 1 star, the town hall = 1 star, 100% = 1 star.
+let BATTLE=null, BT_HOLD=null;
+const BTK={h:5,dd:4.5,hp:8,dps:10}; // building toughness, defence damage, troop health, troop damage
+const BT_TIME=180, BT_SPEED={inf:1,arc:1,cav:1.6,sie:.55,hero:1.1}, BT_RANGE={inf:.55,arc:2.4,cav:.6,sie:2.8,hero:.6};
+const BT_ICON={inf:'⚔️',arc:'🏹',cav:'🐎',sie:'💣',hero:'👑'};
+function btRing(i,j){ return Math.max(Math.abs(i-MID),Math.abs(j-MID)); }
+function btDist(a,b){ return Math.hypot(a.i-b.i,a.j-b.j); }
+// cfg: {s (target village state), name, def (their army object), castle, loot:{gold,food}, honor, kind:'pvp'|'camp', id, level, onEnd(result)}
+function battleStart(cfg){
+  const s=cfg.s, e=s.era, R=RAD[e], lo=MID-R-.5, hi=MID+R+.5, now=Date.now(), A=army(S,now);
+  const dv=cfg.def||{}, armyDef=['inf','arc','cav','sie'].reduce((t,k) => t+((dv[k]&&+dv[k][1])||0),0)+(+cfg.castle||0), w=+dv.w||0;
+  const D=Math.max(40*(e+1), armyDef+w);
+  // buildings: the town hall weighs most, towers are defences
+  const T=[]; T.push({k:'c',i:MID,j:MID,wt:4,name:'Raadhuis'});
+  for(const key in s.map){ const tl=TILES.find(t => 't'+t.idx===key); if(!tl || tl.ring>R || !BY[s.map[key]]) continue; T.push({k:'b',key,i:tl.i,j:tl.j,id:s.map[key],wt:1+.15*((s.lv[s.map[key]]||1)-1)}); }
+  const spots=towerSpots(lo,hi); for(let k=0;k<Math.min(s.towers||0,spots.length);k++) T.push({k:'t',idx:k,i:spots[k][0],j:spots[k][1],wt:1.5,def:true,cd:0});
+  const sw=T.reduce((a,x) => a+x.wt,0), H=BTK.h*D; for(const x of T){ x.max=x.hp=H*x.wt/sw; }
+  const nT=T.filter(x => x.k==='t').length, defDps=D/BTK.dd;
+  const dN = armyDef>0 ? Math.min(8, 2+Math.floor(Math.log2(1+armyDef/60))) : 0;
+  const towerShare = nT ? (dN?.6:1) : 0;
+  for(const x of T) if(x.k==='t') x.dps=defDps*towerShare/nT;
+  if(!nT && !dN){ T[0].def=true; T[0].dps=defDps*.5; T[0].cd=0; } // an empty village: the town hall shoots back
+  const defs=[]; for(let k=0;k<dN;k++){ const a=k/dN*6.283, post={i:MID+.5+Math.cos(a)*1.1, j:MID+.5+Math.sin(a)*1.1};
+    defs.push({side:'d',u:k%3===1?'arc':'inf',i:post.i,j:post.j,post,hp:armyDef*6/dN,max:armyDef*6/dN,dps:defDps*(1-towerShare)/dN,cd:Math.random(),walk:0}); }
+  const wh=D*(.18+.04*(s.wall||0)), walls = s.wall ? {il:wh,ih:wh,jl:wh,jh:wh} : null;
+  const traps=[]; for(const key in (s.traps||{})){ const tl=TILES.find(t => 't'+t.idx===key); if(tl) traps.push({i:tl.i,j:tl.j,on:true}); }
+  // my troops: deployed ones that die are lost, survivors come home
+  const pool={}; for(const x of UNITS){ const n=ucount(S,x.id); if(n>0 && x.era<=S.era) pool[x.id]={n,left:n,dps:(A[x.id][0]/n)/BTK.dps,hp:BTK.hp*Math.max(1,A[x.id][1]/n)}; }
+  const tot=['inf','arc','cav','sie'].reduce((t,k) => t+((A[k]&&A[k][0])||0),0);
+  if(S.hero && S.era>=2) pool.hero={n:1,left:1,dps:Math.max(2,tot*.12/BTK.dps),hp:BTK.hp*Math.max(10,tot*.15),name:S.hero.name};
+  if(!Object.keys(pool).length){ toast('Train eerst troepen bij Verdedig.'); return false; }
+  const sel=Object.keys(pool)[0];
+  BATTLE={cfg,s,R,lo,hi,wmax:wh,whit:{},T,defs,walls,traps,pool,sel,troops:[],shots:[],booms:[],rubble:[],t0:0,started:false,el:0,total:T.reduce((a,x) => a+x.max,0),
+    down:{},deadT:{},noCenter:false,stars:0,pct:0,over:false,red:0,ended:false};
+  s.raid=null; s.guards=0; s.u={arc:0,cav:0,sie:0}; s.hero=null; s.jobs=[];
+  VIEW_S=s; VIEW_NAME=cfg.name; WORKERS.length=0; CAM=null; VZ=1; VPX=0; VPY=0; open=false;
+  document.documentElement.classList.add('inbattle'); btUI(); render(); return true; }
+function btUI(){ let ui=$('btUI'); if(!ui){ ui=mk('div','btui'); ui.id='btUI'; $('field').append(ui); }
+  const B=BATTLE; if(!B){ ui.hidden=true; return; } ui.hidden=false; const L=B.cfg.loot||{};
+  ui.innerHTML=`<div class="bttop"><div class="btname"><b>${esc2(B.cfg.name)}</b><span>${B.cfg.kind==='camp'?'Campagne':'Beschikbare buit'}</span>
+      <span class="btloot">${fmt(+L.gold||0)} goud · ${fmt(+L.food||0)} voedsel</span>${B.cfg.honor?`<span class="bthon ${B.cfg.honor.c}">${B.cfg.honor.n}</span>`:''}</div>
+    <div class="bttime" id="btTime">${B.started?btClock(B):'Gevecht begint bij je eerste troep'}</div>
+    <button class="btend" data-act="btEnd" data-arg="">${B.started?'Beëindig gevecht':'Terug naar huis'}</button></div>
+  <div class="btdmg"><span>Algemene schade</span><div><i class="${B.stars>0?'on':''}">★</i><i class="${B.stars>1?'on':''}">★</i><i class="${B.stars>2?'on':''}">★</i><b id="btPct">${Math.floor(B.pct)}%</b></div></div>
+  <div class="btbar">${Object.keys(B.pool).map(k => { const p=B.pool[k]; return `<button class="btcard ${k===B.sel?'on':''}" data-act="btSel" data-arg="${k}" ${p.left?'':'disabled'}>
+      <span class="ic">${BT_ICON[k]}</span><b>x${p.left}</b><small>${k==='hero'?esc2(p.name):unitName(UNITBY[k],S.era)}</small></button>`; }).join('')}</div>
+  <div class="bthint" id="btHint">${B.started?'':'Tik naast het dorp om een troep neer te zetten. Houd je vinger stil voor meer troepen tegelijk.'}</div>`; }
+function btClock(B){ const left=Math.max(0,BT_TIME-B.el); return Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0'); }
+function esc2(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function btSel(k){ if(!BATTLE || !BATTLE.pool[k] || !BATTLE.pool[k].left) return; BATTLE.sel=k; btUI(); }
+// screen point -> tile coordinates (the inverse of P)
+function btTileAt(cx,cy){ if(!MAPT) return null; const q=rectL($('map')), wx=(cx-q.left-MAPT.ox)/MAPT.z, wy=(cy-q.top-MAPT.oy)/MAPT.z, a=wx/(TW/2), b=wy/(TH/2); return {i:(a+b)/2, j:(b-a)/2}; }
+function btDeploy(cx,cy){ const B=BATTLE; if(!B || B.over) return false; const p=btTileAt(cx,cy); if(!p) return false;
+  const r=btRing(p.i,p.j); if(r<B.R+1.4){ B.red=performance.now(); return false; } if(r>B.R+6) return false;
+  let k=B.sel; if(!B.pool[k] || !B.pool[k].left){ k=Object.keys(B.pool).find(x => B.pool[x].left); if(!k) return false; B.sel=k; }
+  const P0=B.pool[k]; P0.left--; B.troops.push({side:'a',u:k,i:p.i+(Math.random()-.5)*.25,j:p.j+(Math.random()-.5)*.25,hp:P0.hp,max:P0.hp,dps:P0.dps,cd:Math.random()*.5,walk:0,tg:null,name:k==='hero'?P0.name:null});
+  if(!B.started){ B.started=true; B.t0=performance.now(); if(B.cfg.onStart) B.cfg.onStart(); }
+  btUI(); return true; }
+function btDown(cx,cy){ if(!BATTLE) return; clearInterval(BT_HOLD&&BT_HOLD.iv); BT_HOLD={cx,cy,moved:false,n:0,t0:performance.now()};
+  BT_HOLD.iv=setInterval(() => { if(!BT_HOLD || BT_HOLD.moved) return; if(performance.now()-BT_HOLD.t0>260){ if(btDeploy(BT_HOLD.cx,BT_HOLD.cy)) BT_HOLD.n++; } }, 130); }
+function btMove(cx,cy){ if(BT_HOLD && Math.hypot(cx-BT_HOLD.cx,cy-BT_HOLD.cy)>10) BT_HOLD.moved=true; }
+function btUp(){ if(!BT_HOLD) return; clearInterval(BT_HOLD.iv); if(!BT_HOLD.moved && !BT_HOLD.n) btDeploy(BT_HOLD.cx,BT_HOLD.cy); BT_HOLD=null; }
+// which wall side stands between a troop outside and a point inside
+function btWall(B,t,g){ if(!B.walls) return null; const out={il:t.i<B.lo, ih:t.i>B.hi, jl:t.j<B.lo, jh:t.j>B.hi}, ex={il:B.lo-t.i, ih:t.i-B.hi, jl:B.lo-t.j, jh:t.j-B.hi};
+  let best=null; for(const k in out) if(out[k] && !B.down[k] && (!best || ex[k]>ex[best])) best=k; if(!best) return null;
+  const c=v => Math.max(B.lo+.3,Math.min(B.hi-.3,v)); return {side:best, i:best==='il'?B.lo-.25:best==='ih'?B.hi+.25:c(t.i), j:best==='jl'?B.lo-.25:best==='jh'?B.hi+.25:c(t.j)}; }
+function btTarget(B,t){ const alive=B.T.filter(x => x.hp>0); if(!alive.length) return null; let pool=alive;
+  if(t.u==='cav' || t.u==='sie'){ const d=alive.filter(x => x.def || x.k==='c'); if(d.length) pool=d; }
+  let best=null, bd=1e9; for(const x of pool){ const d=btDist(t,x); if(d<bd){ bd=d; best=x; } } return best; }
+function btShot(B,from,to,kind,era,splash){ B.shots.push({a:{i:from.i,j:from.j},b:{i:to.i,j:to.j},t0:B.el,dur:kind==='laser'?.15:kind==='ball'?.7:.35,kind,era,splash}); }
+function btKind(u,era){ if(u==='sie') return 'ball'; if(u==='inf'||u==='cav'||u==='hero') return 'melee'; return era>=9?'laser':era>=5?'bullet':'arrow'; }
+function btStep(dt){ const B=BATTLE; if(!B || B.over || !B.started) return; B.el=(performance.now()-B.t0)/1000;
+  const left=Math.max(0,BT_TIME-B.el), te=$('btTime'); if(te) te.textContent=btClock(B);
+  for(const t of B.troops){ if(t.hp<=0) continue; t.cd-=dt;
+    // traps go off when a troop walks over them
+    for(const p of B.traps) if(p.on && btDist(t,p)<.55){ p.on=false; const dmg=B.total/9/8; B.booms.push({i:p.i,j:p.j,t0:B.el,big:1.2});
+      for(const o of B.troops) if(o.hp>0 && btDist(o,p)<.95) o.hp-=dmg*8; }
+    let g=t.tg && t.tg.hp>0 ? t.tg : (t.tg=btTarget(B,t)); if(!g){ t.walk=0; continue; }
+    const wl=btWall(B,t,g), aim=wl ? wl : g, d=btDist(t,aim), rg=wl?Math.max(.5,BT_RANGE[t.u]*.8):BT_RANGE[t.u]+(g.k==='c'?.6:g.k==='b'?.35:.2);
+    if(d>rg){ const sp=BT_SPEED[t.u]*dt; t.i+=(aim.i-t.i)/d*Math.min(sp,d); t.j+=(aim.j-t.j)/d*Math.min(sp,d); t.walk+=dt*12; t.flip=(aim.i-t.i)-(aim.j-t.j)<0; t.atk=undefined; continue; }
+    t.walk=0; t.atk=B.el; t.flip=(aim.i-t.i)-(aim.j-t.j)<0; if(t.cd>0) continue; t.cd=1;
+    const dmg=t.dps*(t.u==='sie'&&wl?3:1)*(t.u==='hero'?1:1);
+    const kind=btKind(t.u,S.era); if(kind!=='melee') btShot(B,t,aim,kind,S.era,t.u==='sie');
+    if(wl){ B.walls[wl.side]-=dmg; B.whit[wl.side]={i:wl.i,j:wl.j}; if(B.walls[wl.side]<=0){ B.down[wl.side]=true; B.booms.push({i:wl.i,j:wl.j,t0:B.el,big:1.5}); } }
+    else { g.hp-=dmg; if(kind==='melee') B.booms.push({i:g.i,j:g.j,t0:B.el,big:.35,hit:true}); if(g.hp<=0) btDestroy(B,g); } }
+  // defences: towers shoot the nearest troop in range, defenders run to fight
+  const alive=B.troops.filter(t => t.hp>0);
+  for(const x of B.T){ if(!x.def || x.hp<=0) continue; x.cd-=dt; if(x.cd>0) continue; let best=null, bd=x.k==='c'?3:3.6; for(const t of alive){ const d=btDist(x,t); if(d<bd){ bd=d; best=t; } }
+    if(best){ x.cd=1; best.hp-=x.dps; btShot(B,{i:x.i,j:x.j},best,B.s.era>=9?'laser':B.s.era>=5?'bullet':'arrow',B.s.era,false); } }
+  for(const d of B.defs){ if(d.hp<=0) continue; d.cd-=dt; let best=null, bd=3.2; for(const t of alive){ const q=btDist(d.post,t); if(q<bd){ bd=q; best=t; } }
+    const aim=best||d.post, dd=btDist(d,aim), rg=best?(d.u==='arc'?2:.55):.05;
+    if(dd>rg){ const sp=1.1*dt; d.i+=(aim.i-d.i)/dd*Math.min(sp,dd); d.j+=(aim.j-d.j)/dd*Math.min(sp,dd); d.walk+=dt*12; d.flip=(aim.i-d.i)-(aim.j-d.j)<0; d.atk=undefined; continue; }
+    d.walk=0; if(!best) continue; d.atk=B.el; if(d.cd>0) continue; d.cd=1; best.hp-=d.dps; if(d.u==='arc') btShot(B,d,best,btKind('arc',B.s.era),B.s.era,false);
+    // troops hit back at defenders that stand next to them
+    for(const t of alive) if(btDist(t,d)<.7 && t.cd<=.2){ d.hp-=t.dps*.5; } }
+  for(const t of B.troops) if(t.hp<=0 && !t.dead){ t.dead=B.el; }
+  for(const d of B.defs) if(d.hp<=0 && !d.dead){ d.dead=B.el; }
+  B.shots=B.shots.filter(p => B.el-p.t0<p.dur+.05); B.booms=B.booms.filter(b => B.el-b.t0<1.2);
+  // the end: time is up, everything is destroyed, or no troops are left
+  const living=B.troops.some(t => t.hp>0), more=Object.values(B.pool).some(p => p.left>0);
+  if(left<=0 || B.pct>=100 || (!living && !more)){ if(!B.endAt) B.endAt=B.el+(B.pct>=100?1.2:1.6); }
+  if(B.endAt && B.el>=B.endAt) btFinish(); }
+function btDestroy(B,g){ g.hp=0; B.rubble.push({i:g.i,j:g.j,t0:B.el,big:g.k==='c'?1.6:g.k==='t'?.8:1}); B.booms.push({i:g.i,j:g.j,t0:B.el,big:g.k==='c'?2:1.2});
+  if(g.k==='b') delete B.s.map[g.key]; else if(g.k==='t') B.deadT[g.idx]=true; else B.noCenter=true;
+  const lost=B.T.reduce((a,x) => a+(x.hp<=0?x.max:0),0); B.pct=Math.min(100,Math.round(lost/B.total*1000)/10);
+  if(B.T.every(x => x.hp<=0)) B.pct=100;
+  B.stars=(B.pct>=50?1:0)+(B.noCenter?1:0)+(B.pct>=100?1:0); btUI(); }
+async function btFinish(){ const B=BATTLE; if(!B || B.over) return; B.over=true;
+  const used={}, lost={}; for(const t of B.troops){ used[t.u]=(used[t.u]||0)+1; if(t.hp<=0 && t.u!=='hero') lost[t.u]=(lost[t.u]||0)+1; }
+  for(const k in lost) uset(S,k,Math.max(0,ucount(S,k)-lost[k]));
+  const res={stars:B.stars,pct:Math.floor(B.pct),th:B.noCenter,used,lost,dur:B.el};
+  let out={}; try{ out=(B.cfg.onEnd ? await B.cfg.onEnd(res) : {})||{}; }catch(e){ out={error:e.message}; }
+  if(S.hero) heroXp(S, 10+15*B.stars);
+  dirty=true; save(); btEndScreen(res,out); }
+function btEndScreen(res,out){ let el=$('btEnd'); if(!el){ el=mk('div','btend2'); el.id='btEnd'; $('field').append(el); } el.hidden=false;
+  const win=res.stars>0, L=out.loot||{}, tr=out.tr;
+  el.innerHTML=`<div class="btbox"><div class="btstars">${[0,1,2].map(k => `<i class="${k<res.stars?'on':''}" style="--d:${k*.35}s">★</i>`).join('')}</div>
+    <div class="btribbon ${win?'':'lose'}">${win?'Overwinning':'Nederlaag'}</div>
+    <p class="btpct">Totale schade: <b>${res.pct}%</b></p>
+    ${(+L.gold||+L.food||+L.gems)?`<p class="btgot">Ontvangen: ${+L.gold?`<b>${fmt(+L.gold)}</b> goud `:''}${+L.food?`<b>${fmt(+L.food)}</b> voedsel `:''}${+L.gems?`<b>${+L.gems}</b> edelstenen`:''}</p>`:''}
+    ${tr!==undefined?`<p class="bttr">${tr>=0?'+':''}${tr} trofeeën${out.honorText?' · '+out.honorText:''}</p>`:''}
+    ${out.error?`<p class="hint">${esc2(out.error)}</p>`:''}
+    <p class="btused">Troepen gebruikt: ${Object.keys(res.used).map(k => `<span>${BT_ICON[k]} x${res.used[k]}</span>`).join(' ')||'geen'}${Object.keys(res.lost).length?` · verloren: ${Object.keys(res.lost).map(k => res.lost[k]+' '+BT_ICON[k]).join(' ')}`:''}</p>
+    <button class="buy btgo" data-act="btHome" data-arg="">Naar huis</button></div>`; }
+function btHome(){ const el=$('btEnd'); if(el) el.hidden=true; const cb=BATTLE&&BATTLE.cfg.onHome; BATTLE=null; VIEW_S=null; VIEW_NAME=''; WORKERS.length=0; CAM=null;
+  document.documentElement.classList.remove('inbattle'); const ui=$('btUI'); if(ui) ui.hidden=true; render(); if(cb) cb(); }
+function btEndClick(){ const B=BATTLE; if(!B) return; if(!B.started){ const cb=B.cfg.onCancel; btHome(); if(cb) cb(); return; } B.endAt=B.el; btFinish(); }
+// drawing: rubble, troops and defenders go into the village's depth order; shots and health bars on top
+function battleDraw(c,t,put){ const B=BATTLE; if(!B) return;
+  for(const r of B.rubble){ const [x,y]=P(r.i,r.j); put(r.i,r.j,() => { c.fillStyle='rgba(60,45,30,.85)'; c.beginPath(); c.ellipse(x,y,22*r.big,11*r.big,0,0,7); c.fill();
+    c.fillStyle='#8a7860'; for(let k=0;k<7;k++){ const a=k*2.4+r.i, d=(k%3+1)*5*r.big; c.fillRect(x+Math.cos(a)*d-2,y+Math.sin(a)*d*.5-2,4,3); }
+    const age=B.el-r.t0; if(age<4){ for(let k=0;k<3;k++){ const u=((age*.6+k*.33)%1); c.fillStyle='rgba(70,70,70,'+(.5*(1-u)).toFixed(2)+')'; c.beginPath(); c.arc(x+Math.sin(k*2+age)*6,y-10-u*40,6+u*10,0,7); c.fill(); } } }); }
+  const draw1=(o,look) => { const [x,y]=P(o.i,o.j); put(o.i,o.j,() => { if(o.dead){ if(B.el-o.dead<1.5){ c.globalAlpha=Math.max(0,1-(B.el-o.dead)/1.5); person(c,x,y,Object.assign({},look,{down:true})); c.globalAlpha=1; } return; }
+      c.fillStyle=o.side==='a'?'rgba(255,90,60,.35)':'rgba(70,140,255,.35)'; c.beginPath(); c.ellipse(x,y+1,8,3.5,0,0,7); c.fill(); person(c,x,y,look);
+      if(o.hp<o.max){ const w=18, f=Math.max(0,o.hp/o.max); c.fillStyle='rgba(0,0,0,.5)'; c.fillRect(x-w/2,y-34,w,3.5); c.fillStyle=o.side==='a'?'#ff6a4a':'#4a9bff'; c.fillRect(x-w/2,y-34,w*f,3.5); }
+      if(o.name){ c.font='600 7px system-ui,sans-serif'; c.textAlign='center'; c.fillStyle='#fff'; c.fillText(o.name,x,y-38); } }); };
+  for(const o of B.troops){ const look=o.u==='hero' ? guardLook(S,{unit:'inf',sc:1.8,cape:'#b3261e',crown:true,tool:weapon(S.era,false),walk:o.walk,atk:o.atk,flip:o.flip}) : guardLook(S,{unit:o.u,walk:o.walk,atk:o.atk,flip:o.flip});
+    if(o.u==='arc') look.tool='bow'; draw1(o,look); }
+  for(const o of B.defs) draw1(o, guardLook(B.s,{unit:o.u,walk:o.walk,atk:o.atk,flip:o.flip,tool:o.u==='arc'?'bow':weapon(B.s.era,true)})); }
+function battleTop(c,t){ const B=BATTLE; if(!B) return;
+  // red border where you cannot drop troops, shown when you try
+  const rd=(performance.now()-B.red)/1000; if(!B.started || rd<1.6){ const a=!B.started?.5:Math.max(0,1-rd/1.6), q=B.R+1.4, pts=[P(MID-q,MID-q),P(MID+q,MID-q),P(MID+q,MID+q),P(MID-q,MID+q)];
+    c.save(); c.strokeStyle='rgba(230,60,40,'+a.toFixed(2)+')'; c.lineWidth=2; c.setLineDash([7,5]); c.beginPath(); pts.forEach((p,k) => k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])); c.closePath(); c.stroke(); c.restore(); }
+  for(const x of B.T){ if(x.hp<=0 || x.hp>=x.max) continue; const [px,py]=P(x.i,x.j), w=x.k==='c'?44:30, yy=py-(x.k==='c'?96:x.k==='t'?62:58), f=x.hp/x.max;
+    c.fillStyle='rgba(0,0,0,.55)'; c.fillRect(px-w/2-1,yy-1,w+2,6); c.fillStyle=f>.5?'#5bd45b':f>.25?'#f0c030':'#e8503a'; c.fillRect(px-w/2,yy,w*f,4); }
+  for(const k in (B.walls||{})){ const h=B.whit[k]; if(!h || B.down[k]) continue; const [px,py]=P(h.i,h.j), f=Math.max(0,B.walls[k]/B.wmax), w=26; c.fillStyle='rgba(0,0,0,.55)'; c.fillRect(px-w/2-1,py-41,w+2,6); c.fillStyle='#d9d4c8'; c.fillRect(px-w/2,py-40,w*f,4); }
+  for(const p of B.shots){ const u=Math.min(1,(B.el-p.t0)/p.dur), [x0,y0]=P(p.a.i,p.a.j), [x1,y1]=P(p.b.i,p.b.j), ya=y0-22, yb=y1-14;
+    if(p.kind==='laser'){ c.strokeStyle='rgba(80,230,255,'+(1-u*.6).toFixed(2)+')'; c.lineWidth=2; c.beginPath(); c.moveTo(x0,ya); c.lineTo(x1,yb); c.stroke(); continue; }
+    const x=x0+(x1-x0)*u, y=ya+(yb-ya)*u-(p.kind==='ball'?Math.sin(u*Math.PI)*40:p.kind==='arrow'?Math.sin(u*Math.PI)*12:0);
+    if(p.kind==='arrow'){ const ang=Math.atan2(yb-ya-(Math.cos(u*Math.PI)*12*Math.PI),x1-x0); c.strokeStyle='#3a2a18'; c.lineWidth=1.4; c.beginPath(); c.moveTo(x-Math.cos(ang)*6,y-Math.sin(ang)*6); c.lineTo(x,y); c.stroke(); }
+    else if(p.kind==='bullet'){ c.fillStyle='#ffd23a'; c.beginPath(); c.arc(x,y,1.6,0,7); c.fill(); }
+    else { c.fillStyle='#2b2b2b'; c.beginPath(); c.arc(x,y,3.2,0,7); c.fill(); }
+    if(u>=1 && p.splash && !p.hit){ p.hit=true; B.booms.push({i:p.b.i,j:p.b.j,t0:B.el,big:.9}); } }
+  for(const b of B.booms){ const u=(B.el-b.t0)/(b.hit?.35:1.1); if(u>1) continue; const [x,y]=P(b.i,b.j);
+    if(b.hit){ c.strokeStyle='rgba(255,255,255,'+(1-u).toFixed(2)+')'; c.lineWidth=1.5; c.beginPath(); c.arc(x,y-14,3+u*7,0,7); c.stroke(); continue; }
+    c.fillStyle='rgba(255,'+Math.round(210-130*u)+',50,'+(1-u).toFixed(2)+')'; c.beginPath(); c.arc(x,y-10,(8+26*u)*b.big,0,7); c.fill(); } }
+
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-02a';
-const NEWS=['Competitie: verdien trofeeën met aanvallen en verdedigen en klim van Brons naar Legende. Elke week een bonus in edelstenen (Spelers, Competitie).','Clankasteel: alliantiegenoten sturen troepen die je dorp mee verdedigen. Vraag erom of help anderen bij Alliantie.','Vallen: kuilen, kruitvaten, landmijnen en laservloeren. Alleen jij ziet ze (Verdedig).','Dorpsindeling: sla 3 indelingen op en deel je indeling met een code.','Aanvallen door de tijd: een lager tijdperk aanvallen is oneervol (minder buit), een hoger tijdperk geeft extra buit en trofeeën.'];
+const GAME_VERSION='2026-12-02b';
+const NEWS=['Live gevechten zoals in Clash of Clans: kies je troepen onderin en tik naast het dorp om ze neer te zetten (vinger stilhouden = meer tegelijk). 50% schade, het raadhuis en 100% geven elk een ster.','Troepen die sneuvelen ben je kwijt, overlevenden komen terug.','Prestige: vanaf de Koloniale tijd zie je rechtsboven de knop Prestige. Je kronen (👑) staan nu bij elke speler in de ranglijst, de competitie en op de wereldkaart.','De Opzichter is veel duurder geworden en bouwt alleen nog als je spel open staat.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2518,7 +2726,7 @@ function renderRanks(){ const box=$('rankList'); if(!box) return; box.textConten
     row.dataset.act='rkOpen'; row.dataset.arg=p.id;
     const pos=mk('span','rkpos num',String(i+1)), nm=mk('span','rkname'), sub=mk('small','',`${e.name} · ${ago(+p.seen)}`);
     if(p.crest && typeof crestImg==='function') nm.append(crestImg(p.crest,18)); if(p.me && p.crest && typeof MYCREST!=='undefined' && !MYCREST) MYCREST=p.crest;
-    nm.append(document.createTextNode(p.name+(p.me?' (jij)':''))); nm.append(sub);
+    nm.append(document.createTextNode(p.name+(p.me?' (jij)':''))); if(+p.pr) nm.append(mk('b','crn','👑 '+p.pr)); nm.append(sub);
     const df=mk('span','rkdef num',fmt(+p.def||0)); df.title='verdediging';
     row.append(pos,nm,df);
     if(RK_OPEN===p.id){ const det=mk('div','rkdet'); det.append(mk('p','',`${typeof titleOf==='function'?titleOf(p)+' · ':''}${+p.bld||0} gebouwen · verdediging ${+p.def||0}`));
@@ -2609,9 +2817,9 @@ function worldHtml(){ const now=Date.now(); if(!WORLD) return '<p class="hint">D
     if(o.me) return h+'<p class="hint">Dit is jouw dorp.</p></div>';
     const secs=travelSecs(d,'player',rev), why = S.era<2 ? 'Aanvallen kan vanaf de IJzertijd.' : !armySize(S) ? 'Train eerst een leger bij Verdedig.' : +o.era<2 ? 'Nog beschermd tot hun IJzertijd.'
       : busy ? 'Je leger is al onderweg.' : (shield && !rev) ? 'Net geplunderd, beschermd tot '+new Date(+o.shield).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+'.' : '';
-    h+=`<p>Reistijd ${fmtLeft(secs*1000)} · jouw aanval ${myAtk}${rev?' + 25% wraakbonus':''} tegen hun verdediging ${+o.def||0}. Kans: ${chance(myAtk*(rev?1.25:1),+o.def||0)}.</p>`;
+    h+=`<p>Jouw aanval ${myAtk}${rev?' + 25% wraakbonus':''} tegen hun verdediging ${+o.def||0}. Kans: ${chance(myAtk*(rev?1.25:1),+o.def||0)}.</p>`;
     { const hi=honorInfo(+o.era); h+=`<p class="honor ${hi.c}"><b>${hi.n}</b> ${hi.t}</p>`; }
-    h+=`<div class="act">${rev?`<button class="buy" data-act="march" data-arg="player|${o.id}|1" ${why&&!(!busy&&armySize(S))?'disabled':''}>Neem wraak</button>`:''}<button class="buy" data-act="march" data-arg="player|${o.id}|0" ${why?'disabled':''}>Val aan</button><button class="buy" data-act="view" data-arg="${o.id}">Bekijk dorp</button>${typeof giftBtn==='function'?giftBtn(o):''}${typeof routeBtn==='function'?routeBtn(o):''}${typeof siegeBtn==='function'?siegeBtn(o):''}</div>${why?`<p class="hint">${why}</p>`:''}</div>`;
+    h+=`<div class="act"><button class="buy" data-act="liveAtk" data-arg="${o.id}" ${(why&&!(rev&&!busy&&armySize(S)))?'disabled':''}>${rev?'Neem wraak':'Val aan'}</button><button class="buy" data-act="view" data-arg="${o.id}">Bekijk dorp</button>${typeof giftBtn==='function'?giftBtn(o):''}${typeof routeBtn==='function'?routeBtn(o):''}${typeof siegeBtn==='function'?siegeBtn(o):''}</div>${why?`<p class="hint">${why}</p>`:''}</div>`;
     return h; }
   if(o.kind==='camp'){ const b=battle(myA,campArmy(o.lv)), why = S.era<2 ? 'Aanvallen kan vanaf de IJzertijd.' : !armySize(S) ? 'Train eerst een leger bij Verdedig.' : busy ? 'Je leger is al onderweg.' : +o.busy>now ? 'Er is hier net gevochten. Kom over '+fmtLeft(+o.busy-now)+' terug.' : '';
     return h+`<div class="row"><h3>Barbarenkamp<i>niveau ${o.lv}</i></h3><p>Barbaren met speren en bogen${o.lv>=3?' en ruiters':''}, achter een palissade. Winst geeft goud, voedsel${o.lv>=5?', een edelsteen':''} en ervaring voor je held.</p>
@@ -2703,7 +2911,7 @@ function drawWorld(c,w,h,dpr,t){ if(!WCAM) WCAM={x:WN*WT/2,y:WN*WT/2,z:worldFitZ
     if(+p.shield>now){ c.strokeStyle='rgba(120,190,255,.9)'; c.lineWidth=2; c.beginPath(); c.arc(cx,cy,WT*1.15,0,6.2832); c.stroke(); }
     if(p.idle){ c.save(); c.globalAlpha=.85; worldSpr(c,'wt_ruin',cx,cy+12,WT*1.5); c.restore(); if(p.post) worldSpr(c,'kk_tower_A',cx+10,cy+10,WT*.8); label(c,cx,cy+26,(p.post?'Buitenpost · ':'Spookdorp · ')+p.name,'#4a4a4a'); }
     else { worldSpr(c,L[0],cx,cy+14,WT*1.9);
-    label(c,cx,cy+26,(p.me?'Jij · ':'')+p.name, p.me?'#6b4a10':'#1b140c'); }
+    label(c,cx,cy+26,(p.me?'Jij · ':'')+p.name+(+p.pr?' 👑'+p.pr:''), p.me?'#6b4a10':'#1b140c'); }
     if(p.crest && typeof drawCrest==='function') drawCrest(c,p.crest,cx+WT*.75,cy-WT*.55,15);
     if(p.revenge) label(c,cx,cy-30,'Wraak!','#b3261e');
     WHITS.push({type:'player',id:p.id,x:cx,y:cy,r:WT*.95}); }
@@ -2927,7 +3135,7 @@ function renderLeague(){ const box=$('leagueBox'); if(!box || !LEAGUE) return; c
     <p class="hint">Elke week (vanaf maandag) haal je een bonus op die hoort bij je klasse. Hoe hoger je klasse, hoe meer edelstenen.</p></div>`;
   h+=`<div class="row"><h3>Zo verdien je trofeeën</h3><p>Aanval gewonnen: +30, tegen een hoger tijdperk tot +57, tegen een lager tijdperk maar +6 tot +23. Aanval verloren: −12. Verdediging gewonnen: +10. Verdediging verloren: −20 (−12 tegen een kleiner tijdperk).</p></div>`;
   h+=`<h3 class="sub">Klasse ${cur[0]}</h3><div class="list rk">`;
-  (L.top||[]).forEach((p,i) => { h+=`<div class="rkrow${p.name===window.ME_NAME?' me':''}"><b class="num">${i+1}</b><span>${esc(p.name)}<i>${(ERAS[+p.era]||ERAS[0]).name}</i></span><b class="num">${p.trophies}</b></div>`; });
+  (L.top||[]).forEach((p,i) => { h+=`<div class="rkrow${p.name===window.ME_NAME?' me':''}"><b class="num">${i+1}</b><span>${esc(p.name)}${+p.pr?` <b class="crn">👑 ${p.pr}</b>`:''}<i>${(ERAS[+p.era]||ERAS[0]).name}</i></span><b class="num">${p.trophies}</b></div>`; });
   h+='</div><h3 class="sub">Alle klassen</h3><div class="lgall">';
   LEAGUES.forEach((x,i) => { h+=`<div class="${i===l?'on':''}">${leagueBadge(i)}<span class="num">${x[1]}+</span><span class="sub">${(L.counts||{})[i]||0} spelers · ${LEAGUE_GEMS[i]} 💎/week</span></div>`; });
   box.innerHTML=h+'</div>'; }
@@ -2958,6 +3166,21 @@ async function x4act(arg){ const [w,id]=arg.split('|');
   }catch(e){ toast(e.message,5000); } }
 setInterval(() => { if(STATUS!=='approved') return; const now=Date.now(), onA=open&&tab==='a';
   if(now-leagueT > (onA&&ASUB==='comp'?20000:300000)) leagueLoad(); if(now-castleT > (onA&&ASUB==='alli'?20000:120000)) castleLoad(); }, 5000);
+// ---- live attack on another player: the server hands out a copy of their village, we fight it here
+let liveBusy=false;
+async function liveAttack(id){ if(BATTLE || liveBusy) return; liveBusy=true;
+  try{ await sync(true); const r=await rpc('battle_start',{p_token:token(),p_target:id});
+    const v=hydrate(Object.assign({},r.village||{},{res:{}}),Date.now()); v.raid=null; v.jobs=[]; syncMap(v);
+    if(typeof WORLD_ON!=='undefined' && WORLD_ON) closeWorld(); WSEL=null;
+    battleStart({s:v,name:r.name+(+r.pr?' 👑'+r.pr:''),def:r.army||{},castle:+r.castle||0,loot:r.loot,honor:honorInfo(+r.era),kind:'pvp',id:r.id,
+      onEnd:async res=>{ const o=await rpc('battle_end',{p_token:token(),p_id:r.id,p_pct:res.pct,p_th:!!res.th}), lm=1+tb(S,'loot'), lt=o.loot||{};
+        const L={gold:Math.floor((+lt.gold||0)*lm),food:Math.floor((+lt.food||0)*lm)}; S.res.gold+=L.gold; S.res.food+=L.food;
+        if(o.stars>0){ S.vw=(S.vw||0)+1; if(typeof tcount==='function') tcount('wins',1); }
+        res.stars=o.stars; res.pct=o.pct; return {loot:L,tr:o.tr,honorText:o.honor==='david'?'David tegen Goliath':o.honor==='oneervol'?'Oneervol gevecht':''}; },
+      onCancel:() => rpc('battle_cancel',{p_token:token(),p_id:r.id}).catch(() => {}),
+      onHome:() => { leagueLoad(); if(typeof loadRaidLog==='function') loadRaidLog(); } }); }
+  catch(e){ toast(e.message,5000); }
+  liveBusy=false; }
 
 window.claude && window.claude.hot && window.claude.hot.ready ? window.claude.hot.ready(start) : start();
 </script>
