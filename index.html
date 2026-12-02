@@ -2560,7 +2560,7 @@ function btDist(a,b){ return Math.hypot(a.i-b.i,a.j-b.j); }
 function battleStart(cfg){
   const s=cfg.s, e=s.era, R=RAD[e], lo=MID-R-.5, hi=MID+R+.5, now=Date.now(), A=army(S,now);
   const dv=cfg.def||{}, armyDef=['inf','arc','cav','sie'].reduce((t,k) => t+((dv[k]&&+dv[k][1])||0),0)+(+cfg.castle||0), w=+dv.w||0;
-  const D=Math.max(40*(e+1), armyDef+w);
+  const D=Math.max(cfg.kind==='camp'?6:40*(e+1), armyDef+w);
   // buildings: the town hall weighs most, towers are defences
   const T=[]; T.push({k:'c',i:MID,j:MID,wt:4,name:'Raadhuis'});
   for(const key in s.map){ const tl=TILES.find(t => 't'+t.idx===key); if(!tl || tl.ring>R || !BY[s.map[key]]) continue; T.push({k:'b',key,i:tl.i,j:tl.j,id:s.map[key],wt:1+.15*((s.lv[s.map[key]]||1)-1)}); }
@@ -2625,7 +2625,7 @@ function btStep(dt){ const B=BATTLE; if(!B || B.over || !B.started) return; B.el
   for(const t of B.troops){ if(t.hp<=0) continue; t.cd-=dt;
     // traps go off when a troop walks over them
     for(const p of B.traps) if(p.on && btDist(t,p)<.55){ p.on=false; const dmg=B.total/9/8; B.booms.push({i:p.i,j:p.j,t0:B.el,big:1.2});
-      for(const o of B.troops) if(o.hp>0 && btDist(o,p)<.95) o.hp-=dmg*8; }
+      for(const o of B.troops) if(o.hp>0 && btDist(o,p)<.95) o.hp-=o.max*.6; }
     let g=t.tg && t.tg.hp>0 ? t.tg : (t.tg=btTarget(B,t)); if(!g){ t.walk=0; continue; }
     const wl=btWall(B,t,g), aim=wl ? wl : g, d=btDist(t,aim), rg=wl?Math.max(.5,BT_RANGE[t.u]*.8):BT_RANGE[t.u]+(g.k==='c'?.6:g.k==='b'?.35:.2);
     if(d>rg){ const sp=BT_SPEED[t.u]*dt; t.i+=(aim.i-t.i)/d*Math.min(sp,d); t.j+=(aim.j-t.j)/d*Math.min(sp,d); t.walk+=dt*12; t.flip=(aim.i-t.i)-(aim.j-t.j)<0; t.atk=undefined; continue; }
@@ -2707,7 +2707,7 @@ function battleTop(c,t){ const B=BATTLE; if(!B) return;
     c.fillStyle='rgba(255,'+Math.round(210-130*u)+',50,'+(1-u).toFixed(2)+')'; c.beginPath(); c.arc(x,y-10,(8+26*u)*b.big,0,7); c.fill(); } }
 
 // ---- campaign (single player): rover villages per era, fought in a live battle, with stars and loot (like the goblin map in Clash of Clans)
-const CAMP_N=5, CAMP_F=[.45,.65,.85,1.05,1.3];
+const CAMP_N=5, CAMP_F=[.45,.65,.85,1.05,1.3], CAMP_D=[.45,.6,.72,.85,1];
 const CAMP_NAMES={2:['Rovershol','Doornkamp','Wolvenburcht','Zwarte Heuvel','Ijzeren Vuist'],3:['Kraaiennest','Bergpas','Rode Zwaard','Woeste Fort','Stormburcht'],
   4:['Roofridderslot','Moerasburcht','Galgenheuvel','Duistere Abdij','Draaksteen'],5:['Piratenbaai','Zwarte Haven','Kapersfort','Vergulde Schedel','Zeeslang'],
   6:['Bandietendal','Goudzoekerskamp','Ratelslangfort','Doodsravijn','Vrijbuitersfort'],7:['Rokende Fabriek','Kolenmijn','Smokkelstation','IJzeren Ring','Stoomburcht'],
@@ -2723,7 +2723,13 @@ function campVillage(e,l){ const v=newState(Date.now()); v.era=e; const er=ERAS[
   const N=Math.max(8,Math.round(guardCap(v)*f)); v.guards=Math.round(N*.55); v.u={arc:Math.round(N*.3),cav:e>=3?Math.round(N*.15):0,sie:0};
   v.hero=l>=3?{name:'Roverhoofdman',lv:Math.max(1,(e*3)-3+l),xp:0}:null;
   if(l>=2){ v.traps={}; const fr=trapFree(v); for(let i=0;i<Math.min(fr.length,l-1);i++) v.traps['t'+fr[(i*5)%fr.length].idx]=1; }
-  const def=army(v,Date.now()); v.hero=null; return {v,def}; }
+  const def=army(v,Date.now()); v.hero=null;
+  // difficulty follows your own army: level 1 is about a third of your strength, level 5 almost equal; older eras are easier
+  const A=army(S,Date.now()), atk=['inf','arc','cav','sie'].reduce((t,k) => t+((A[k]&&A[k][0])||0),0), dsum=['inf','arc','cav','sie'].reduce((t,k) => t+((A[k]&&A[k][1])||0),0),
+    want=Math.max(6, Math.sqrt(Math.max(1,atk)*Math.max(1,dsum))*CAMP_D[l]*Math.pow(.85,Math.max(0,S.era-e)));
+  const have=['inf','arc','cav','sie'].reduce((t,k) => t+((def[k]&&+def[k][1])||0),0)+(+def.w||0), sc=want/Math.max(1,have);
+  for(const u of ['inf','arc','cav','sie']) if(def[u]) def[u]=[def[u][0]*sc,def[u][1]*sc]; def.w=(+def.w||0)*sc;
+  return {v,def}; }
 function campLoot(e,l){ const g=gross(S,Date.now()), sec=120*(1+l); const first=!campStars(e,l);
   const k=first?1:.25; return {gold:Math.round(Math.max(300*(e+1),(g.gold||0)*sec)*k), food:Math.round(Math.max(400*(e+1),(g.food||0)*sec)*k), gems:first?2+l:0}; }
 let CAMPSEL=null, CAMPERA=null;
@@ -2762,8 +2768,8 @@ function campAct(a,arg){
       onHome:() => { CAMPSEL=null; campShow('sp'); } }); } }
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-02d';
-const NEWS=['Campagne opgelost: de kaart past nu op elk scherm en het eerste dorp van elk tijdperk tot en met het jouwe staat open. Blader met ◀ ▶ door de tijdperken.','Ook het upgradevenster past nu op elke telefoon.'];
+const GAME_VERSION='2026-12-03a';
+const NEWS=['Campagne makkelijker: de rovers passen zich nu aan jouw eigen leger aan. De eerste dorpen win je makkelijk, het vijfde dorp blijft een uitdaging.','Vallen in gevechten doen minder schade: ze verwonden troepen, maar vagen niet meer een hele groep weg.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
