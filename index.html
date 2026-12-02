@@ -537,16 +537,17 @@ html.inbattle #field,html.land.inbattle #field,html.rot.inbattle #field{right:0 
 /* attack button + campaign map */
 .attbtn{background:linear-gradient(#f0a030,#d0621a);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #8a3c0c;text-shadow:0 1px 1px rgba(0,0,0,.3)}
 html:not(.land) .attbtn{position:absolute;left:8px;bottom:8px}
-.campmap{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
-.cmwrap{position:relative;width:min(980px,96vw);height:min(560px,94vh);background:#7a4a24;border-radius:18px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px}
+.campmap{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.cmwrap{position:relative;width:min(980px,96%);height:min(560px,94%);background:#7a4a24;border-radius:18px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px}
 .cmtabs{display:flex;gap:8px;align-items:center}
 .cmtabs button{border:0;border-radius:12px 12px 0 0;padding:8px 18px;font-weight:900;font-size:15px;background:#5a3418;color:#e8d3b0}
 .cmtabs button.on{background:#f1dcb6;color:#4a2a10}
 .cmtabs .cmx{margin-left:auto;border-radius:12px;background:#c9433a;color:#fff;width:40px;height:40px;padding:0;font-size:18px;box-shadow:0 3px 0 #8d2a23}
-.cmhead{display:flex;align-items:center;gap:10px;color:#fff;padding:0 6px}.cmhead h2{margin:0;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cmhead{display:flex;align-items:center;gap:10px;color:#fff;padding:0 6px}.cmsub{font-weight:800;color:#ffe08a}
+.cmarr{width:42px;height:42px;border-radius:12px;border:2px solid #fff;background:#d0621a;color:#fff;font-size:18px;font-weight:900;box-shadow:0 3px 0 #8a3c0c}.cmarr:disabled{opacity:.35}.cmhead h2{margin:0;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .cmstar{margin-left:auto;background:rgba(0,0,0,.35);padding:4px 14px;border-radius:999px;font-weight:900;color:#ffe08a}
-.cmscroll{flex:1;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:4px;border-radius:12px;background:repeating-linear-gradient(45deg,#ead2a4,#ead2a4 12px,#e4c999 12px,#e4c999 24px)}
-.cmera{position:relative;flex:0 0 min(560px,88%);scroll-snap-align:start;border-radius:12px;background:radial-gradient(ellipse at 30% 40%,hsla(var(--hue),45%,70%,.35),transparent 60%),rgba(255,255,255,.18);border:2px dashed rgba(90,52,24,.35)}
+.cmscroll{flex:1;min-height:0;display:flex;gap:14px;overflow:hidden;padding:4px;border-radius:12px;background:repeating-linear-gradient(45deg,#ead2a4,#ead2a4 12px,#e4c999 12px,#e4c999 24px)}
+.cmera{position:relative;flex:1;border-radius:12px;background:radial-gradient(ellipse at 30% 40%,hsla(var(--hue),45%,70%,.35),transparent 60%),rgba(255,255,255,.18);border:2px dashed rgba(90,52,24,.35)}
 .cmera h3{position:absolute;left:12px;top:6px;margin:0;color:#4a2a10;font-size:18px;font-weight:900}
 .cmera.locked{filter:grayscale(.8) brightness(.9)}
 .cmpath{position:absolute;inset:14% 2% 6% 2%;width:96%;height:80%}.cmpath path{fill:none;stroke:#8a5a2e;stroke-width:4;stroke-dasharray:2 11;stroke-linecap:round}
@@ -562,7 +563,7 @@ html:not(.land) .attbtn{position:absolute;left:8px;bottom:8px}
 .cmmp{flex:1;background:#f1dcb6;border-radius:12px;padding:18px;color:#3a2210;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 /* upgrade window (CoC style) */
 .updwrap{display:flex;align-items:center;justify-content:center}
-.updcard{width:min(860px,96vw);max-height:94vh;overflow:auto;background:#6b5848;border-radius:18px;border:3px solid #3a2c20;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:10px;color:#fff}
+.updcard{width:min(860px,calc(var(--appW,100vw)*.96));max-height:calc(var(--appH,100vh)*.94);overflow:auto;background:#6b5848;border-radius:18px;border:3px solid #3a2c20;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:10px;color:#fff}
 .updhead{position:relative;background:#5a4838;border-radius:12px;padding:8px 54px 10px;text-align:center}
 .updhead h2{margin:0;font-size:22px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.45);color:#fff}.updhead em{font-style:normal;color:#ffd23a}
 .updlv{display:block;height:8px;width:60%;margin:6px auto 0;background:#2a2018;border-radius:4px;overflow:hidden}.updlv i{display:block;height:100%;background:#5bd43a}
@@ -585,7 +586,7 @@ html:not(.land) .attbtn{position:absolute;left:8px;bottom:8px}
 .upb{position:relative;display:block;height:6px;width:100%;background:rgba(0,0,0,.25);border-radius:3px;margin-top:3px;overflow:hidden}
 .upb i,.upb u{position:absolute;left:0;top:0;bottom:0;display:block}.upb u{background:#eaff9a;text-decoration:none}.upb i{background:#3a8a10}
 .updstat>div{flex:1;min-width:0}
-@media (max-height:500px){.updcard{padding:6px}.updhead{padding:4px 50px 6px}.updhead h2{font-size:18px}.updbody{margin-top:6px;gap:6px}.updleft canvas{max-height:38vh;object-fit:contain}.updstat{padding:4px}.updstat b{font-size:15px}.updic{width:28px;height:28px;font-size:18px}.updok{font-size:16px;padding:4px}.updtime b{font-size:15px}.updunlbox{padding:4px 6px;margin:0 6px 6px}.updunlbox h4{font-size:13px}}
+@media (max-height:500px), (max-width:500px){.updcard{padding:6px}.updhead{padding:4px 50px 6px}.updhead h2{font-size:18px}.updbody{margin-top:6px;gap:6px}.updleft canvas{max-height:38vh;object-fit:contain}.updstat{padding:4px}.updstat b{font-size:15px}.updic{width:28px;height:28px;font-size:18px}.updok{font-size:16px;padding:4px}.updtime b{font-size:15px}.updunlbox{padding:4px 6px;margin:0 6px 6px}.updunlbox h4{font-size:13px}}
 .updn{margin:0;font-size:13px;color:#6a5a4a}
 .updbot{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;margin-top:auto}
 .updok{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid #fff;border-radius:14px;background:linear-gradient(#8ee04a,#4aa82a);color:#fff;font-weight:900;font-size:19px;padding:8px;box-shadow:0 4px 0 #2a6a14;text-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -1805,7 +1806,7 @@ function act(a,arg){ const now=Date.now(); let ok=true; if(BINFO && (a==='build'
     case 'binfoClose': binfoClose(); return;
     case 'btSel': btSel(arg); return;
     case 'campOpen': if(S.era<2){ toast('Aanvallen kan vanaf de IJzertijd.'); return; } CAMPSEL=null; campShow('sp'); return;
-    case 'campClose': case 'campTab': case 'campWorld': case 'campPick': case 'campGo': campAct(a,arg); return;
+    case 'campClose': case 'campEra': case 'campTab': case 'campWorld': case 'campPick': case 'campGo': campAct(a,arg); return;
     case 'liveAtk': if(typeof liveAttack==='function') liveAttack(arg); return;
     case 'btEnd': btEndClick(); return;
     case 'btHome': btHome(); return;
@@ -2713,7 +2714,7 @@ const CAMP_NAMES={2:['Rovershol','Doornkamp','Wolvenburcht','Zwarte Heuvel','Ijz
   8:['Bunker 13','Radarpost','Betonfort','Kazemat','Commandopost'],9:['Asteroïdekamp','Marsbasis','Ruimteschip Wrak','Maanfort','Zwart Gat']};
 function campKey(e,l){ return e+'-'+l; }
 function campStars(e,l){ return ((S.camp||{})[campKey(e,l)])||0; }
-function campOpen(e,l){ if(e>S.era || e<2) return false; if(l===0) return e===2 || campStars(e-1,0)>0 || S.era>e; return campStars(e,l-1)>0; }
+function campOpen(e,l){ if(e>S.era || e<2) return false; return l===0 || campStars(e,l-1)>0; }
 function campTotal(){ let t=0; for(const k in (S.camp||{})) t+=S.camp[k]; return t; }
 function campVillage(e,l){ const v=newState(Date.now()); v.era=e; const er=ERAS[e]; const f=CAMP_F[l];
   v.wall=l>=1 ? Math.max(1,Math.min(5,Math.round((er.wall||1)*(l/3+.3)))) : 0; v.gate=v.wall?Math.min(3,1+Math.floor(l/2)):0; v.towers=v.wall?Math.min(towerCap(v),Math.round((er.towers||2)*(.3+l*.2))):0;
@@ -2725,32 +2726,34 @@ function campVillage(e,l){ const v=newState(Date.now()); v.era=e; const er=ERAS[
   const def=army(v,Date.now()); v.hero=null; return {v,def}; }
 function campLoot(e,l){ const g=gross(S,Date.now()), sec=120*(1+l); const first=!campStars(e,l);
   const k=first?1:.25; return {gold:Math.round(Math.max(300*(e+1),(g.gold||0)*sec)*k), food:Math.round(Math.max(400*(e+1),(g.food||0)*sec)*k), gems:first?2+l:0}; }
-let CAMPSEL=null;
-function campShow(tabName){ let el=$('campMap'); if(!el){ el=mk('div','campmap'); el.id='campMap'; document.body.append(el); }
+let CAMPSEL=null, CAMPERA=null;
+function campShow(tabName){ let el=$('campMap'); if(!el){ el=mk('div','campmap'); el.id='campMap'; ($('app')||document.body).append(el); }
   const online=typeof openWorld==='function';
   let h=`<div class="cmwrap"><div class="cmtabs">${online?`<button data-act="campTab" data-arg="mp" class="${tabName==='mp'?'on':''}">⚔️ Multiplayer</button>`:''}<button data-act="campTab" data-arg="sp" class="${tabName!=='mp'?'on':''}">🏰 Eén speler</button>
     <button class="cmx" data-act="campClose" data-arg="" aria-label="Sluiten">✕</button></div>`;
   if(tabName==='mp'){ h+=`<div class="cmmp"><h2>Val andere spelers aan</h2><p>Kies een dorp op de wereldkaart en tik op <b>Val aan</b>. Je vecht live: zet je troepen neer, verdien sterren, buit en trofeeën.</p>
       <p class="hint">${armySize(S)?`Je leger: ${armySize(S)} troepen.`:'Train eerst troepen bij Verdedig.'}</p><button class="buy cmgo" data-act="campWorld" data-arg="">Naar de wereldkaart</button></div></div>`; el.innerHTML=h; el.hidden=false; return; }
-  h+=`<div class="cmhead"><h2>Eén speler</h2><span class="cmstar">${campTotal()} / ${(ERAS.length-2)*CAMP_N*3} ★</span></div><div class="cmscroll" id="cmScroll">`;
-  for(let e=2;e<ERAS.length;e++){ const lockedE=e>S.era;
-    h+=`<section class="cmera ${lockedE?'locked':''}" style="--hue:${(e*37)%360}"><h3>${ERAS[e].name}${lockedE?' 🔒':''}</h3><svg class="cmpath" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M40 110 C 110 20, 150 20, 140 80 S 250 140, 260 70 S 360 10, 370 80 S 450 130, 460 50" /></svg>`;
-    const pos=[[8,72],[27,22],[50,60],[72,18],[91,48]];
-    for(let l=0;l<CAMP_N;l++){ const st=campStars(e,l), op=campOpen(e,l), sel=CAMPSEL&&CAMPSEL[0]===e&&CAMPSEL[1]===l;
-      h+=`<button class="cmnode ${op?'open':'shut'} ${st?'done':''} ${sel?'sel':''}" style="left:${pos[l][0]}%;top:${pos[l][1]}%" data-act="campPick" data-arg="${e}|${l}" ${op?'':'disabled'}>
-        <span class="cmst">${[0,1,2].map(k => `<i class="${k<st?'on':''}">★</i>`).join('')}</span><span class="cmdot">${op?(st?'⚑':'⚔'):'🔒'}</span><span class="cmname">${CAMP_NAMES[e][l]}</span></button>`; }
-    h+='</section>'; }
-  h+='</div>';
+  if(CAMPERA===null || CAMPERA>Math.max(2,S.era) || CAMPERA<2) CAMPERA=Math.max(2,Math.min(S.era,ERAS.length-1));
+  const e=CAMPERA, lockedE=e>S.era, est=[0,1,2,3,4].reduce((t,l) => t+campStars(e,l),0);
+  h+=`<div class="cmhead"><button class="cmarr" data-act="campEra" data-arg="-1" ${e<=2?'disabled':''} aria-label="Vorig tijdperk">◀</button><h2>${ERAS[e].name}</h2><span class="cmsub">${est} / 15 ★</span>
+    <button class="cmarr" data-act="campEra" data-arg="1" ${e>=Math.min(S.era,ERAS.length-1)?'disabled':''} aria-label="Volgend tijdperk">▶</button><span class="cmstar">Totaal ${campTotal()} ★</span></div>`;
+  h+=`<div class="cmscroll"><section class="cmera ${lockedE?'locked':''}" style="--hue:${(e*37)%360}"><svg class="cmpath" viewBox="0 0 500 150" preserveAspectRatio="none"><path d="M40 110 C 110 20, 150 20, 140 80 S 250 140, 260 70 S 360 10, 370 80 S 450 130, 460 50" /></svg>`;
+  const pos=[[9,66],[28,20],[50,56],[72,16],[91,46]];
+  for(let l=0;l<CAMP_N;l++){ const st=campStars(e,l), op=campOpen(e,l), sel=CAMPSEL&&CAMPSEL[0]===e&&CAMPSEL[1]===l;
+    h+=`<button class="cmnode ${op?'open':'shut'} ${st?'done':''} ${sel?'sel':''}" style="left:${pos[l][0]}%;top:${pos[l][1]}%" data-act="campPick" data-arg="${e}|${l}" ${op?'':'disabled'}>
+      <span class="cmst">${[0,1,2].map(k => `<i class="${k<st?'on':''}">★</i>`).join('')}</span><span class="cmdot">${op?(st?'⚑':'⚔'):'🔒'}</span><span class="cmname">${CAMP_NAMES[e][l]}</span></button>`; }
+  h+='</section></div>';
+  if(!CAMPSEL) h+=`<div class="cmpick"><span class="hint">Tik op een dorp met een zwaard. Win minstens 1 ster om het volgende dorp te openen.</span></div>`;
   if(CAMPSEL){ const [e,l]=CAMPSEL, L=campLoot(e,l), first=!campStars(e,l);
     h+=`<div class="cmpick"><b>${CAMP_NAMES[e][l]}</b><span>${ERAS[e].name} · niveau ${l+1}</span><span class="cmloot">${first?'Beschikbare buit':'Buit bij opnieuw spelen'}: ${fmt(L.gold)} goud · ${fmt(L.food)} voedsel${L.gems?` · ${L.gems} edelstenen`:''}</span>
       <button class="buy cmgo" data-act="campGo" data-arg="${e}|${l}" ${armySize(S)?'':'disabled'}>Aanvallen</button>${armySize(S)?'':'<span class="hint">Train eerst troepen bij Verdedig.</span>'}</div>`; }
-  el.innerHTML=h+'</div>'; el.hidden=false;
-  const sc=$('cmScroll'); if(sc && !CAMPSEL){ const cur=sc.querySelectorAll('.cmera')[Math.max(0,Math.min(S.era,ERAS.length-1)-2)]; if(cur) sc.scrollLeft=cur.offsetLeft-20; } }
+  el.innerHTML=h+'</div>'; el.hidden=false; }
 function campAct(a,arg){
   if(a==='campClose'){ const el=$('campMap'); if(el) el.hidden=true; CAMPSEL=null; return; }
   if(a==='campTab'){ CAMPSEL=null; campShow(arg); return; }
   if(a==='campWorld'){ const el=$('campMap'); if(el) el.hidden=true; if(typeof openWorld==='function') openWorld(); return; }
-  if(a==='campPick'){ const [e,l]=arg.split('|').map(Number); const sc=$('cmScroll'), x=sc?sc.scrollLeft:0; CAMPSEL=[e,l]; campShow('sp'); const s2=$('cmScroll'); if(s2) s2.scrollLeft=x; return; }
+  if(a==='campPick'){ const [e,l]=arg.split('|').map(Number); CAMPSEL=[e,l]; campShow('sp'); return; }
+  if(a==='campEra'){ CAMPERA=Math.max(2,Math.min(S.era,(CAMPERA||2)+(+arg))); CAMPSEL=null; campShow('sp'); return; }
   if(a==='campGo'){ const [e,l]=arg.split('|').map(Number), {v,def}=campVillage(e,l), L=campLoot(e,l); const el=$('campMap'); if(el) el.hidden=true;
     battleStart({s:v,name:CAMP_NAMES[e][l],def,loot:L,kind:'camp',raiders:true,
       onEnd:async res=>{ const k=res.pct/100, got={gold:Math.round(L.gold*k),food:Math.round(L.food*k),gems:0}; const prev=campStars(e,l);
@@ -2759,8 +2762,8 @@ function campAct(a,arg){
       onHome:() => { CAMPSEL=null; campShow('sp'); } }); } }
 
 // Online backend: Supabase. Every call goes through a database function that checks the player's secret key.
-const GAME_VERSION='2026-12-02c';
-const NEWS=['Campagne: tik linksonder op Aanvallen → Eén speler. Verover rovers-dorpen in elk tijdperk, verdien sterren, buit en edelstenen.','Nieuw upgradevenster: houd je vinger op een gebouw. Je ziet wat het nu doet, wat het straks doet, wat het ontgrendelt en hoe lang het duurt.','Ida de dorpsoudste staat nu groot in beeld als ze je iets uitlegt.','Gevechten zijn beter in balans: een even sterk leger haalt ongeveer de helft van een dorp neer.'];
+const GAME_VERSION='2026-12-02d';
+const NEWS=['Campagne opgelost: de kaart past nu op elk scherm en het eerste dorp van elk tijdperk tot en met het jouwe staat open. Blader met ◀ ▶ door de tijdperken.','Ook het upgradevenster past nu op elke telefoon.'];
 const SB_URL='https://egooyqjznrbappzofbkk.supabase.co', SB_KEY='sb_publishable_LudwyI4DPVVPq8ZzHQn8eg_zMnrVAwz', TKEY='vv-sb-token';
 let ME=null, OWNER=false, netState='wacht', STATUS='', IDEAS=[], PLAYERS=[], CONFIG={}, TOPIC='', lastSave=0, lastSum='', syncing=false, adminT=0, confirmAct='', confirmT=0;
 const clone = o => JSON.parse(JSON.stringify(o));
